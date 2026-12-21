@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ORCL DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="ORCL 最新現價 $120.88，DCF 合理價 $None，推薦 Put 履約價 $113.0。" />
+  <meta name="description" content="ORCL 最新現價 $120.99，DCF 合理價 $None，推薦 Put 履約價 $113.0。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-21T19:42:40Z", "mainEntity": [{"@type": "Question", "name": "ORCL 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "模型未提供DCF合理價與安全邊際，無法直接判斷是否低估，需結合其他估值指標與市場情緒評估。"}}, {"@type": "Question", "name": "操作 ORCL Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意履約價113美元的折價空間與權利金年化收益，同時考慮分析師降級與客戶集中風險可能造成的股價波動，避免在高波動期過度曝險。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-21T19:48:01Z", "mainEntity": [{"@type": "Question", "name": "ORCL 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "因缺乏具體的DCF合理價，模型無法確認低估或高估，僅能觀察到市場因降級而出現折價。"}}, {"@type": "Question", "name": "操作 ORCL Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "留意履約價113美元的折價、損益平衡109.1美元、權利金年化約39%以及近期分析師降級與客戶集中風險可能帶來的股價波動。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
     <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="text-lg font-bold text-white tracking-tight">DCF × Wheel 雷達站</a>
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
       <nav class="flex items-center gap-4 text-xs text-slate-400">
         <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
         <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">ORCL</h1>
-            <span class="text-lg text-slate-300">$120.88</span>
+            <span class="text-lg text-slate-300">$120.99</span>
             <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-21T19:42:40Z</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-21T19:48:01Z</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6">
@@ -42,13 +42,13 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">42.86%</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">43.87%</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">雖然目前缺乏明確的DCF安全邊際，但現價120.88美元高於建議的Cash‑Secured Put履約價113美元，且權利金年化達38.36%（含SGOV綜合年化42.86%），提供穩定的現金流。透過Wheel策略賣出低行使價的Put，可在股價回落時取得折價持股，並在未來賣出Covered Call持續收租。此策略在股價波動較大且短期情緒偏負時尤為適合。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">目前股價120.99美元，透過賣出履約價113美元、損益平衡109.1美元的現金擔保賣權，可取得年化權利金39.37%（含SGOV 43.87%），在缺乏明確DCF安全邊際的情況下，仍能以高收益的Wheel策略收租。</p>
         </section>
 
         <section class="space-y-3">
@@ -56,12 +56,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">ORCL 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">模型未提供DCF合理價與安全邊際，無法直接判斷是否低估，需結合其他估值指標與市場情緒評估。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">因缺乏具體的DCF合理價，模型無法確認低估或高估，僅能觀察到市場因降級而出現折價。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 ORCL Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需留意履約價113美元的折價空間與權利金年化收益，同時考慮分析師降級與客戶集中風險可能造成的股價波動，避免在高波動期過度曝險。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">留意履約價113美元的折價、損益平衡109.1美元、權利金年化約39%以及近期分析師降級與客戶集中風險可能帶來的股價波動。</p>
             </div>
             
         </section>

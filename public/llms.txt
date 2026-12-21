@@ -1,7 +1,7 @@
 # DCF × Wheel Strategy Daily Radar
 
 > Automated daily US stock valuation (2-stage DCF) and Cash-Secured Put (Wheel strategy) radar.
-> Last updated (UTC): 2026-12-21T19:42:40Z
+> Last updated (UTC): 2026-12-21T19:48:01Z
 
 ## Endpoints
 - [Latest JSON API](https://dcf-wheel-radar.vercel.app/api/v1/latest.json)
