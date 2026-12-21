@@ -26,7 +26,7 @@ def render_html_shell(title: str, description: str, body_html: str, json_ld: dic
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
     <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="text-lg font-bold text-white tracking-tight">DCF × Wheel 雷達站</a>
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
       <nav class="flex items-center gap-4 text-xs text-slate-400">
         <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
         <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
