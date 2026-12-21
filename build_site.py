@@ -45,9 +45,13 @@ def render_html_shell(title: str, description: str, body_html: str, json_ld: dic
   <main class="max-w-5xl mx-auto px-4 py-8">
     {body_html}
   </main>
-  <footer class="border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
-    每日台北時間 07:00 自動更新｜本頁面由確定性 Python DCF 模型與 AI Agent 自動產出，僅供量化研究參考，不構成投資建議。
-  </footer>
+  <footer class="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 text-center leading-relaxed">
+  <p>
+    <strong>免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+    <strong>僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+  </p>
+  <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
+</footer>
 </body>
 </html>"""
 
@@ -260,3 +264,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+## Disclaimer
+All data, DCF valuation models, and AI-generated summaries are automatically produced for technical demonstration and quantitative research only. Nothing on this site constitutes financial or investment advice.
