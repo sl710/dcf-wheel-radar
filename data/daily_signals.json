@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T17:11:59Z",
+  "generated_at_utc": "2026-12-21T17:46:40Z",
   "model_assumptions": {
     "risk_free_rate_pct": 4.2,
     "sgov_yield_pct": 4.5,
@@ -18,11 +18,11 @@
   "top_5_signals": [
     {
       "ticker": "NOW",
-      "spot_price": 79.39,
-      "composite_score": 91.21,
+      "spot_price": 79.29,
+      "composite_score": 91.25,
       "dcf": {
         "intrinsic_value": 149.19,
-        "margin_of_safety_pct": 46.79,
+        "margin_of_safety_pct": 46.85,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -32,21 +32,21 @@
         "dte": 32,
         "strike": 74.0,
         "mid_price": 2.19,
-        "iv_pct": 50.4,
-        "delta": -0.284,
+        "iv_pct": 50.1,
+        "delta": -0.286,
         "breakeven": 71.81,
-        "discount_to_spot_pct": 9.55,
+        "discount_to_spot_pct": 9.43,
         "premium_yield_ann_pct": 33.76,
         "combined_yield_ann_pct": 38.26
       }
     },
     {
       "ticker": "VRT",
-      "spot_price": 195.09,
-      "composite_score": 75.97,
+      "spot_price": 195.9,
+      "composite_score": 76.12,
       "dcf": {
         "intrinsic_value": 213.03,
-        "margin_of_safety_pct": 8.42,
+        "margin_of_safety_pct": 8.04,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -55,18 +55,18 @@
         "expiration": "2027-01-22",
         "dte": 32,
         "strike": 180.0,
-        "mid_price": 6.15,
-        "iv_pct": 54.5,
-        "delta": -0.274,
-        "breakeven": 173.85,
-        "discount_to_spot_pct": 10.89,
-        "premium_yield_ann_pct": 38.97,
-        "combined_yield_ann_pct": 43.47
+        "mid_price": 6.2,
+        "iv_pct": 55.9,
+        "delta": -0.269,
+        "breakeven": 173.8,
+        "discount_to_spot_pct": 11.28,
+        "premium_yield_ann_pct": 39.29,
+        "combined_yield_ann_pct": 43.79
       }
     },
     {
       "ticker": "ICHR",
-      "spot_price": 30.1,
+      "spot_price": 30.25,
       "composite_score": 65.0,
       "dcf": {
         "intrinsic_value": null,
@@ -77,19 +77,19 @@
         "expiration": "2027-01-15",
         "dte": 25,
         "strike": 27.5,
-        "mid_price": 1.38,
-        "iv_pct": 80.4,
-        "delta": -0.292,
-        "breakeven": 26.12,
-        "discount_to_spot_pct": 13.21,
-        "premium_yield_ann_pct": 73.0,
-        "combined_yield_ann_pct": 77.5
+        "mid_price": 1.6,
+        "iv_pct": 90.0,
+        "delta": -0.297,
+        "breakeven": 25.9,
+        "discount_to_spot_pct": 14.38,
+        "premium_yield_ann_pct": 84.95,
+        "combined_yield_ann_pct": 89.45
       }
     },
     {
       "ticker": "ORCL",
-      "spot_price": 121.48,
-      "composite_score": 63.15,
+      "spot_price": 122.31,
+      "composite_score": 65.0,
       "dcf": {
         "intrinsic_value": null,
         "margin_of_safety_pct": null,
@@ -98,19 +98,19 @@
       "best_csp": {
         "expiration": "2027-01-22",
         "dte": 32,
-        "strike": 113.0,
-        "mid_price": 3.8,
-        "iv_pct": 51.7,
-        "delta": -0.283,
-        "breakeven": 109.2,
-        "discount_to_spot_pct": 10.11,
-        "premium_yield_ann_pct": 38.36,
-        "combined_yield_ann_pct": 42.86
+        "strike": 114.0,
+        "mid_price": 4.18,
+        "iv_pct": 53.8,
+        "delta": -0.293,
+        "breakeven": 109.83,
+        "discount_to_spot_pct": 10.2,
+        "premium_yield_ann_pct": 41.77,
+        "combined_yield_ann_pct": 46.27
       }
     },
     {
       "ticker": "SOFI",
-      "spot_price": 13.19,
+      "spot_price": 13.25,
       "composite_score": 49.94,
       "dcf": {
         "intrinsic_value": null,
@@ -122,10 +122,10 @@
         "dte": 32,
         "strike": 12.0,
         "mid_price": 0.28,
-        "iv_pct": 48.8,
-        "delta": -0.227,
+        "iv_pct": 50.1,
+        "delta": -0.221,
         "breakeven": 11.72,
-        "discount_to_spot_pct": 11.11,
+        "discount_to_spot_pct": 11.57,
         "premium_yield_ann_pct": 26.61,
         "combined_yield_ann_pct": 31.11
       }
@@ -134,11 +134,11 @@
   "all_watchlist": [
     {
       "ticker": "NOW",
-      "spot_price": 79.39,
-      "composite_score": 91.21,
+      "spot_price": 79.29,
+      "composite_score": 91.25,
       "dcf": {
         "intrinsic_value": 149.19,
-        "margin_of_safety_pct": 46.79,
+        "margin_of_safety_pct": 46.85,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -148,21 +148,21 @@
         "dte": 32,
         "strike": 74.0,
         "mid_price": 2.19,
-        "iv_pct": 50.4,
-        "delta": -0.284,
+        "iv_pct": 50.1,
+        "delta": -0.286,
         "breakeven": 71.81,
-        "discount_to_spot_pct": 9.55,
+        "discount_to_spot_pct": 9.43,
         "premium_yield_ann_pct": 33.76,
         "combined_yield_ann_pct": 38.26
       }
     },
     {
       "ticker": "VRT",
-      "spot_price": 195.09,
-      "composite_score": 75.97,
+      "spot_price": 195.9,
+      "composite_score": 76.12,
       "dcf": {
         "intrinsic_value": 213.03,
-        "margin_of_safety_pct": 8.42,
+        "margin_of_safety_pct": 8.04,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -171,18 +171,18 @@
         "expiration": "2027-01-22",
         "dte": 32,
         "strike": 180.0,
-        "mid_price": 6.15,
-        "iv_pct": 54.5,
-        "delta": -0.274,
-        "breakeven": 173.85,
-        "discount_to_spot_pct": 10.89,
-        "premium_yield_ann_pct": 38.97,
-        "combined_yield_ann_pct": 43.47
+        "mid_price": 6.2,
+        "iv_pct": 55.9,
+        "delta": -0.269,
+        "breakeven": 173.8,
+        "discount_to_spot_pct": 11.28,
+        "premium_yield_ann_pct": 39.29,
+        "combined_yield_ann_pct": 43.79
       }
     },
     {
       "ticker": "ICHR",
-      "spot_price": 30.1,
+      "spot_price": 30.25,
       "composite_score": 65.0,
       "dcf": {
         "intrinsic_value": null,
@@ -193,19 +193,19 @@
         "expiration": "2027-01-15",
         "dte": 25,
         "strike": 27.5,
-        "mid_price": 1.38,
-        "iv_pct": 80.4,
-        "delta": -0.292,
-        "breakeven": 26.12,
-        "discount_to_spot_pct": 13.21,
-        "premium_yield_ann_pct": 73.0,
-        "combined_yield_ann_pct": 77.5
+        "mid_price": 1.6,
+        "iv_pct": 90.0,
+        "delta": -0.297,
+        "breakeven": 25.9,
+        "discount_to_spot_pct": 14.38,
+        "premium_yield_ann_pct": 84.95,
+        "combined_yield_ann_pct": 89.45
       }
     },
     {
       "ticker": "ORCL",
-      "spot_price": 121.48,
-      "composite_score": 63.15,
+      "spot_price": 122.31,
+      "composite_score": 65.0,
       "dcf": {
         "intrinsic_value": null,
         "margin_of_safety_pct": null,
@@ -214,19 +214,19 @@
       "best_csp": {
         "expiration": "2027-01-22",
         "dte": 32,
-        "strike": 113.0,
-        "mid_price": 3.8,
-        "iv_pct": 51.7,
-        "delta": -0.283,
-        "breakeven": 109.2,
-        "discount_to_spot_pct": 10.11,
-        "premium_yield_ann_pct": 38.36,
-        "combined_yield_ann_pct": 42.86
+        "strike": 114.0,
+        "mid_price": 4.18,
+        "iv_pct": 53.8,
+        "delta": -0.293,
+        "breakeven": 109.83,
+        "discount_to_spot_pct": 10.2,
+        "premium_yield_ann_pct": 41.77,
+        "combined_yield_ann_pct": 46.27
       }
     },
     {
       "ticker": "SOFI",
-      "spot_price": 13.19,
+      "spot_price": 13.25,
       "composite_score": 49.94,
       "dcf": {
         "intrinsic_value": null,
@@ -238,21 +238,21 @@
         "dte": 32,
         "strike": 12.0,
         "mid_price": 0.28,
-        "iv_pct": 48.8,
-        "delta": -0.227,
+        "iv_pct": 50.1,
+        "delta": -0.221,
         "breakeven": 11.72,
-        "discount_to_spot_pct": 11.11,
+        "discount_to_spot_pct": 11.57,
         "premium_yield_ann_pct": 26.61,
         "combined_yield_ann_pct": 31.11
       }
     },
     {
       "ticker": "TPR",
-      "spot_price": 123.02,
-      "composite_score": 46.52,
+      "spot_price": 123.19,
+      "composite_score": 46.44,
       "dcf": {
         "intrinsic_value": 128.3,
-        "margin_of_safety_pct": 4.12,
+        "margin_of_safety_pct": 3.98,
         "assumed_growth_pct": 11.1,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -262,18 +262,18 @@
         "dte": 32,
         "strike": 113.0,
         "mid_price": 1.48,
-        "iv_pct": 42.2,
-        "delta": -0.22,
+        "iv_pct": 42.6,
+        "delta": -0.218,
         "breakeven": 111.53,
-        "discount_to_spot_pct": 9.34,
+        "discount_to_spot_pct": 9.47,
         "premium_yield_ann_pct": 14.89,
         "combined_yield_ann_pct": 19.39
       }
     },
     {
       "ticker": "SPCX",
-      "spot_price": 152.05,
-      "composite_score": 45.66,
+      "spot_price": 151.93,
+      "composite_score": 46.3,
       "dcf": {
         "intrinsic_value": null,
         "margin_of_safety_pct": null,
@@ -283,22 +283,22 @@
         "expiration": "2027-01-22",
         "dte": 32,
         "strike": 140.0,
-        "mid_price": 2.8,
-        "iv_pct": 42.1,
-        "delta": -0.226,
-        "breakeven": 137.2,
-        "discount_to_spot_pct": 9.77,
-        "premium_yield_ann_pct": 22.81,
-        "combined_yield_ann_pct": 27.31
+        "mid_price": 2.87,
+        "iv_pct": 42.6,
+        "delta": -0.229,
+        "breakeven": 137.13,
+        "discount_to_spot_pct": 9.74,
+        "premium_yield_ann_pct": 23.38,
+        "combined_yield_ann_pct": 27.88
       }
     },
     {
       "ticker": "INTC",
-      "spot_price": 57.74,
+      "spot_price": 58.33,
       "composite_score": 45.0,
       "dcf": {
         "intrinsic_value": 4.91,
-        "margin_of_safety_pct": -1075.37,
+        "margin_of_safety_pct": -1087.58,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -306,23 +306,23 @@
       "best_csp": {
         "expiration": "2027-01-22",
         "dte": 32,
-        "strike": 53.0,
-        "mid_price": 2.21,
-        "iv_pct": 62.6,
-        "delta": -0.283,
-        "breakeven": 50.8,
-        "discount_to_spot_pct": 12.02,
-        "premium_yield_ann_pct": 47.45,
-        "combined_yield_ann_pct": 51.95
+        "strike": 54.0,
+        "mid_price": 2.38,
+        "iv_pct": 62.5,
+        "delta": -0.298,
+        "breakeven": 51.62,
+        "discount_to_spot_pct": 11.52,
+        "premium_yield_ann_pct": 50.38,
+        "combined_yield_ann_pct": 54.88
       }
     },
     {
       "ticker": "KLAC",
-      "spot_price": 144.01,
-      "composite_score": 37.51,
+      "spot_price": 144.59,
+      "composite_score": 38.5,
       "dcf": {
         "intrinsic_value": 58.65,
-        "margin_of_safety_pct": -145.57,
+        "margin_of_safety_pct": -146.54,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -331,22 +331,46 @@
         "expiration": "2027-01-22",
         "dte": 32,
         "strike": 130.0,
-        "mid_price": 3.8,
-        "iv_pct": 55.8,
-        "delta": -0.234,
-        "breakeven": 126.2,
-        "discount_to_spot_pct": 12.37,
-        "premium_yield_ann_pct": 33.34,
-        "combined_yield_ann_pct": 37.84
+        "mid_price": 3.9,
+        "iv_pct": 57.5,
+        "delta": -0.232,
+        "breakeven": 126.1,
+        "discount_to_spot_pct": 12.78,
+        "premium_yield_ann_pct": 34.22,
+        "combined_yield_ann_pct": 38.72
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "spot_price": 393.03,
+      "composite_score": 32.86,
+      "dcf": {
+        "intrinsic_value": 185.51,
+        "margin_of_safety_pct": -111.87,
+        "assumed_growth_pct": 18.0,
+        "wacc_pct": 9.5,
+        "dcf_status": "ok"
+      },
+      "best_csp": {
+        "expiration": "2027-01-22",
+        "dte": 32,
+        "strike": 370.0,
+        "mid_price": 9.48,
+        "iv_pct": 42.5,
+        "delta": -0.284,
+        "breakeven": 360.52,
+        "discount_to_spot_pct": 8.27,
+        "premium_yield_ann_pct": 29.21,
+        "combined_yield_ann_pct": 33.71
       }
     },
     {
       "ticker": "NVDA",
-      "spot_price": 141.48,
+      "spot_price": 142.12,
       "composite_score": 32.57,
       "dcf": {
         "intrinsic_value": 90.43,
-        "margin_of_safety_pct": -56.45,
+        "margin_of_safety_pct": -57.15,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -356,45 +380,21 @@
         "dte": 32,
         "strike": 130.0,
         "mid_price": 3.3,
-        "iv_pct": 47.8,
-        "delta": -0.244,
+        "iv_pct": 49.0,
+        "delta": -0.238,
         "breakeven": 126.7,
-        "discount_to_spot_pct": 10.45,
+        "discount_to_spot_pct": 10.85,
         "premium_yield_ann_pct": 28.95,
         "combined_yield_ann_pct": 33.45
       }
     },
     {
-      "ticker": "AVGO",
-      "spot_price": 391.46,
-      "composite_score": 31.9,
-      "dcf": {
-        "intrinsic_value": 185.51,
-        "margin_of_safety_pct": -111.02,
-        "assumed_growth_pct": 18.0,
-        "wacc_pct": 9.5,
-        "dcf_status": "ok"
-      },
-      "best_csp": {
-        "expiration": "2027-01-22",
-        "dte": 32,
-        "strike": 370.0,
-        "mid_price": 9.2,
-        "iv_pct": 40.0,
-        "delta": -0.286,
-        "breakeven": 360.8,
-        "discount_to_spot_pct": 7.83,
-        "premium_yield_ann_pct": 28.36,
-        "combined_yield_ann_pct": 32.86
-      }
-    },
-    {
       "ticker": "BSX",
-      "spot_price": 45.41,
+      "spot_price": 45.5,
       "composite_score": 26.85,
       "dcf": {
         "intrinsic_value": 19.01,
-        "margin_of_safety_pct": -138.84,
+        "margin_of_safety_pct": -139.31,
         "assumed_growth_pct": 4.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -404,21 +404,21 @@
         "dte": 32,
         "strike": 43.0,
         "mid_price": 0.9,
-        "iv_pct": 39.4,
-        "delta": -0.289,
+        "iv_pct": 40.0,
+        "delta": -0.285,
         "breakeven": 42.1,
-        "discount_to_spot_pct": 7.29,
+        "discount_to_spot_pct": 7.47,
         "premium_yield_ann_pct": 23.87,
         "combined_yield_ann_pct": 28.37
       }
     },
     {
       "ticker": "MSFT",
-      "spot_price": 461.19,
-      "composite_score": 21.14,
+      "spot_price": 462.07,
+      "composite_score": 21.95,
       "dcf": {
         "intrinsic_value": 1.77,
-        "margin_of_safety_pct": -25981.48,
+        "margin_of_safety_pct": -26030.96,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -427,22 +427,22 @@
         "expiration": "2027-01-22",
         "dte": 32,
         "strike": 440.0,
-        "mid_price": 7.25,
-        "iv_pct": 29.5,
-        "delta": -0.266,
-        "breakeven": 432.75,
-        "discount_to_spot_pct": 6.17,
-        "premium_yield_ann_pct": 18.79,
-        "combined_yield_ann_pct": 23.29
+        "mid_price": 7.53,
+        "iv_pct": 30.4,
+        "delta": -0.264,
+        "breakeven": 432.48,
+        "discount_to_spot_pct": 6.4,
+        "premium_yield_ann_pct": 19.51,
+        "combined_yield_ann_pct": 24.01
       }
     },
     {
       "ticker": "TEL",
-      "spot_price": 217.51,
-      "composite_score": 20.94,
+      "spot_price": 217.99,
+      "composite_score": 20.76,
       "dcf": {
         "intrinsic_value": 153.39,
-        "margin_of_safety_pct": -41.8,
+        "margin_of_safety_pct": -42.12,
         "assumed_growth_pct": 11.9,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -452,21 +452,21 @@
         "dte": 25,
         "strike": 200.0,
         "mid_price": 2.0,
-        "iv_pct": 36.6,
-        "delta": -0.17,
+        "iv_pct": 37.2,
+        "delta": -0.168,
         "breakeven": 198.0,
-        "discount_to_spot_pct": 8.97,
+        "discount_to_spot_pct": 9.17,
         "premium_yield_ann_pct": 14.6,
         "combined_yield_ann_pct": 19.1
       }
     },
     {
       "ticker": "AAPL",
-      "spot_price": 339.02,
-      "composite_score": 13.81,
+      "spot_price": 340.92,
+      "composite_score": 17.99,
       "dcf": {
         "intrinsic_value": 153.6,
-        "margin_of_safety_pct": -120.71,
+        "margin_of_safety_pct": -121.95,
         "assumed_growth_pct": 11.7,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -474,14 +474,14 @@
       "best_csp": {
         "expiration": "2027-01-22",
         "dte": 32,
-        "strike": 325.0,
-        "mid_price": 3.5,
-        "iv_pct": 22.4,
-        "delta": -0.234,
-        "breakeven": 321.5,
-        "discount_to_spot_pct": 5.17,
-        "premium_yield_ann_pct": 12.28,
-        "combined_yield_ann_pct": 16.78
+        "strike": 330.0,
+        "mid_price": 4.62,
+        "iv_pct": 23.0,
+        "delta": -0.286,
+        "breakeven": 325.38,
+        "discount_to_spot_pct": 4.56,
+        "premium_yield_ann_pct": 15.99,
+        "combined_yield_ann_pct": 20.49
       }
     }
   ]

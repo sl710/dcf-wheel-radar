@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T17:16:22Z",
+  "generated_at_utc": "2026-12-21T17:46:45Z",
   "model_assumptions": {
     "risk_free_rate_pct": 4.2,
     "sgov_yield_pct": 4.5,
@@ -17,11 +17,11 @@
   "top_5_enriched": [
     {
       "ticker": "NOW",
-      "spot_price": 79.39,
-      "composite_score": 91.21,
+      "spot_price": 79.29,
+      "composite_score": 91.25,
       "dcf": {
         "intrinsic_value": 149.19,
-        "margin_of_safety_pct": 46.79,
+        "margin_of_safety_pct": 46.85,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -31,27 +31,27 @@
         "dte": 32,
         "strike": 74.0,
         "mid_price": 2.19,
-        "iv_pct": 50.4,
-        "delta": -0.284,
+        "iv_pct": 50.1,
+        "delta": -0.286,
         "breakeven": 71.81,
-        "discount_to_spot_pct": 9.55,
+        "discount_to_spot_pct": 9.43,
         "premium_yield_ann_pct": 33.76,
         "combined_yield_ann_pct": 38.26
       },
       "ai_analysis": {
         "risk_flag": "UNKNOWN",
-        "risk_note": "LLM 解析失敗: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "risk_note": "LLM 解析失敗: Error code: 404 - The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.",
         "trade_thesis": "",
         "seo_faqs": []
       }
     },
     {
       "ticker": "VRT",
-      "spot_price": 195.09,
-      "composite_score": 75.97,
+      "spot_price": 195.9,
+      "composite_score": 76.12,
       "dcf": {
         "intrinsic_value": 213.03,
-        "margin_of_safety_pct": 8.42,
+        "margin_of_safety_pct": 8.04,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.5,
         "dcf_status": "ok"
@@ -60,24 +60,24 @@
         "expiration": "2027-01-22",
         "dte": 32,
         "strike": 180.0,
-        "mid_price": 6.15,
-        "iv_pct": 54.5,
-        "delta": -0.274,
-        "breakeven": 173.85,
-        "discount_to_spot_pct": 10.89,
-        "premium_yield_ann_pct": 38.97,
-        "combined_yield_ann_pct": 43.47
+        "mid_price": 6.2,
+        "iv_pct": 55.9,
+        "delta": -0.269,
+        "breakeven": 173.8,
+        "discount_to_spot_pct": 11.28,
+        "premium_yield_ann_pct": 39.29,
+        "combined_yield_ann_pct": 43.79
       },
       "ai_analysis": {
         "risk_flag": "UNKNOWN",
-        "risk_note": "LLM 解析失敗: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "risk_note": "LLM 解析失敗: Error code: 404 - The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.",
         "trade_thesis": "",
         "seo_faqs": []
       }
     },
     {
       "ticker": "ICHR",
-      "spot_price": 30.1,
+      "spot_price": 30.25,
       "composite_score": 65.0,
       "dcf": {
         "intrinsic_value": null,
@@ -88,25 +88,25 @@
         "expiration": "2027-01-15",
         "dte": 25,
         "strike": 27.5,
-        "mid_price": 1.38,
-        "iv_pct": 80.4,
-        "delta": -0.292,
-        "breakeven": 26.12,
-        "discount_to_spot_pct": 13.21,
-        "premium_yield_ann_pct": 73.0,
-        "combined_yield_ann_pct": 77.5
+        "mid_price": 1.6,
+        "iv_pct": 90.0,
+        "delta": -0.297,
+        "breakeven": 25.9,
+        "discount_to_spot_pct": 14.38,
+        "premium_yield_ann_pct": 84.95,
+        "combined_yield_ann_pct": 89.45
       },
       "ai_analysis": {
         "risk_flag": "UNKNOWN",
-        "risk_note": "LLM 解析失敗: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "risk_note": "LLM 解析失敗: Error code: 404 - The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.",
         "trade_thesis": "",
         "seo_faqs": []
       }
     },
     {
       "ticker": "ORCL",
-      "spot_price": 121.48,
-      "composite_score": 63.15,
+      "spot_price": 122.31,
+      "composite_score": 65.0,
       "dcf": {
         "intrinsic_value": null,
         "margin_of_safety_pct": null,
@@ -115,25 +115,25 @@
       "best_csp": {
         "expiration": "2027-01-22",
         "dte": 32,
-        "strike": 113.0,
-        "mid_price": 3.8,
-        "iv_pct": 51.7,
-        "delta": -0.283,
-        "breakeven": 109.2,
-        "discount_to_spot_pct": 10.11,
-        "premium_yield_ann_pct": 38.36,
-        "combined_yield_ann_pct": 42.86
+        "strike": 114.0,
+        "mid_price": 4.18,
+        "iv_pct": 53.8,
+        "delta": -0.293,
+        "breakeven": 109.83,
+        "discount_to_spot_pct": 10.2,
+        "premium_yield_ann_pct": 41.77,
+        "combined_yield_ann_pct": 46.27
       },
       "ai_analysis": {
         "risk_flag": "UNKNOWN",
-        "risk_note": "LLM 解析失敗: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "risk_note": "LLM 解析失敗: Error code: 404 - The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.",
         "trade_thesis": "",
         "seo_faqs": []
       }
     },
     {
       "ticker": "SOFI",
-      "spot_price": 13.19,
+      "spot_price": 13.25,
       "composite_score": 49.94,
       "dcf": {
         "intrinsic_value": null,
@@ -145,16 +145,16 @@
         "dte": 32,
         "strike": 12.0,
         "mid_price": 0.28,
-        "iv_pct": 48.8,
-        "delta": -0.227,
+        "iv_pct": 50.1,
+        "delta": -0.221,
         "breakeven": 11.72,
-        "discount_to_spot_pct": 11.11,
+        "discount_to_spot_pct": 11.57,
         "premium_yield_ann_pct": 26.61,
         "combined_yield_ann_pct": 31.11
       },
       "ai_analysis": {
         "risk_flag": "UNKNOWN",
-        "risk_note": "LLM 解析失敗: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "risk_note": "LLM 解析失敗: Error code: 404 - The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.",
         "trade_thesis": "",
         "seo_faqs": []
       }

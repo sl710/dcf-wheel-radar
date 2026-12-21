@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美股 DCF × Wheel 策略每日雷達站</title>
+  <meta name="description" content="每日自動掃描美股 DCF 合理價安全邊際與高勝率 Cash-Secured Put 收租標的。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Daily US Stock DCF & Wheel Strategy Radar",
+  "description": "Automated daily screening of US equities combining DCF margin of safety and cash-secured put yields.",
+  "dateModified": "2026-12-21T17:46:45Z",
+  "url": "https://your-radar-site.vercel.app"
+}
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/index.html" class="text-lg font-bold tracking-tight text-emerald-400">
+        DCF × Wheel 雷達站
+      </a>
+      <div class="text-xs text-slate-400 space-x-3">
+        <a href="/llms.txt" class="hover:text-emerald-300">/llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-300">JSON API</a>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
+      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：2026-12-21T17:46:45Z｜結合兩階段 DCF 估值與 30–45 DTE Cash-Secured Put 篩選。</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
+      
+        <a href="/stock/now.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#1</span>
+              <h2 class="text-xl font-bold text-white">NOW</h2>
+              <span class="text-sm text-slate-400">$79.29</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$149.19</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$74.0</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">38.26%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2"></p>
+        </a>
+        
+        <a href="/stock/vrt.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#2</span>
+              <h2 class="text-xl font-bold text-white">VRT</h2>
+              <span class="text-sm text-slate-400">$195.9</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$213.03</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$180.0</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">43.79%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2"></p>
+        </a>
+        
+        <a href="/stock/ichr.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#3</span>
+              <h2 class="text-xl font-bold text-white">ICHR</h2>
+              <span class="text-sm text-slate-400">$30.25</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$None</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$27.5</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">89.45%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2"></p>
+        </a>
+        
+        <a href="/stock/orcl.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#4</span>
+              <h2 class="text-xl font-bold text-white">ORCL</h2>
+              <span class="text-sm text-slate-400">$122.31</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$None</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$114.0</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">46.27%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2"></p>
+        </a>
+        
+        <a href="/stock/sofi.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#5</span>
+              <h2 class="text-xl font-bold text-white">SOFI</h2>
+              <span class="text-sm text-slate-400">$13.25</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$None</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$12.0</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">31.11%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2"></p>
+        </a>
+        
+    </div>
+    
+  </main>
+  <footer class="border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
+    每日台北時間 07:00 自動更新｜本頁面由確定性 Python DCF 模型與 AI Agent 自動產出，僅供量化研究參考，不構成投資建議。
+  </footer>
+</body>
+</html>
