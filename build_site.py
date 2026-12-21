@@ -8,8 +8,7 @@ OUT_DIR = "public"
 STOCK_DIR = os.path.join(OUT_DIR, "stock")
 API_DIR = os.path.join(OUT_DIR, "api", "v1")
 
-# 請替換為你未來的網域（部署 Vercel 後可回來改）
-SITE_URL = os.getenv("SITE_URL", "https://your-radar-site.vercel.app")
+SITE_URL = os.getenv("SITE_URL", "https://dcf-wheel-radar.vercel.app")
 
 
 def ensure_dirs():
