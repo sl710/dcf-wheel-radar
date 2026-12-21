@@ -2,7 +2,7 @@
 
 > Automated daily US stock screener combining two-stage DCF valuation and Cash-Secured Put (Wheel strategy) yield optimization.
 
-- Last Updated (UTC): 2026-12-21T17:46:45Z
+- Last Updated (UTC): 2026-12-21T18:01:03Z
 - Update Schedule: Daily at 23:00 UTC (07:00 CST / Taipei Time)
 - Model Assumptions:
   - Risk-Free Rate: 4.2%
