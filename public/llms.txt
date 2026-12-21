@@ -2,7 +2,7 @@
 
 > Automated daily US stock screener combining two-stage DCF valuation and Cash-Secured Put (Wheel strategy) yield optimization.
 
-- Last Updated (UTC): 2026-12-21T18:01:03Z
+- Last Updated (UTC): 2026-12-21T18:06:36Z
 - Update Schedule: Daily at 23:00 UTC (07:00 CST / Taipei Time)
 - Model Assumptions:
   - Risk-Free Rate: 4.2%
@@ -11,11 +11,11 @@
   - SGOV Cash Collateral Yield: 4.5%
 
 ## Machine-Readable Endpoints
-- Latest Full Report JSON: https://your-radar-site.vercel.app/api/v1/latest.json
+- Latest Full Report JSON: https://dcf-wheel-radar.vercel.app/api/v1/latest.json
 
 ## Today's Top 5 Signals
-- [NOW](https://your-radar-site.vercel.app/stock/now.html)
-- [VRT](https://your-radar-site.vercel.app/stock/vrt.html)
-- [ICHR](https://your-radar-site.vercel.app/stock/ichr.html)
-- [ORCL](https://your-radar-site.vercel.app/stock/orcl.html)
-- [SOFI](https://your-radar-site.vercel.app/stock/sofi.html)
+- [NOW](https://dcf-wheel-radar.vercel.app/stock/now.html)
+- [VRT](https://dcf-wheel-radar.vercel.app/stock/vrt.html)
+- [ICHR](https://dcf-wheel-radar.vercel.app/stock/ichr.html)
+- [ORCL](https://dcf-wheel-radar.vercel.app/stock/orcl.html)
+- [SOFI](https://dcf-wheel-radar.vercel.app/stock/sofi.html)
