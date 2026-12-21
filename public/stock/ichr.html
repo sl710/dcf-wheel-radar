@@ -4,93 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ICHR DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="ICHR 最新現價 $30.05，DCF 合理價 $None，推薦 Put 履約價 $27.5。" />
+  <meta name="description" content="ICHR 最新現價 $30.07，DCF 合理價 $None，推薦 Put 履約價 $27.5。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "dateModified": "2026-12-21T18:11:31Z",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "ICHR 目前股價被低估嗎？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "模型未提供 DCF 合理價，無法明確判斷低估與否；但以 27.5 美元履約價賣出現金保證賣權可獲得高額年化權利金，對投資人而言具吸引的收益率。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "操作 ICHR Wheel 策略要注意什麼？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "需留意分析師降級與目標價下修帶來的股價波動風險，選擇履約價低於現價且權利金足夠折價的合約，同時監控 SGOV 綜合年化 84.14% 之資金配置，以降低持有成本。"
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-21T19:42:40Z", "mainEntity": [{"@type": "Question", "name": "ICHR 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據目前目標價55美元（較前值88美元）與現價30.07美元比較，股價仍顯著低於分析師的最新目標，屬於低估區間。"}}, {"@type": "Question", "name": "操作 ICHR Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "選擇履約價27.5美元、損益平衡26.2美元的Cash‑Secured Put，可獲得69.02%年化權利金；但需留意近期分析師降級與目標價下修的新聞風險，若股價持續下跌可能觸發更低的執行價。"}}]}</script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
     <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/index.html" class="text-lg font-bold tracking-tight text-emerald-400">
-        DCF × Wheel 雷達站
-      </a>
-      <div class="text-xs text-slate-400 space-x-3">
-        <a href="/llms.txt" class="hover:text-emerald-300">/llms.txt</a>
-        <a href="/api/v1/latest.json" class="hover:text-emerald-300">JSON API</a>
-      </div>
+      <a href="/" class="text-lg font-bold text-white tracking-tight">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+      </nav>
     </div>
   </header>
-  <main class="max-w-5xl mx-auto px-4 py-8">
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
     
-    <a href="/index.html" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 排行榜</a>
-    <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-bold text-white">ICHR <span class="text-lg font-normal text-slate-400">現價 $30.05</span></h1>
-        <p class="text-xs text-slate-400 mt-1">資料更新時間 (UTC)：2026-12-21T18:11:31Z</p>
-      </div>
-      <span class="px-2 py-1 text-xs rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">⚠️ 事件/財報風險</span>
-    </div>
+        <div class="mb-6">
+          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
+          <div class="flex items-center gap-3 mt-3">
+            <h1 class="text-3xl font-bold text-white">ICHR</h1>
+            <span class="text-lg text-slate-300">$30.07</span>
+            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-21T19:42:40Z</p>
+        </div>
 
-    <div class="grid md:grid-cols-2 gap-4 mt-6">
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <h2 class="text-xs uppercase tracking-wider text-slate-400 mb-3">DCF 現金流折現估值</h2>
-        <div class="text-2xl font-bold text-emerald-400">合理價 $N/A</div>
-        <p class="text-sm text-slate-300 mt-1">安全邊際 (Margin of Safety)：<span class="font-semibold">N/A%</span></p>
-        <p class="text-xs text-slate-500 mt-2">假設成長率 N/A%｜WACC N/A%</p>
-      </div>
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">DCF 合理價</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$None</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$27.5</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">73.52%</div>
+          </div>
+        </div>
 
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <h2 class="text-xs uppercase tracking-wider text-slate-400 mb-3">推薦 Cash-Secured Put (Wheel 起手式)</h2>
-        <div class="text-2xl font-bold text-sky-400">$27.5 Put <span class="text-sm font-normal text-slate-400">(2027-01-15 / 25 DTE)</span></div>
-        <p class="text-sm text-slate-300 mt-1">權利金年化：<span class="font-semibold">79.64%</span>｜含 SGOV 綜合年化：<span class="font-semibold text-emerald-300">84.14%</span></p>
-        <p class="text-xs text-slate-500 mt-2">損益兩平：$26.0（較現價折價 13.48%）</p>
-      </div>
-    </div>
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">雖無DCF估值支撐，但現價30.07美元遠低於歷史目標價55-88美元，結合年化權利金69.02%（含SGOV 73.52%）的Cash‑Secured Put，可在保本價26.2美元以下獲得高額收益，適合Wheel收租策略。</p>
+        </section>
 
-    <div class="mt-6 p-5 rounded-xl bg-slate-900 border border-slate-800">
-      <h2 class="text-sm font-semibold text-emerald-400 mb-2">交易劇本 (Trade Thesis)</h2>
-      <p class="text-sm text-slate-200 leading-relaxed">雖然目前缺乏確定的 DCF 合理價，無法直接判斷安全邊際，但透過現金保證賣權可取得高達79.64%年化權利金，若被行使則以27.5美元取得股票，低於現價30.05美元，形成隱含的價值緩衝。</p>
-      <p class="text-xs text-slate-400 mt-3">風險提示：分析師下調評等與目標價，股價因降級跌 7.4%，屬於近期負面新聞風險</p>
-    </div>
-
-    <section class="mt-8">
-      <h2 class="text-lg font-bold mb-3">常見問題 (FAQ)</h2>
-      <div class="space-y-3"><div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-slate-100 mb-1">ICHR 目前股價被低估嗎？</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">模型未提供 DCF 合理價，無法明確判斷低估與否；但以 27.5 美元履約價賣出現金保證賣權可獲得高額年化權利金，對投資人而言具吸引的收益率。</p>
-            </div><div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-slate-100 mb-1">操作 ICHR Wheel 策略要注意什麼？</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">需留意分析師降級與目標價下修帶來的股價波動風險，選擇履約價低於現價且權利金足夠折價的合約，同時監控 SGOV 綜合年化 84.14% 之資金配置，以降低持有成本。</p>
-            </div></div>
-    </section>
-    
+        <section class="space-y-3">
+          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
+          
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">ICHR 目前股價被低估嗎？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據目前目標價55美元（較前值88美元）與現價30.07美元比較，股價仍顯著低於分析師的最新目標，屬於低估區間。</p>
+            </div>
+            
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">操作 ICHR Wheel 策略要注意什麼？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">選擇履約價27.5美元、損益平衡26.2美元的Cash‑Secured Put，可獲得69.02%年化權利金；但需留意近期分析師降級與目標價下修的新聞風險，若股價持續下跌可能觸發更低的執行價。</p>
+            </div>
+            
+        </section>
+        
   </main>
-  <footer class="border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
-    每日台北時間 07:00 自動更新｜本頁面由確定性 Python DCF 模型與 AI Agent 自動產出，僅供量化研究參考，不構成投資建議。
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
   </footer>
 </body>
 </html>

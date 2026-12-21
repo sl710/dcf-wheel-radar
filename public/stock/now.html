@@ -4,93 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOW DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="NOW 最新現價 $79.17，DCF 合理價 $149.19，推薦 Put 履約價 $74.0。" />
+  <meta name="description" content="NOW 最新現價 $78.67，DCF 合理價 $149.19，推薦 Put 履約價 $74.0。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "dateModified": "2026-12-21T18:11:31Z",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "NOW 目前股價被低估嗎？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "根據模型，DCF 合理價為 $149.19，現價 $79.17，折讓約 46.9%，顯示股價相對於內在價值被顯著低估。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "操作 NOW Wheel 策略要注意什麼？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "選擇履約價 $74 的 Cash‑Secured Put 可獲 35.14% 年化權利金（含 SGOV 39.64%），但需留意近期財報不佳、AI 前景疑慮及證券集體訴訟等負面消息，可能導致股價持續低於履約價或波動加大。"
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-21T19:42:40Z", "mainEntity": [{"@type": "Question", "name": "NOW 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，合理價 149.19 美元，較現價 78.67 美元高出約 90%，安全邊際 47.27%，顯示股價被顯著低估。"}}, {"@type": "Question", "name": "操作 NOW Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意近期財報不佳、AI 前景疑慮與證券集體訴訟等負面新聞，選擇 74 美元履約價的 Put 可提供折價與高年化權利金，但若股價持續下跌至損益兩平以下 71.7 美元，仍可能產生虧損。"}}]}</script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
     <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/index.html" class="text-lg font-bold tracking-tight text-emerald-400">
-        DCF × Wheel 雷達站
-      </a>
-      <div class="text-xs text-slate-400 space-x-3">
-        <a href="/llms.txt" class="hover:text-emerald-300">/llms.txt</a>
-        <a href="/api/v1/latest.json" class="hover:text-emerald-300">JSON API</a>
-      </div>
+      <a href="/" class="text-lg font-bold text-white tracking-tight">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+      </nav>
     </div>
   </header>
-  <main class="max-w-5xl mx-auto px-4 py-8">
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
     
-    <a href="/index.html" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 排行榜</a>
-    <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-bold text-white">NOW <span class="text-lg font-normal text-slate-400">現價 $79.17</span></h1>
-        <p class="text-xs text-slate-400 mt-1">資料更新時間 (UTC)：2026-12-21T18:11:31Z</p>
-      </div>
-      <span class="px-2 py-1 text-xs rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">⚠️ 事件/財報風險</span>
-    </div>
+        <div class="mb-6">
+          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
+          <div class="flex items-center gap-3 mt-3">
+            <h1 class="text-3xl font-bold text-white">NOW</h1>
+            <span class="text-lg text-slate-300">$78.67</span>
+            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-21T19:42:40Z</p>
+        </div>
 
-    <div class="grid md:grid-cols-2 gap-4 mt-6">
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <h2 class="text-xs uppercase tracking-wider text-slate-400 mb-3">DCF 現金流折現估值</h2>
-        <div class="text-2xl font-bold text-emerald-400">合理價 $149.19</div>
-        <p class="text-sm text-slate-300 mt-1">安全邊際 (Margin of Safety)：<span class="font-semibold">46.94%</span></p>
-        <p class="text-xs text-slate-500 mt-2">假設成長率 18.0%｜WACC 9.5%</p>
-      </div>
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">DCF 合理價</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$149.19</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$74.0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">39.95%</div>
+          </div>
+        </div>
 
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <h2 class="text-xs uppercase tracking-wider text-slate-400 mb-3">推薦 Cash-Secured Put (Wheel 起手式)</h2>
-        <div class="text-2xl font-bold text-sky-400">$74.0 Put <span class="text-sm font-normal text-slate-400">(2027-01-22 / 32 DTE)</span></div>
-        <p class="text-sm text-slate-300 mt-1">權利金年化：<span class="font-semibold">35.14%</span>｜含 SGOV 綜合年化：<span class="font-semibold text-emerald-300">39.64%</span></p>
-        <p class="text-xs text-slate-500 mt-2">損益兩平：$71.72（較現價折價 9.4%）</p>
-      </div>
-    </div>
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">ServiceNow 目前股價 78.67 美元遠低於 DCF 合理價 149.19 美元，安全邊際逾 47%，顯示內在價值被低估。結合 Wheel 策略，以 74 美元履約價的 Cash‑Secured Put 可獲得 35.45% 年化權利金，若被行使仍高於損益兩平 71.7 美元，兼具收租與下跌保護。</p>
+        </section>
 
-    <div class="mt-6 p-5 rounded-xl bg-slate-900 border border-slate-800">
-      <h2 class="text-sm font-semibold text-emerald-400 mb-2">交易劇本 (Trade Thesis)</h2>
-      <p class="text-sm text-slate-200 leading-relaxed">ServiceNow 目前股價 $79.17 明顯低於 DCF 合理價 $149.19，安全邊際近 47%，具備長期價值吸引力。結合 Wheel 策略，可透過賣出履約價 $74 的 Cash‑Secured Put，取得 35.14% 年化權利金（含 SGOV 39.64%），在持有現金的同時收取租金。若股價持續低於履約價，將以折價取得股票，進一步提升整體投資回報。</p>
-      <p class="text-xs text-slate-400 mt-3">風險提示：近期因財報未達預期、AI 前景疑慮以及證券集體訴訟，股價面臨顯著下行壓力。</p>
-    </div>
-
-    <section class="mt-8">
-      <h2 class="text-lg font-bold mb-3">常見問題 (FAQ)</h2>
-      <div class="space-y-3"><div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-slate-100 mb-1">NOW 目前股價被低估嗎？</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">根據模型，DCF 合理價為 $149.19，現價 $79.17，折讓約 46.9%，顯示股價相對於內在價值被顯著低估。</p>
-            </div><div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-slate-100 mb-1">操作 NOW Wheel 策略要注意什麼？</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">選擇履約價 $74 的 Cash‑Secured Put 可獲 35.14% 年化權利金（含 SGOV 39.64%），但需留意近期財報不佳、AI 前景疑慮及證券集體訴訟等負面消息，可能導致股價持續低於履約價或波動加大。</p>
-            </div></div>
-    </section>
-    
+        <section class="space-y-3">
+          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
+          
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">NOW 目前股價被低估嗎？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，合理價 149.19 美元，較現價 78.67 美元高出約 90%，安全邊際 47.27%，顯示股價被顯著低估。</p>
+            </div>
+            
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">操作 NOW Wheel 策略要注意什麼？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">需留意近期財報不佳、AI 前景疑慮與證券集體訴訟等負面新聞，選擇 74 美元履約價的 Put 可提供折價與高年化權利金，但若股價持續下跌至損益兩平以下 71.7 美元，仍可能產生虧損。</p>
+            </div>
+            
+        </section>
+        
   </main>
-  <footer class="border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
-    每日台北時間 07:00 自動更新｜本頁面由確定性 Python DCF 模型與 AI Agent 自動產出，僅供量化研究參考，不構成投資建議。
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
   </footer>
 </body>
 </html>
