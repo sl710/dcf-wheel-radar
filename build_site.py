@@ -356,9 +356,7 @@ def render_llms_txt(data: dict) -> str:
         t = item.get("ticker", "")
         dcf_val = safe_money((item.get("dcf") or {}).get("intrinsic_value"), "N/A")
         lines.append(f"- {t}: DCF {dcf_val} -> {SITE_URL}/stock/{t.lower()}.html")
-    return "
-".join(lines) + "
-"
+    return "\n".join(lines) + "\n"
 
 
 def main():
