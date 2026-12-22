@@ -54,19 +54,30 @@ def is_third_friday(exp_str: str) -> bool:
 
 
 def fetch_vix_regime() -> Dict:
-    """抓取 ^VIX 判斷當前市場情緒階梯"""
+    """抓取 ^VIX 判斷當前市場情緒階梯（雙層備援）"""
+    vix_val = None
     try:
-        vix_hist = yf.Ticker("^VIX").history(period="5d")
-        if not vix_hist.empty:
-            vix_val = round(float(vix_hist["Close"].iloc[-1]), 2)
-            if vix_val > 20:
-                return {"vix": vix_val, "regime": "HIGH_FEAR", "label": "恐慌區 (VIX > 20)：黃金收租期"}
-            elif vix_val >= 15:
-                return {"vix": vix_val, "regime": "NORMAL", "label": "常態區 (VIX 15–20)：機械式收租"}
-            else:
-                return {"vix": vix_val, "regime": "GREED", "label": "低波動 (VIX < 15)：建議忍手防守"}
-    except Exception:
-        pass
+        vix_tk = yf.Ticker("^VIX")
+        hist = vix_tk.history(period="1mo")
+        if hist is not None and not hist.empty and "Close" in hist.columns:
+            closes = hist["Close"].dropna()
+            if len(closes) > 0:
+                vix_val = round(float(closes.iloc[-1]), 2)
+        if vix_val is None:
+            fi = getattr(vix_tk, "fast_info", None)
+            if fi and getattr(fi, "last_price", None):
+                vix_val = round(float(fi.last_price), 2)
+    except Exception as e:
+        print(f"VIX 抓取異常: {e}")
+
+    if vix_val is not None:
+        if vix_val > 20:
+            return {"vix": vix_val, "regime": "HIGH_FEAR", "label": "恐慌區 (VIX > 20)：黃金收租期"}
+        elif vix_val >= 15:
+            return {"vix": vix_val, "regime": "NORMAL", "label": "常態區 (VIX 15–20)：機械式收租"}
+        else:
+            return {"vix": vix_val, "regime": "GREED", "label": "低波動 (VIX < 15)：建議忍手防守"}
+
     return {"vix": None, "regime": "UNKNOWN", "label": "VIX 暫無資料"}
 
 
