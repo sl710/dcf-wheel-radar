@@ -41,7 +41,7 @@ def fetch_recent_news(ticker: str) -> str:
 
 
 def enrich_signal_with_llm(client: OpenAI, signal: Dict, news_text: str) -> Dict:
-    """呼叫 LLM 產出白話交易劇本、風險標籤與 SEO FAQ（嚴格與定量數據對齊）"""
+    """呼叫 LLM 產出白話操作劇本、風險標籤與 SEO FAQ（嚴格與定量數據對齊）"""
     ticker = signal["ticker"]
     spot = signal.get("spot_price")
     dcf = signal.get("dcf") or {}
@@ -49,28 +49,29 @@ def enrich_signal_with_llm(client: OpenAI, signal: Dict, news_text: str) -> Dict
 
     val_method = dcf.get("valuation_method") or "DCF"
     is_eps_fallback = "EPS" in val_method
-    val_term = "Forward EPS 估算參考價" if is_eps_fallback else "DCF 內在價值"
+    val_term = "預估獲利（16 倍本益比）估算的參考價" if is_eps_fallback else "現金流折現（DCF）估算的合理價"
 
     if csp:
         csp_instruction = (
-            f"推薦 Put 合約：到期日 {csp.get('expiration')}、履約價 ${csp.get('strike')}、"
-            f"純權利金年化 {csp.get('premium_yield_ann_pct')}%、含 SGOV 年化 {csp.get('combined_yield_ann_pct')}%。"
-            f"請依據此數據撰寫 Wheel 收租與接股邏輯。"
+            f"參考 Put 合約：到期日 {csp.get('expiration')}、履約價 ${csp.get('strike')}、"
+            f"純權利金年化 {csp.get('premium_yield_ann_pct')}%、加上短期美債利息後約 {csp.get('combined_yield_ann_pct')}%。"
+            f"請用白話說明「用現金擔保賣出 Put 收權利金，跌破則低價接股」的邏輯。"
         )
     else:
         csp_instruction = (
-            "【重要限制】今日無符合流動性/條件的 Cash-Secured Put 合約 (best_csp 為空)。"
-            "請絕對不要建議或編造任何賣出 Put 的履約價、到期日或年化報酬率，"
-            "在 trade_thesis 中明確說明「今日無符合條件之選擇權合約，建議僅觀察現股估值或等待波動率放大」。"
+            "【重要限制】今日無符合流動性/條件的賣 Put 合約 (best_csp 為空)。"
+            "請絕對不要建議或編造任何履約價、到期日或年化報酬率，"
+            "在 trade_thesis 中明確說明「今日無符合條件之選擇權合約，建議僅觀察股價變化或等待波動放大」。"
         )
 
-    prompt = f"""你是一位專業、嚴謹的美股量化與選擇權分析師。請使用繁體中文，針對 {ticker} 產出結構化 JSON 分析。
+    prompt = f"""你是一位擅長把複雜金融概念講成白話的美股分析師。請使用平易近人、一般投資人也看得懂的繁體中文，針對 {ticker} 產出結構化 JSON 分析。
+（避免使用「認沽期權」「波動率溢價」「Theta 衰退」等生硬術語，請改用「賣出 Put 收權利金」等日常說法。）
 
 已知定量數據：
 - 現價：${spot}
 - 估值方式：{val_method}（請務必稱此數字為「{val_term}」，若為 EPS 備援則絕對不可寫成「DCF」！）
 - 估算合理價：${dcf.get('intrinsic_value')}
-- 安全邊際：{dcf.get('margin_of_safety_pct')}%
+- 折價幅度（安全邊際）：{dcf.get('margin_of_safety_pct')}%
 - {csp_instruction}
 
 近期新聞摘要：
@@ -84,8 +85,8 @@ def enrich_signal_with_llm(client: OpenAI, signal: Dict, news_text: str) -> Dict
 請嚴格回傳合法 JSON，不要包含 Markdown 程式碼區塊，欄位如下：
 {{
   "risk_flag": "HIGH" | "MEDIUM" | "LOW",
-  "risk_note": "簡短一句話說明風險或近期焦點",
-  "trade_thesis": "2~3 句簡潔分析（必須與上述估值方式及有無 Put 合約完全一致）",
+  "risk_note": "簡短一句話白話說明風險或近期焦點",
+  "trade_thesis": "2~3 句白話分析（必須與上述估值方式及有無 Put 合約完全一致）",
   "seo_faqs": [
     {{"q": "問題1", "a": "回答1"}},
     {{"q": "問題2", "a": "回答2"}}
