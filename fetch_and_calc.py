@@ -72,11 +72,11 @@ def fetch_vix_regime() -> Dict:
 
     if vix_val is not None:
         if vix_val > 20:
-            return {"vix": vix_val, "regime": "HIGH_FEAR", "label": "恐慌區 (VIX > 20)：黃金收租期"}
+            return {"vix": vix_val, "regime": "HIGH_FEAR", "label": "市場波動偏大 (VIX > 20)：權利金較甜，可留意低接機會"}
         elif vix_val >= 15:
-            return {"vix": vix_val, "regime": "NORMAL", "label": "常態區 (VIX 15–20)：機械式收租"}
+            return {"vix": vix_val, "regime": "NORMAL", "label": "市場常態 (VIX 15–20)：波動適中，適合穩健執行"}
         else:
-            return {"vix": vix_val, "regime": "GREED", "label": "低波動 (VIX < 15)：建議忍手防守"}
+            return {"vix": vix_val, "regime": "GREED", "label": "市場平靜 (VIX < 15)：權利金偏薄，建議多看少做"}
 
     return {"vix": None, "regime": "UNKNOWN", "label": "VIX 暫無資料"}
 
@@ -255,7 +255,6 @@ def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]
         if not valid_exps:
             return None
 
-        # 優先選擇「標準月結算日」且最接近 35 DTE 的到期日
         valid_exps.sort(key=lambda x: (0 if x[2] else 1, abs(x[1] - 35)))
         best_exp, best_dte, is_monthly = valid_exps[0]
         T = best_dte / 365.0
@@ -277,7 +276,6 @@ def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]
             oi = int(row["openInterest"]) if pd.notna(row["openInterest"]) else 0
             iv = float(row["impliedVolatility"])
 
-            # 流動性基礎保護：須有買價與一定未平倉量（若 bid/ask 皆缺則退回 lastPrice 僅作參考）
             if bid > 0 and ask > 0:
                 mid = (bid + ask) / 2.0
                 if oi < MIN_OPEN_INTEREST:
@@ -295,7 +293,7 @@ def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]
             premium_yield_ann = (mid / strike) * (365.0 / best_dte) * 100.0
             combined_yield_ann = premium_yield_ann + (SGOV_YIELD * 100.0)
             breakeven = strike - mid
-            take_profit_50 = mid * 0.5  # Tastytrade 50% 獲利平倉目標價
+            take_profit_50 = mid * 0.5
 
             candidates.append({
                 "expiration": best_exp,
