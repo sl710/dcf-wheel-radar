@@ -192,7 +192,7 @@ def build_stock_pages(data: dict):
             <div class="text-xs text-slate-500 mt-1">到期：{exp_str}｜折價：{discount_str}</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">純權利金 / 含 SGOV</div>
+            <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
             <div class="text-lg font-bold text-emerald-300 mt-1">{pure_yield_str} / {comb_yield_str}</div>
             <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
           </div>
@@ -308,7 +308,7 @@ def build_index_page(data: dict):
         </div>
         <div>
           <h3 class="font-bold text-white mb-1">3. Wheel Put 篩選與風控</h3>
-          <p class="text-slate-400">採 100% 現金/SGOV 擔保原則：<strong>25–55 DTE</strong>（優先標準月結算日）、<strong>Delta -0.30 ~ -0.10</strong>、未平倉量 ≥ 50。建議遵循 Tastytrade <strong>獲利 50% 平倉 / DTE 21 轉倉</strong> 紀律。含 SGOV 年化假設基準利率 4.5%。</p>
+          <p class="text-slate-400">採 100% 現金/SGOV 擔保原則：<strong>25–55 DTE</strong>（優先標準月結算日）、<strong>Delta -0.30 ~ -0.10</strong>、未平倉量 ≥ 50。建議遵循 Tastytrade <strong>獲利 50% 平倉 / DTE 21 轉倉</strong> 紀律。<strong>「+美債」</strong>假設以短期美債 ETF（SGOV，基準年化 4.5%）作為 100% 擔保品；若使用一般現金帳戶，請僅參考前者（純權利金年化）。</p>
         </div>
       </div>
     </details>
