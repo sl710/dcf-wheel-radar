@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T14:36:59Z",
+  "generated_at_utc": "2026-12-22T14:45:42Z",
   "model_assumptions": {
     "risk_free_rate_pct": 4.2,
     "expected_market_return_pct": 9.2,
@@ -18,14 +18,14 @@
   },
   "top_5_enriched": [
     {
-      "ticker": "ORCL",
-      "spot_price": 117.82,
-      "composite_score": 86.62,
+      "ticker": "SOFI",
+      "spot_price": 12.93,
+      "composite_score": 78.0,
       "dcf": {
-        "intrinsic_value": 173.89,
-        "margin_of_safety_pct": 32.24,
+        "intrinsic_value": 14.36,
+        "margin_of_safety_pct": 10.0,
         "assumed_growth_pct": null,
-        "wacc_pct": 9.52,
+        "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
         "valuation_method": "EPS 備援 (16x)",
         "dcf_status": "eps_fallback"
@@ -33,38 +33,38 @@
       "best_csp": {
         "expiration": "2027-01-29",
         "dte": 38,
-        "strike": 109.0,
-        "mid_price": 4.17,
-        "iv_pct": 52.9,
-        "delta": -0.285,
-        "breakeven": 104.83,
-        "discount_to_spot_pct": 11.03,
-        "premium_yield_ann_pct": 36.79,
-        "combined_yield_ann_pct": 41.29
+        "strike": 11.5,
+        "mid_price": 0.48,
+        "iv_pct": 65.6,
+        "delta": -0.249,
+        "breakeven": 11.02,
+        "discount_to_spot_pct": 14.74,
+        "premium_yield_ann_pct": 40.09,
+        "combined_yield_ann_pct": 44.59
       },
       "ai_analysis": {
         "risk_flag": "HIGH_EARNINGS_OR_NEWS",
-        "risk_note": "分析師降級與客戶集中風險導致股價下跌，形成短期負面壓力",
-        "trade_thesis": "Oracle 目前股價 117.82 美元遠低於 DCF 合理價 173.89 美元，安全邊際約 32%，具備明顯低估空間。搭配 2027-01-29 到期、履約價 109 美元的 Cash‑Secured Put，年化權利金 36.79%（含 SGOV 41.29%），可在收取高額保費的同時持有潛在低價取得股票，符合 Wheel 收租邏輯。",
+        "risk_note": "近期財報雖超預期，但指引下修與分析師降目標，導致股價下跌，屬於新聞面風險",
+        "trade_thesis": "SOFI 現價12.93 低於 DCF 合理價14.36，約有 10% 安全邊際；同時可透過 Wheel 策略賣出 2027-01-29 到期、履約價 11.5 的現金擔保賣權，年化權利金 40.09% 形成額外收益",
         "seo_faqs": [
           {
-            "q": "ORCL 目前股價被低估嗎？",
-            "a": "根據 DCF 模型，合理價 173.89 美元，現價 117.82 美元，安全邊際 32.24%，顯示股價明顯低估。"
+            "q": "SOFI 目前股價被低估嗎？",
+            "a": "依據模型，DCF 合理價 14.36 高於現價 12.93，折讓約 10%，顯示目前股價被低估"
           },
           {
-            "q": "操作 ORCL Wheel 策略要注意什麼？",
-            "a": "需留意分析師降級與客戶集中風險可能造成短期波動，選擇履約價 109 美元的 Put 可獲得 36.79% 年化權利金，若股價跌破損益兩平 104.83 美元則需承擔更大虧損，故應設定止損或適度調整履約價。"
+            "q": "操作 SOFI Wheel 策略要注意什麼？",
+            "a": "可選擇履約價 11.5、損益平衡 11.02 的 Cash‑Secured Put，年化權利金 40.09%，但需留意公司指引下修與分析師降目標的新聞風險，若股價跌破平衡點可能被指派持股"
           }
         ]
       }
     },
     {
       "ticker": "NOW",
-      "spot_price": 78.1,
+      "spot_price": 78.16,
       "composite_score": 55.0,
       "dcf": {
         "intrinsic_value": 174.15,
-        "margin_of_safety_pct": 55.15,
+        "margin_of_safety_pct": 55.12,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 8.57,
         "wacc_source": "full_wacc",
@@ -74,27 +74,27 @@
       "best_csp": null,
       "ai_analysis": {
         "risk_flag": "HIGH_EARNINGS_OR_NEWS",
-        "risk_note": "近期有證券集體訴訟、財報不及預期及 AI 前景疑慮，股價受壓",
-        "trade_thesis": "ServiceNow 目前股價 78.1 美元遠低於 DCF 合理價 174.15 美元，安全邊際超過 55%，具備顯著低估空間；結合 Wheel 策略，可透過賣出現金保證認沽收取權利金，同時持有低成本股票，長期持有可享受股息與股價回升潛力",
+        "risk_note": "近期有證券集體訴訟、財報不及預期及 AI 前景疑慮，造成股價大幅下跌",
+        "trade_thesis": "ServiceNow 目前股價 78.16 美元遠低於 DCF 計算的合理價 174.15 美元，安全邊際逾 55%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位，兼具收租與潛在資本增值",
         "seo_faqs": [
           {
             "q": "NOW 目前股價被低估嗎？",
-            "a": "根據 DCF 模型，合理價為 174.15 美元，現價 78.1 美元，安全邊際約 55%，顯示股價明顯低估。"
+            "a": "根據 DCF 模型，合理價 174.15 美元，現價 78.16 美元，安全邊際約 55.12%，顯示股價被顯著低估"
           },
           {
             "q": "操作 NOW Wheel 策略要注意什麼？",
-            "a": "需選擇履約價有足夠折價的認沽合約，以提升年化權利金收益；同時留意近期的證券集體訴訟與財報不佳帶來的波動風險，避免在高波動期間過度曝險。"
+            "a": "因目前股價已大幅折價，選擇履約價低於現價的認沽可獲得較高權利金；但需留意近期的訴訟與財報風險，避免在重大負面消息爆發時被迫行使"
           }
         ]
       }
     },
     {
       "ticker": "ICHR",
-      "spot_price": 28.51,
-      "composite_score": 54.23,
+      "spot_price": 28.49,
+      "composite_score": 54.26,
       "dcf": {
         "intrinsic_value": 55.48,
-        "margin_of_safety_pct": 48.6,
+        "margin_of_safety_pct": 48.66,
         "assumed_growth_pct": null,
         "wacc_pct": 12.8,
         "wacc_source": "full_wacc",
@@ -104,27 +104,27 @@
       "best_csp": null,
       "ai_analysis": {
         "risk_flag": "HIGH_EARNINGS_OR_NEWS",
-        "risk_note": "Zacks 降低評等、Needham 將目標價從 88 降至 55，且公司尚未確定下次財報公布日期，屬於近期負面消息。",
-        "trade_thesis": "模型顯示 ICHR 現價 28.51 明顯低於 DCF 合理價 55.48，安全邊際約 48.6%，具備顯著低估空間。結合 Wheel 策略，可透過賣出現金保證認沽取得權利金，降低持有成本，同時等待股價回升至內在價值。若股價持續低於履約價，最終仍可以低價取得股票，長期持有獲得估值回補。",
+        "risk_note": "近期 Zacks 降級、Needham 將目標價下修至 55 美元，顯示市場對營收前景持保留態度，屬於新聞面風險。",
+        "trade_thesis": "股價 28.49 美元遠低於 DCF 公允價 55.48 美元，安全邊際近 49%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位。",
         "seo_faqs": [
           {
             "q": "ICHR 目前股價被低估嗎？",
-            "a": "根據模型數據，現價 28.51 明顯低於 DCF 合理價 55.48，安全邊際約 48.6%，顯示股價被低估。"
+            "a": "根據 DCF 模型，公允價 55.48 美元，現價 28.49 美元，低估約 48.7%，顯示明顯被低估。"
           },
           {
             "q": "操作 ICHR Wheel 策略要注意什麼？",
-            "a": "應選擇履約價低於現價且具折價的認沽，並留意近期評等下調與目標價下降的負面新聞，避免在高波動或不確定財報時期過度賣出。"
+            "a": "需選擇履約價低於或接近現價以取得折價，同時留意 Zacks 降級與 Needham 目標價下修等負面新聞，並注意公司尚未公布下次財報日期，避免在高波動期賣出認沽。"
           }
         ]
       }
     },
     {
-      "ticker": "INTC",
-      "spot_price": 56.91,
-      "composite_score": 45.0,
+      "ticker": "VRT",
+      "spot_price": 185.6,
+      "composite_score": 49.74,
       "dcf": {
-        "intrinsic_value": 3.3,
-        "margin_of_safety_pct": -1624.79,
+        "intrinsic_value": 131.28,
+        "margin_of_safety_pct": -41.38,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -134,40 +134,40 @@
       "best_csp": {
         "expiration": "2027-01-29",
         "dte": 38,
-        "strike": 52.0,
-        "mid_price": 2.74,
-        "iv_pct": 67.8,
-        "delta": -0.294,
-        "breakeven": 49.26,
-        "discount_to_spot_pct": 13.44,
-        "premium_yield_ann_pct": 50.61,
-        "combined_yield_ann_pct": 55.11
+        "strike": 170.0,
+        "mid_price": 7.25,
+        "iv_pct": 59.0,
+        "delta": -0.281,
+        "breakeven": 162.75,
+        "discount_to_spot_pct": 12.31,
+        "premium_yield_ann_pct": 40.96,
+        "combined_yield_ann_pct": 45.46
       },
       "ai_analysis": {
         "risk_flag": "HIGH_EARNINGS_OR_NEWS",
-        "risk_note": "近期有投資人提起訴訟、分析師降級及 PC 需求疲弱的負面消息，可能衝擊營收與股價",
-        "trade_thesis": "雖然DCF模型顯示內在價值約3.3美元，遠低於現價56.91美元，屬於高估，但透過 Wheel 策略以 52美元履約價的 Cash‑Secured Put 可取得年化 50.61% 權利金，降低持有成本並提供現金流；若股價持平或下跌，仍可以折價取得股票，符合收租邏輯。",
+        "risk_note": "近期有降級與股價下行壓力，儘管財報 beat 但市場情緒偏負面",
+        "trade_thesis": "雖然 DCF 給出的合理價 131.28 明顯低於現價 185.6，顯示缺乏安全邊際，但透過 Cash‑Secured Put 可收取年化 40.96% 權利金，若被行使可以 170 收購，實質成本低於現價，兼具收租與潛在折價持有的雙重優勢。",
         "seo_faqs": [
           {
-            "q": "INTC 目前股價被低估嗎？",
-            "a": "根據DCF模型內在價值約3.3美元，遠低於現價56.91美元，顯示目前股價被嚴重高估。"
+            "q": "VRT 目前股價被低估嗎？",
+            "a": "根據 DCF 模型，合理價為 131.28 美元，遠低於目前 185.6 美元，表示目前股價並未低估，反而偏高。"
           },
           {
-            "q": "操作 INTC Wheel 策略要注意什麼？",
-            "a": "需留意近期的訴訟與分析師降級風險，選擇履約價52美元的 Put 可獲得約50%年化權利金，但若股價持續下跌至損益平衡點49.26美元以下，可能面臨虧損。"
+            "q": "操作 VRT Wheel 策略要注意什麼？",
+            "a": "需留意近期降級與下行趨勢，選擇 170 履約價的 Cash‑Secured Put，可獲得約 40.96% 年化權利金；若被行使，實際成本為 162.75 美元，仍低於現價，但要承受股價進一步下跌的風險。"
           }
         ]
       }
     },
     {
-      "ticker": "NVDA",
-      "spot_price": 135.88,
-      "composite_score": 38.25,
+      "ticker": "TPR",
+      "spot_price": 123.91,
+      "composite_score": 47.72,
       "dcf": {
-        "intrinsic_value": 56.19,
-        "margin_of_safety_pct": -141.83,
-        "assumed_growth_pct": 18.0,
-        "wacc_pct": 13.5,
+        "intrinsic_value": 121.87,
+        "margin_of_safety_pct": -1.67,
+        "assumed_growth_pct": 11.1,
+        "wacc_pct": 9.81,
         "wacc_source": "full_wacc",
         "valuation_method": "DCF (info_fcf)",
         "dcf_status": "ok"
@@ -175,27 +175,27 @@
       "best_csp": {
         "expiration": "2027-01-29",
         "dte": 38,
-        "strike": 125.0,
-        "mid_price": 4.43,
-        "iv_pct": 51.9,
-        "delta": -0.272,
-        "breakeven": 120.58,
-        "discount_to_spot_pct": 11.26,
-        "premium_yield_ann_pct": 34.0,
-        "combined_yield_ann_pct": 38.5
+        "strike": 115.0,
+        "mid_price": 2.25,
+        "iv_pct": 48.4,
+        "delta": -0.28,
+        "breakeven": 112.75,
+        "discount_to_spot_pct": 9.0,
+        "premium_yield_ann_pct": 18.79,
+        "combined_yield_ann_pct": 23.29
       },
       "ai_analysis": {
         "risk_flag": "HIGH_EARNINGS_OR_NEWS",
-        "risk_note": "近期因投資人訴訟聚焦於黃仁勳回歸，股價跌超6%，增加法律與市場情緒風險",
-        "trade_thesis": "雖然DCF模型顯示合理價僅56.19美元，遠低於目前135.88美元，但透過Cash‑Secured Put可在125美元履約價賣出，年化權利金34%（含SGOV 38.5%），若被行使仍以120.58美元盈虧平衡，符合以收租抵銷估值偏高的輪式策略",
+        "risk_note": "近期財報指引下修與Jefferies將TPR降級至Hold，形成顯著利空風險",
+        "trade_thesis": "雖然現價123.91美元略高於DCF合理價121.87美元，安全邊際僅為-1.67%，但股價已接近內在價值，屬於相對合理區間。結合Cash‑Secured Put至2027年1月29日履約價115美元，可獲得年化權利金18.79%（含SGOV綜合23.29%），提供穩定租金收益。若股價持平或回落至履約價以下，投資者可以低於市場的成本取得股票，進一步降低持有風險。",
         "seo_faqs": [
           {
-            "q": "NVDA 目前股價被低估嗎？",
-            "a": "根據DCF模型，合理價為56.19美元，遠低於現價135.88美元，顯示目前股價並未低估，反而顯著高估"
+            "q": "TPR 目前股價被低估嗎？",
+            "a": "根據DCF模型，合理價121.87美元，現價123.91美元略高約1.7%，因此目前並未明顯低估，屬於接近公平價位。"
           },
           {
-            "q": "操作 NVDA Wheel 策略要注意什麼？",
-            "a": "需留意履約價125美元相較於現價有折價，損益平衡點120.58美元提供下行保護；同時關注最新訴訟與市場情緒，因負面新聞可能導致股價波動；權利金年化34%（含SGOV 38.5%）提供穩定收入，但若被行使仍須承擔持股風險"
+            "q": "操作 TPR Wheel 策略要注意什麼？",
+            "a": "需留意公司近期財報指引下修與Jefferies降級的負面消息，這可能導致股價波動；同時選擇115美元履約價的Cash‑Secured Put，因權利金折價與SGOV收益合計年化23.29%，可提供較高租金，但若股價跌破112.75美元損益平衡點，需承擔實際持股損失。"
           }
         ]
       }

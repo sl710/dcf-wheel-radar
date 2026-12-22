@@ -4,254 +4,169 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>今日 Top 5 美股安全邊際 × Wheel 收租雷達</title>
-  <style>
-:root {
-  --bg: #0b1020;
-  --card: #131a2e;
-  --card-inner: #0f1628;
-  --border: #24304d;
-  --text: #e5ecff;
-  --muted: #93a4c9;
-  --accent: #34d399;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
-a { color: inherit; text-decoration: none; }
-.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 14px;
-  margin-bottom: 24px;
-}
-.brand { font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
-.nav-links a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
-.nav-links a:hover { color: var(--text); }
-.subtitle { color: var(--muted); font-size: 0.92rem; margin: 6px 0 22px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-  gap: 18px;
-}
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-.card {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.card:hover { transform: translateY(-2px); border-color: #3b4f7d; }
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.ticker-group { display: flex; align-items: baseline; gap: 10px; }
-.rank { color: var(--muted); font-size: 0.95rem; font-weight: 700; }
-.ticker { font-size: 1.4rem; font-weight: 800; }
-.spot { color: var(--muted); font-size: 0.98rem; }
-.badge {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.metric-box {
-  background: var(--card-inner);
-  border: 1px solid #1d2742;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-.metric-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; }
-.metric-val { font-size: 1.05rem; font-weight: 700; }
-.thesis {
-  color: #cbd5f0;
-  font-size: 0.9rem;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  margin-bottom: 18px;
-}
-.faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
-.faq-item:first-child { border-top: none; padding-top: 0; }
-.faq-q { font-weight: 700; margin-bottom: 4px; }
-.faq-a { color: #cbd5f0; margin: 0; font-size: 0.94rem; }
-footer {
-  margin-top: 36px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-</style>
+  <meta name="description" content="結合兩階段 DCF 估值與 25–55 DTE Cash-Secured Put 篩選的每日自動化美股雷達。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DCF × Wheel Strategy Daily Radar", "url": "https://dcf-wheel-radar.vercel.app", "dateModified": "2026-12-22T14:45:42Z"}</script>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <a class="brand" href="index.html">DCF × Wheel 雷達站</a>
-      <nav class="nav-links">
-        <a href="llms.txt">llms.txt</a>
-        <a href="api/v1/latest.json">JSON API</a>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
       </nav>
-    </header>
-    <h1>今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
-    <p class="subtitle">更新時間 (UTC)：2026-12-22T14:36:59Z｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
-    <div class="grid">
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
+    
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
+      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：2026-12-22T14:45:42Z｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
       
-        <a class="card" href="stock/orcl.html">
-          <div class="card-top">
-            <div class="ticker-group">
-              <span class="rank">#1</span>
-              <span class="ticker">ORCL</span>
-              <span class="spot">$117.82</span>
+        <a href="/stock/sofi.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#1</span>
+              <h2 class="text-xl font-bold text-white">SOFI</h2>
+              <span class="text-sm text-slate-400">$12.93</span>
             </div>
-            <span class="badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">中性關注</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <div class="metrics">
-            <div class="metric-box">
-              <div class="metric-label">參考估值 (EPS)</div>
-              <div class="metric-val" style="color:#34d399;">$173.89</div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">參考估值 (EPS)</div>
+              <div class="text-sm font-semibold text-emerald-400">$14.36</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">推薦 Put 履約價</div>
-              <div class="metric-val">$109.00</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$11.50</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">含 SGOV 年化</div>
-              <div class="metric-val">41.3%</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">44.6%</div>
             </div>
           </div>
-          <p class="thesis">Oracle 目前股價 117.82 美元遠低於 DCF 合理價 173.89 美元，安全邊際約 32%，具備明顯低估空間。搭配 2027-01-29 到期、履約價 109 美元的 Cash‑Secured Put，年化權利金 36.79%（含 SGOV 41.29%），可在收取高額保費的同時持有潛在低價取得股票，符合 Wheel 收租邏輯。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">SOFI 現價12.93 低於 DCF 合理價14.36，約有 10% 安全邊際；同時可透過 Wheel 策略賣出 2027-01-29 到期、履約價 11.5 的現金擔保賣權，年化權利金 40.09% 形成額外收益</p>
         </a>
         
-        <a class="card" href="stock/now.html">
-          <div class="card-top">
-            <div class="ticker-group">
-              <span class="rank">#2</span>
-              <span class="ticker">NOW</span>
-              <span class="spot">$78.10</span>
+        <a href="/stock/now.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#2</span>
+              <h2 class="text-xl font-bold text-white">NOW</h2>
+              <span class="text-sm text-slate-400">$78.16</span>
             </div>
-            <span class="badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">中性關注</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <div class="metrics">
-            <div class="metric-box">
-              <div class="metric-label">DCF 合理價</div>
-              <div class="metric-val" style="color:#34d399;">$174.15</div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$174.15</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">推薦 Put 履約價</div>
-              <div class="metric-val">無符合條件</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">無符合條件</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">含 SGOV 年化</div>
-              <div class="metric-val">不適用</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">不適用</div>
             </div>
           </div>
-          <p class="thesis">ServiceNow 目前股價 78.1 美元遠低於 DCF 合理價 174.15 美元，安全邊際超過 55%，具備顯著低估空間；結合 Wheel 策略，可透過賣出現金保證認沽收取權利金，同時持有低成本股票，長期持有可享受股息與股價回升潛力</p>
+          <p class="text-xs text-slate-300 line-clamp-2">ServiceNow 目前股價 78.16 美元遠低於 DCF 計算的合理價 174.15 美元，安全邊際逾 55%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位，兼具收租與潛在資本增值</p>
         </a>
         
-        <a class="card" href="stock/ichr.html">
-          <div class="card-top">
-            <div class="ticker-group">
-              <span class="rank">#3</span>
-              <span class="ticker">ICHR</span>
-              <span class="spot">$28.51</span>
+        <a href="/stock/ichr.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#3</span>
+              <h2 class="text-xl font-bold text-white">ICHR</h2>
+              <span class="text-sm text-slate-400">$28.49</span>
             </div>
-            <span class="badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">中性關注</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <div class="metrics">
-            <div class="metric-box">
-              <div class="metric-label">參考估值 (EPS)</div>
-              <div class="metric-val" style="color:#34d399;">$55.48</div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">參考估值 (EPS)</div>
+              <div class="text-sm font-semibold text-emerald-400">$55.48</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">推薦 Put 履約價</div>
-              <div class="metric-val">無符合條件</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">無符合條件</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">含 SGOV 年化</div>
-              <div class="metric-val">不適用</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">不適用</div>
             </div>
           </div>
-          <p class="thesis">模型顯示 ICHR 現價 28.51 明顯低於 DCF 合理價 55.48，安全邊際約 48.6%，具備顯著低估空間。結合 Wheel 策略，可透過賣出現金保證認沽取得權利金，降低持有成本，同時等待股價回升至內在價值。若股價持續低於履約價，最終仍可以低價取得股票，長期持有獲得估值回補。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">股價 28.49 美元遠低於 DCF 公允價 55.48 美元，安全邊際近 49%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位。</p>
         </a>
         
-        <a class="card" href="stock/intc.html">
-          <div class="card-top">
-            <div class="ticker-group">
-              <span class="rank">#4</span>
-              <span class="ticker">INTC</span>
-              <span class="spot">$56.91</span>
+        <a href="/stock/vrt.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#4</span>
+              <h2 class="text-xl font-bold text-white">VRT</h2>
+              <span class="text-sm text-slate-400">$185.60</span>
             </div>
-            <span class="badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">中性關注</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <div class="metrics">
-            <div class="metric-box">
-              <div class="metric-label">DCF 合理價</div>
-              <div class="metric-val" style="color:#34d399;">$3.30</div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$131.28</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">推薦 Put 履約價</div>
-              <div class="metric-val">$52.00</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$170.00</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">含 SGOV 年化</div>
-              <div class="metric-val">55.1%</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">45.5%</div>
             </div>
           </div>
-          <p class="thesis">雖然DCF模型顯示內在價值約3.3美元，遠低於現價56.91美元，屬於高估，但透過 Wheel 策略以 52美元履約價的 Cash‑Secured Put 可取得年化 50.61% 權利金，降低持有成本並提供現金流；若股價持平或下跌，仍可以折價取得股票，符合收租邏輯。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">雖然 DCF 給出的合理價 131.28 明顯低於現價 185.6，顯示缺乏安全邊際，但透過 Cash‑Secured Put 可收取年化 40.96% 權利金，若被行使可以 170 收購，實質成本低於現價，兼具收租與潛在折價持有的雙重優勢。</p>
         </a>
         
-        <a class="card" href="stock/nvda.html">
-          <div class="card-top">
-            <div class="ticker-group">
-              <span class="rank">#5</span>
-              <span class="ticker">NVDA</span>
-              <span class="spot">$135.88</span>
+        <a href="/stock/tpr.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#5</span>
+              <h2 class="text-xl font-bold text-white">TPR</h2>
+              <span class="text-sm text-slate-400">$123.91</span>
             </div>
-            <span class="badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">中性關注</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <div class="metrics">
-            <div class="metric-box">
-              <div class="metric-label">DCF 合理價</div>
-              <div class="metric-val" style="color:#34d399;">$56.19</div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$121.87</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">推薦 Put 履約價</div>
-              <div class="metric-val">$125.00</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$115.00</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">含 SGOV 年化</div>
-              <div class="metric-val">38.5%</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">23.3%</div>
             </div>
           </div>
-          <p class="thesis">雖然DCF模型顯示合理價僅56.19美元，遠低於目前135.88美元，但透過Cash‑Secured Put可在125美元履約價賣出，年化權利金34%（含SGOV 38.5%），若被行使仍以120.58美元盈虧平衡，符合以收租抵銷估值偏高的輪式策略</p>
+          <p class="text-xs text-slate-300 line-clamp-2">雖然現價123.91美元略高於DCF合理價121.87美元，安全邊際僅為-1.67%，但股價已接近內在價值，屬於相對合理區間。結合Cash‑Secured Put至2027年1月29日履約價115美元，可獲得年化權利金18.79%（含SGOV綜合23.29%），提供穩定租金收益。若股價持平或回落至履約價以下，投資者可以低於市場的成本取得股票，進一步降低持有風險。</p>
         </a>
         
     </div>
-    <footer>
-      免責聲明：本網站僅供量化研究、系統架構與 AI 應用技術展示，不構成任何投資建議。
-    </footer>
-  </div>
+    
+  </main>
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
+  </footer>
 </body>
 </html>

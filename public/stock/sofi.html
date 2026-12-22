@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOFI DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="SOFI 最新現價 $13.06，DCF 合理價 $None，推薦 Put 履約價 $12.0。" />
+  <meta name="description" content="SOFI 最新現價 $12.93，參考估值 (EPS) $14.36，推薦 Put 履約價 $11.50。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T03:47:58Z", "mainEntity": [{"@type": "Question", "name": "SOFI 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據模型資料，DCF 合理價未提供，現價 $13.06 低於部分分析師的目標價 $15，顯示相對被低估，但需留意近期分析師大幅下修至 $2.5 的風險。"}}, {"@type": "Question", "name": "操作 SOFI Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "應選擇低於現價的履約價（如 $12）以取得折價，同時關注近期分析師降目標價與盈利不確定性，避免在高波動期間過度曝險。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:45:42Z", "mainEntity": [{"@type": "Question", "name": "SOFI 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依據模型，DCF 合理價 14.36 高於現價 12.93，折讓約 10%，顯示目前股價被低估"}}, {"@type": "Question", "name": "操作 SOFI Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "可選擇履約價 11.5、損益平衡 11.02 的 Cash‑Secured Put，年化權利金 40.09%，但需留意公司指引下修與分析師降目標的新聞風險，若股價跌破平衡點可能被指派持股"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,30 +25,37 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">SOFI</h1>
-            <span class="text-lg text-slate-300">$13.06</span>
-            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+            <span class="text-lg text-slate-300">$12.93</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T03:47:58Z</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:45:42Z｜估值方式：EPS 備援 (16x)｜WACC：13.5%</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">DCF 合理價</div>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">$None</div>
+            <div class="text-xs text-slate-400">參考估值 (EPS)</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$14.36</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：10.0%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
-            <div class="text-2xl font-bold text-sky-400 mt-1">$12.0</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$11.50</div>
+            <div class="text-xs text-slate-500 mt-1">到期日：2027-01-29</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">39.32%</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">44.6%</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">雖然目前缺乏明確的 DCF 合理價，但以現價 $13.06 實施 $12 履約價的 cash‑secured put，可獲得 34.82% 年化權利金（含 SGOV 39.32%），提供穩定現金回報。此策略符合 Wheel 收租邏輯，透過賣出低價位看跌期權收取高額權利金，同時保有持股機會。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">SOFI 現價12.93 低於 DCF 合理價14.36，約有 10% 安全邊際；同時可透過 Wheel 策略賣出 2027-01-29 到期、履約價 11.5 的現金擔保賣權，年化權利金 40.09% 形成額外收益</p>
+        </section>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">近期財報雖超預期，但指引下修與分析師降目標，導致股價下跌，屬於新聞面風險</p>
         </section>
 
         <section class="space-y-3">
@@ -56,12 +63,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">SOFI 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據模型資料，DCF 合理價未提供，現價 $13.06 低於部分分析師的目標價 $15，顯示相對被低估，但需留意近期分析師大幅下修至 $2.5 的風險。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">依據模型，DCF 合理價 14.36 高於現價 12.93，折讓約 10%，顯示目前股價被低估</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 SOFI Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">應選擇低於現價的履約價（如 $12）以取得折價，同時關注近期分析師降目標價與盈利不確定性，避免在高波動期間過度曝險。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">可選擇履約價 11.5、損益平衡 11.02 的 Cash‑Secured Put，年化權利金 40.09%，但需留意公司指引下修與分析師降目標的新聞風險，若股價跌破平衡點可能被指派持股</p>
             </div>
             
         </section>

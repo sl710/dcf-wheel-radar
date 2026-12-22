@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TPR DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="TPR 最新現價 $123.14，DCF 合理價 $128.3，推薦 Put 履約價 $115.0。" />
+  <meta name="description" content="TPR 最新現價 $123.91，DCF 合理價 $121.87，推薦 Put 履約價 $115.00。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T03:47:58Z", "mainEntity": [{"@type": "Question", "name": "TPR 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，合理價為 $128.3，現價 $123.14，折讓約 4%，顯示相對低估。"}}, {"@type": "Question", "name": "操作 TPR Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意公司近期將2027財年淨利指引下修的風險，選擇 $115 履約價的 Put 可獲得 21%+ 的年化權利金，同時設定損益兩平 $112.47 以控制下行風險。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:45:42Z", "mainEntity": [{"@type": "Question", "name": "TPR 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據DCF模型，合理價121.87美元，現價123.91美元略高約1.7%，因此目前並未明顯低估，屬於接近公平價位。"}}, {"@type": "Question", "name": "操作 TPR Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意公司近期財報指引下修與Jefferies降級的負面消息，這可能導致股價波動；同時選擇115美元履約價的Cash‑Secured Put，因權利金折價與SGOV收益合計年化23.29%，可提供較高租金，但若股價跌破112.75美元損益平衡點，需承擔實際持股損失。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,30 +25,37 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">TPR</h1>
-            <span class="text-lg text-slate-300">$123.14</span>
-            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+            <span class="text-lg text-slate-300">$123.91</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T03:47:58Z</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:45:42Z｜估值方式：DCF (info_fcf)｜WACC：9.8%</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">DCF 合理價</div>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">$128.3</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$121.87</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：-1.7%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
-            <div class="text-2xl font-bold text-sky-400 mt-1">$115.0</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$115.00</div>
+            <div class="text-xs text-slate-500 mt-1">到期日：2027-01-29</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">25.59%</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">23.3%</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">TPR 目前股價 $123.14 低於 DCF 合理價 $128.3，提供約 4% 安全邊際；同時可透過 Cash‑Secured Put 以 $115 履約價賣出，年化權利金 21.09%（含 SGOV 25.59%），符合 Wheel 收租模型的高現金回報與保護性下限。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">雖然現價123.91美元略高於DCF合理價121.87美元，安全邊際僅為-1.67%，但股價已接近內在價值，屬於相對合理區間。結合Cash‑Secured Put至2027年1月29日履約價115美元，可獲得年化權利金18.79%（含SGOV綜合23.29%），提供穩定租金收益。若股價持平或回落至履約價以下，投資者可以低於市場的成本取得股票，進一步降低持有風險。</p>
+        </section>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">近期財報指引下修與Jefferies將TPR降級至Hold，形成顯著利空風險</p>
         </section>
 
         <section class="space-y-3">
@@ -56,12 +63,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">TPR 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，合理價為 $128.3，現價 $123.14，折讓約 4%，顯示相對低估。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">根據DCF模型，合理價121.87美元，現價123.91美元略高約1.7%，因此目前並未明顯低估，屬於接近公平價位。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 TPR Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需留意公司近期將2027財年淨利指引下修的風險，選擇 $115 履約價的 Put 可獲得 21%+ 的年化權利金，同時設定損益兩平 $112.47 以控制下行風險。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">需留意公司近期財報指引下修與Jefferies降級的負面消息，這可能導致股價波動；同時選擇115美元履約價的Cash‑Secured Put，因權利金折價與SGOV收益合計年化23.29%，可提供較高租金，但若股價跌破112.75美元損益平衡點，需承擔實際持股損失。</p>
             </div>
             
         </section>
