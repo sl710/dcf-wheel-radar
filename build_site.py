@@ -1,35 +1,20 @@
 import json
 import os
-from datetime import datetime, timezone
-from pathlib import Path
 
-# ==========================================
-# 1. 基本設定
-# ==========================================
 SITE_URL = os.getenv("SITE_URL", "https://dcf-wheel-radar.vercel.app").rstrip("/")
-INPUT_CANDIDATES = [
-    Path("data/daily_report.json"),
-    Path("data/daily_signals.json"),
-]
-OUTPUT_DIR = Path("public")
-
-
-def load_data() -> dict:
-    for p in INPUT_CANDIDATES:
-        if p.exists():
-            with p.open("r", encoding="utf-8") as f:
-                return json.load(f)
-    raise FileNotFoundError("找不到 data/daily_report.json 或 data/daily_signals.json")
+DATA_PATH = os.path.join("data", "daily_report.json")
+PUBLIC_DIR = "public"
+STOCK_DIR = os.path.join(PUBLIC_DIR, "stock")
+API_DIR = os.path.join(PUBLIC_DIR, "api", "v1")
 
 
 def get_items(data: dict) -> list:
-    """兼容各種 JSON 輸出鍵名（優先讀取 top_5_enriched）"""
+    """兼容多種 JSON 陣列鍵名，優先讀取 top_5_enriched"""
     return (
         data.get("top_5_enriched")
         or data.get("top_5_signals")
         or data.get("top_5")
         or data.get("results")
-        or data.get("all_watchlist")
         or []
     )
 
@@ -52,335 +37,296 @@ def safe_pct(val, fallback="不適用") -> str:
         return fallback
 
 
-def get_risk_badge(ai_data: dict) -> tuple[str, str, str]:
+def get_risk_badge(ai_data: dict) -> tuple[str, str]:
     """
-    回傳 (標籤文字, 文字色, 背景色)
-    消除全紅燈警示疲勞，改為紅/黃/綠三級分色。
+    回傳 (Tailwind class, 標籤文字)
+    支援 risk_level 與字串型 risk_flag（例如 HIGH_EARNINGS_OR_NEWS），消除警示疲勞。
     """
     if not isinstance(ai_data, dict):
-        return "中性關注", "#fbbf24", "rgba(245, 158, 11, 0.16)"
+        return "bg-amber-500/20 text-amber-300 border border-amber-500/30", "中性關注"
 
     level = str(ai_data.get("risk_level", "")).lower().strip()
     news_flag = ai_data.get("has_major_risk")
     if news_flag is None:
         news_flag = ai_data.get("risk_flag")
+    flag_upper = str(news_flag or "").upper()
 
-    if level in ("high", "red", "高", "高風險") or news_flag is True:
-        return "高風險警示", "#f87171", "rgba(239, 68, 68, 0.16)"
-    if level in ("low", "green", "低", "無異常") or news_flag is False:
-        return "無重大異常", "#34d399", "rgba(16, 185, 129, 0.16)"
-    return "中性關注", "#fbbf24", "rgba(245, 158, 11, 0.16)"
+    if level in ("high", "red", "高", "高風險") or news_flag is True or "HIGH" in flag_upper:
+        return "bg-rose-500/20 text-rose-300 border border-rose-500/30", "高風險警示"
+    if level in ("low", "green", "低", "無異常") or news_flag is False or "LOW" in flag_upper:
+        return "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30", "無重大異常"
+    return "bg-amber-500/20 text-amber-300 border border-amber-500/30", "中性關注"
 
 
-# ==========================================
-# 2. 共用樣式
-# ==========================================
-BASE_CSS = """
-:root {
-  --bg: #0b1020;
-  --card: #131a2e;
-  --card-inner: #0f1628;
-  --border: #24304d;
-  --text: #e5ecff;
-  --muted: #93a4c9;
-  --accent: #34d399;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
-a { color: inherit; text-decoration: none; }
-.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 14px;
-  margin-bottom: 24px;
-}
-.brand { font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
-.nav-links a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
-.nav-links a:hover { color: var(--text); }
-.subtitle { color: var(--muted); font-size: 0.92rem; margin: 6px 0 22px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-  gap: 18px;
-}
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-.card {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.card:hover { transform: translateY(-2px); border-color: #3b4f7d; }
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.ticker-group { display: flex; align-items: baseline; gap: 10px; }
-.rank { color: var(--muted); font-size: 0.95rem; font-weight: 700; }
-.ticker { font-size: 1.4rem; font-weight: 800; }
-.spot { color: var(--muted); font-size: 0.98rem; }
-.badge {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.metric-box {
-  background: var(--card-inner);
-  border: 1px solid #1d2742;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-.metric-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; }
-.metric-val { font-size: 1.05rem; font-weight: 700; }
-.thesis {
-  color: #cbd5f0;
-  font-size: 0.9rem;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  margin-bottom: 18px;
-}
-.faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
-.faq-item:first-child { border-top: none; padding-top: 0; }
-.faq-q { font-weight: 700; margin-bottom: 4px; }
-.faq-a { color: #cbd5f0; margin: 0; font-size: 0.94rem; }
-footer {
-  margin-top: 36px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.82rem;
-}
+def render_html_shell(title: str, description: str, body_html: str, json_ld: dict | None = None) -> str:
+    json_ld_tag = ""
+    if json_ld:
+        json_ld_tag = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content="{description}" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  {json_ld_tag}
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
+    {body_html}
+  </main>
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
+  </footer>
+</body>
+</html>
 """
 
 
-def render_index(data: dict) -> str:
-    updated_at = data.get("generated_at_utc", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    items = get_items(data)
-    cards_html = []
+def build_stock_pages(data: dict):
+    os.makedirs(STOCK_DIR, exist_ok=True)
+    updated_at = data.get("generated_at_utc", "")
+    top_5 = get_items(data)
 
-    for idx, item in enumerate(items, start=1):
-        ticker = item.get("ticker", "UNKNOWN")
-        spot_str = safe_money(item.get("spot_price"), "資料待補")
+    for item in top_5:
+        t = item["ticker"]
+        spot_str = safe_money(item.get("spot_price"))
+        dcf = item.get("dcf") or {}
+        csp = item.get("best_csp") or {}
+        ai = item.get("ai_analysis") or {}
+        faqs = ai.get("seo_faqs") or []
+
+        iv_raw = dcf.get("intrinsic_value")
+        iv_str = safe_money(iv_raw, "資料待補")
+        val_method = dcf.get("valuation_method") or "DCF"
+        val_label = "DCF 合理價" if "DCF" in val_method else ("參考估值 (EPS)" if "EPS" in val_method else "估值狀態")
+        mos_str = safe_pct(dcf.get("margin_of_safety_pct"), "不適用")
+        wacc_str = safe_pct(dcf.get("wacc_pct"), "9.5%")
+
+        strike_str = safe_money(csp.get("strike"), "無符合條件") if csp else "無符合條件"
+        yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
+        exp_str = csp.get("expiration", "—") if csp else "—"
+
+        badge_cls, badge_txt = get_risk_badge(ai)
+        risk_note = (
+            ai.get("risk_note")
+            or ai.get("risk_summary")
+            or ai.get("news_summary")
+            or "近期無重大異常摘要。"
+        )
+
+        faqs_html = "".join(
+            f"""
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">{f.get('q', '')}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">{f.get('a', '')}</p>
+            </div>
+            """
+            for f in faqs if isinstance(f, dict)
+        )
+
+        body = f"""
+        <div class="mb-6">
+          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
+          <div class="flex items-center gap-3 mt-3">
+            <h1 class="text-3xl font-bold text-white">{t}</h1>
+            <span class="text-lg text-slate-300">{spot_str}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold {badge_cls}">{badge_txt}</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：{updated_at}｜估值方式：{val_method}｜WACC：{wacc_str}</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">{val_label}</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">{iv_str}</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：{mos_str}</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">{strike_str}</div>
+            <div class="text-xs text-slate-500 mt-1">到期日：{exp_str}</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">{yield_str}</div>
+          </div>
+        </div>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">{ai.get('trade_thesis', '暫無分析')}</p>
+        </section>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">{risk_note}</p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
+          {faqs_html or '<p class="text-xs text-slate-400">暫無 FAQ 資料。</p>'}
+        </section>
+        """
+
+        json_ld = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "dateModified": updated_at,
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": f.get("q", ""),
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": f.get("a", ""),
+                    },
+                }
+                for f in faqs if isinstance(f, dict)
+            ],
+        }
+
+        html = render_html_shell(
+            title=f"{t} DCF 合理價與 Wheel 選擇權策略分析",
+            description=f"{t} 最新現價 {spot_str}，{val_label} {iv_str}，推薦 Put 履約價 {strike_str}。",
+            body_html=body,
+            json_ld=json_ld,
+        )
+        with open(os.path.join(STOCK_DIR, f"{t.lower()}.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+
+
+def build_index_page(data: dict):
+    updated_at = data.get("generated_at_utc", "")
+    top_5 = get_items(data)
+    cards_html = ""
+
+    for rank, item in enumerate(top_5, start=1):
+        t = item["ticker"]
+        spot_str = safe_money(item.get("spot_price"))
         dcf = item.get("dcf") or {}
         csp = item.get("best_csp") or {}
         ai = item.get("ai_analysis") or {}
 
-        dcf_val = dcf.get("intrinsic_value")
         val_method = dcf.get("valuation_method") or "DCF"
-        dcf_label = "DCF 合理價" if "DCF" in val_method else ("參考估值 (EPS)" if "EPS" in val_method else "估值狀態")
-        dcf_str = safe_money(dcf_val, "資料待補")
-
+        val_label = "DCF 合理價" if "DCF" in val_method else ("參考估值 (EPS)" if "EPS" in val_method else "估值狀態")
+        iv_str = safe_money(dcf.get("intrinsic_value"), "資料待補")
         strike_str = safe_money(csp.get("strike"), "無符合條件") if csp else "無符合條件"
         yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
 
-        badge_text, badge_fg, badge_bg = get_risk_badge(ai)
-        thesis = ai.get("trade_thesis") or "暫無 AI 交易劇本，請檢視定量數據與最新財報。"
+        badge_cls, badge_txt = get_risk_badge(ai)
 
-        cards_html.append(f"""
-        <a class="card" href="stock/{ticker.lower()}.html">
-          <div class="card-top">
-            <div class="ticker-group">
-              <span class="rank">#{idx}</span>
-              <span class="ticker">{ticker}</span>
-              <span class="spot">{spot_str}</span>
+        cards_html += f"""
+        <a href="/stock/{t.lower()}.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#{rank}</span>
+              <h2 class="text-xl font-bold text-white">{t}</h2>
+              <span class="text-sm text-slate-400">{spot_str}</span>
             </div>
-            <span class="badge" style="color:{badge_fg}; background:{badge_bg};">{badge_text}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold {badge_cls}">{badge_txt}</span>
           </div>
-          <div class="metrics">
-            <div class="metric-box">
-              <div class="metric-label">{dcf_label}</div>
-              <div class="metric-val" style="color:{'#34d399' if dcf_val else '#93a4c9'};">{dcf_str}</div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">{val_label}</div>
+              <div class="text-sm font-semibold text-emerald-400">{iv_str}</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">推薦 Put 履約價</div>
-              <div class="metric-val">{strike_str}</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">{strike_str}</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">含 SGOV 年化</div>
-              <div class="metric-val">{yield_str}</div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">含 SGOV 年化</div>
+              <div class="text-sm font-semibold text-emerald-300">{yield_str}</div>
             </div>
           </div>
-          <p class="thesis">{thesis}</p>
+          <p class="text-xs text-slate-300 line-clamp-2">{ai.get('trade_thesis', '')}</p>
         </a>
-        """)
+        """
 
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今日 Top 5 美股安全邊際 × Wheel 收租雷達</title>
-  <style>{BASE_CSS}</style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <a class="brand" href="index.html">DCF × Wheel 雷達站</a>
-      <nav class="nav-links">
-        <a href="llms.txt">llms.txt</a>
-        <a href="api/v1/latest.json">JSON API</a>
-      </nav>
-    </header>
-    <h1>今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
-    <p class="subtitle">更新時間 (UTC)：{updated_at}｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
-    <div class="grid">
-      {''.join(cards_html)}
+    body = f"""
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
+      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：{updated_at}｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
     </div>
-    <footer>
-      免責聲明：本網站僅供量化研究、系統架構與 AI 應用技術展示，不構成任何投資建議。
-    </footer>
-  </div>
-</body>
-</html>
-"""
+    <div class="grid md:grid-cols-2 gap-4">
+      {cards_html}
+    </div>
+    """
 
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "DCF × Wheel Strategy Daily Radar",
+        "url": SITE_URL,
+        "dateModified": updated_at,
+    }
 
-def render_stock_page(item: dict, updated_at: str) -> str:
-    ticker = item.get("ticker", "UNKNOWN")
-    spot_str = safe_money(item.get("spot_price"))
-    dcf = item.get("dcf") or {}
-    csp = item.get("best_csp") or {}
-    ai = item.get("ai_analysis") or {}
-
-    dcf_str = safe_money(dcf.get("intrinsic_value"), "資料待補")
-    mos_str = safe_pct(dcf.get("margin_of_safety_pct"), "不適用")
-    wacc_str = safe_pct(dcf.get("wacc_pct"), "9.5%")
-    method_str = dcf.get("valuation_method") or "DCF"
-
-    strike_str = safe_money(csp.get("strike"), "無符合條件") if csp else "無符合條件"
-    exp_str = csp.get("expiration", "—") if csp else "—"
-    yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
-
-    badge_text, badge_fg, badge_bg = get_risk_badge(ai)
-    thesis = ai.get("trade_thesis") or "暫無 AI 交易劇本。"
-    risk_summary = (
-        ai.get("risk_note")
-        or ai.get("risk_summary")
-        or ai.get("news_summary")
-        or "近期無重大異常摘要。"
+    html = render_html_shell(
+        title="今日 Top 5 美股安全邊際 × Wheel 收租雷達",
+        description="結合兩階段 DCF 估值與 25–55 DTE Cash-Secured Put 篩選的每日自動化美股雷達。",
+        body_html=body,
+        json_ld=json_ld,
     )
-    faqs = ai.get("seo_faqs") or []
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    with open(os.path.join(PUBLIC_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
 
-    faq_html = "".join(
-        f'<div class="faq-item"><div class="faq-q">{f.get("q", "")}</div><p class="faq-a">{f.get("a", "")}</p></div>'
-        for f in faqs if isinstance(f, dict)
-    ) or '<p class="faq-a">暫無常見問題資料。</p>'
 
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{ticker} DCF × Wheel 分析 | 雷達站</title>
-  <style>{BASE_CSS}</style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <a class="brand" href="../index.html">← DCF × Wheel 雷達站</a>
-      <nav class="nav-links">
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../api/v1/latest.json">JSON API</a>
-      </nav>
-    </header>
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
-      <h1 style="margin:0;">{ticker} — {spot_str}</h1>
-      <span class="badge" style="color:{badge_fg}; background:{badge_bg};">{badge_text}</span>
-    </div>
-    <p class="subtitle">更新時間 (UTC)：{updated_at}｜估值方式：{method_str}｜WACC：{wacc_str}</p>
+def build_aeo_files(data: dict):
+    os.makedirs(API_DIR, exist_ok=True)
+    updated_at = data.get("generated_at_utc", "")
+    top_5 = get_items(data)
+    tickers = [item["ticker"] for item in top_5]
 
-    <div class="metrics" style="margin-bottom:20px;">
-      <div class="metric-box"><div class="metric-label">合理價</div><div class="metric-val" style="color:#34d399;">{dcf_str}</div></div>
-      <div class="metric-box"><div class="metric-label">安全邊際</div><div class="metric-val">{mos_str}</div></div>
-      <div class="metric-box"><div class="metric-label">Put 履約價 / 到期</div><div class="metric-val">{strike_str} ({exp_str})</div></div>
-    </div>
+    with open(os.path.join(API_DIR, "latest.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
 
-    <div class="panel">
-      <h2 style="margin-top:0;">交易劇本 (Trade Thesis)</h2>
-      <p style="margin-bottom:0; color:#cbd5f0;">{thesis}</p>
-    </div>
+    llms_txt = f"""# DCF × Wheel Strategy Daily Radar
 
-    <div class="panel">
-      <h2 style="margin-top:0;">新聞風險摘要</h2>
-      <p style="margin-bottom:0; color:#cbd5f0;">{risk_summary}</p>
-      <p style="margin-top:10px; color:#93a4c9; font-size:0.88rem;">含 SGOV 預估年化殖利率：{yield_str}</p>
-    </div>
+> Automated daily US stock valuation (2-stage DCF with dynamic WACC & 3-tier FCF fallback) and Cash-Secured Put (Wheel strategy) radar.
+> Last updated (UTC): {updated_at}
 
-    <div class="panel">
-      <h2 style="margin-top:0;">常見問題 (FAQ)</h2>
-      {faq_html}
-    </div>
+## Endpoints
+- [Latest JSON API]({SITE_URL}/api/v1/latest.json)
+- [Homepage]({SITE_URL}/)
 
-    <footer>免責聲明：本頁面僅供量化研究與技術展示，不構成任何投資建議。</footer>
-  </div>
-</body>
-</html>
+## Today's Top 5 Signals
+""" + "\n".join([f"- [{t}]({SITE_URL}/stock/{t.lower()}.html)" for t in tickers]) + """
+
+## Disclaimer
+All data, DCF valuation models, and AI-generated summaries are automatically produced for technical demonstration and quantitative research only. Nothing on this site constitutes financial or investment advice.
 """
 
-
-def render_llms_txt(data: dict) -> str:
-    updated_at = data.get("generated_at_utc", "")
-    items = get_items(data)
-    lines = [
-        "# DCF × Wheel 雷達站",
-        f"Updated (UTC): {updated_at}",
-        f"API: {SITE_URL}/api/v1/latest.json",
-        "",
-        "## Today's Top 5",
-    ]
-    for item in items:
-        t = item.get("ticker", "")
-        dcf_val = safe_money((item.get("dcf") or {}).get("intrinsic_value"), "N/A")
-        lines.append(f"- {t}: DCF {dcf_val} -> {SITE_URL}/stock/{t.lower()}.html")
-    return "\n".join(lines) + "\n"
+    with open(os.path.join(PUBLIC_DIR, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(llms_txt)
 
 
 def main():
-    data = load_data()
-    updated_at = data.get("generated_at_utc", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    items = get_items(data)
+    with open(DATA_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
 
-    (OUTPUT_DIR / "stock").mkdir(parents=True, exist_ok=True)
-    (OUTPUT_DIR / "api" / "v1").mkdir(parents=True, exist_ok=True)
-
-    (OUTPUT_DIR / "index.html").write_text(render_index(data), encoding="utf-8")
-    (OUTPUT_DIR / "llms.txt").write_text(render_llms_txt(data), encoding="utf-8")
-    (OUTPUT_DIR / "api" / "v1" / "latest.json").write_text(
-        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-    for item in items:
-        t = item.get("ticker", "").lower()
-        if t:
-            (OUTPUT_DIR / "stock" / f"{t}.html").write_text(
-                render_stock_page(item, updated_at), encoding="utf-8"
-            )
-
-    print(f"✅ 已完成建置：{len(items)} 檔個股頁、index.html、llms.txt、api/v1/latest.json")
+    build_stock_pages(data)
+    build_index_page(data)
+    build_aeo_files(data)
+    print(f"Static site and AEO files built successfully in '{PUBLIC_DIR}/'.")
 
 
 if __name__ == "__main__":
