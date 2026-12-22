@@ -1,5 +1,5 @@
 # DCF × Wheel 雷達站
-Updated (UTC): 2026-12-22T14:19:53Z
+Updated (UTC): 2026-12-22T14:27:44Z
 API: https://dcf-wheel-radar.vercel.app/api/v1/latest.json
 
 ## Today's Top 5
