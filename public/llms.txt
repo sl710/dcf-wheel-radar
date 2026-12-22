@@ -1,5 +1,10 @@
 # DCF × Wheel 雷達站
-Updated (UTC): 2026-12-22T14:27:44Z
+Updated (UTC): 2026-12-22T14:36:59Z
 API: https://dcf-wheel-radar.vercel.app/api/v1/latest.json
 
 ## Today's Top 5
+- ORCL: DCF $173.89 -> https://dcf-wheel-radar.vercel.app/stock/orcl.html
+- NOW: DCF $174.15 -> https://dcf-wheel-radar.vercel.app/stock/now.html
+- ICHR: DCF $55.48 -> https://dcf-wheel-radar.vercel.app/stock/ichr.html
+- INTC: DCF $3.30 -> https://dcf-wheel-radar.vercel.app/stock/intc.html
+- NVDA: DCF $56.19 -> https://dcf-wheel-radar.vercel.app/stock/nvda.html

@@ -3,77 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INTC DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="INTC 最新現價 $59.2，DCF 合理價 $3.3，推薦 Put 履約價 $53.0。" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:06:50Z", "mainEntity": [{"@type": "Question", "name": "INTC 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據DCF模型，合理價約3.3美元，遠低於目前59.2美元的市場價格，顯示股價並未低估，反而顯著高估。"}}, {"@type": "Question", "name": "操作 INTC Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意履約價53美元低於現價，權利金年化57%相對吸引；同時注意近期訴訟、分析師降級及PC需求疲弱等負面新聞，若股價跌破損益兩平點49.81美元可能被指派，並考慮持有SGOV降低波動風險。"}}]}</script>
+  <title>INTC DCF × Wheel 分析 | 雷達站</title>
+  <style>
+:root {
+  --bg: #0b1020;
+  --card: #131a2e;
+  --card-inner: #0f1628;
+  --border: #24304d;
+  --text: #e5ecff;
+  --muted: #93a4c9;
+  --accent: #34d399;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+.brand { font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.nav-links a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+.nav-links a:hover { color: var(--text); }
+.subtitle { color: var(--muted); font-size: 0.92rem; margin: 6px 0 22px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 18px;
+}
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: #3b4f7d; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.ticker-group { display: flex; align-items: baseline; gap: 10px; }
+.rank { color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+.ticker { font-size: 1.4rem; font-weight: 800; }
+.spot { color: var(--muted); font-size: 0.98rem; }
+.badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.metric-box {
+  background: var(--card-inner);
+  border: 1px solid #1d2742;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.metric-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; }
+.metric-val { font-size: 1.05rem; font-weight: 700; }
+.thesis {
+  color: #cbd5f0;
+  font-size: 0.9rem;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+.faq-item:first-child { border-top: none; padding-top: 0; }
+.faq-q { font-weight: 700; margin-bottom: 4px; }
+.faq-a { color: #cbd5f0; margin: 0; font-size: 0.94rem; }
+footer {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
-  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
-      <nav class="flex items-center gap-4 text-xs text-slate-400">
-        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
-        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../index.html">← DCF × Wheel 雷達站</a>
+      <nav class="nav-links">
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../api/v1/latest.json">JSON API</a>
       </nav>
+    </header>
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+      <h1 style="margin:0;">INTC — $56.91</h1>
+      <span class="badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">中性關注</span>
     </div>
-  </header>
+    <p class="subtitle">更新時間 (UTC)：2026-12-22T14:36:59Z｜估值方式：DCF (info_fcf)｜WACC：13.5%</p>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
-    
-        <div class="mb-6">
-          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
-          <div class="flex items-center gap-3 mt-3">
-            <h1 class="text-3xl font-bold text-white">INTC</h1>
-            <span class="text-lg text-slate-300">$59.2</span>
-            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
-          </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:06:50Z</p>
-        </div>
+    <div class="metrics" style="margin-bottom:20px;">
+      <div class="metric-box"><div class="metric-label">合理價</div><div class="metric-val" style="color:#34d399;">$3.30</div></div>
+      <div class="metric-box"><div class="metric-label">安全邊際</div><div class="metric-val">-1624.8%</div></div>
+      <div class="metric-box"><div class="metric-label">Put 履約價 / 到期</div><div class="metric-val">$52.00 (2027-01-29)</div></div>
+    </div>
 
-        <div class="grid md:grid-cols-3 gap-4 mb-6">
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">DCF 合理價</div>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">$3.3</div>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
-            <div class="text-2xl font-bold text-sky-400 mt-1">$53.0</div>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">62.22%</div>
-          </div>
-        </div>
+    <div class="panel">
+      <h2 style="margin-top:0;">交易劇本 (Trade Thesis)</h2>
+      <p style="margin-bottom:0; color:#cbd5f0;">雖然DCF模型顯示內在價值約3.3美元，遠低於現價56.91美元，屬於高估，但透過 Wheel 策略以 52美元履約價的 Cash‑Secured Put 可取得年化 50.61% 權利金，降低持有成本並提供現金流；若股價持平或下跌，仍可以折價取得股票，符合收租邏輯。</p>
+    </div>
 
-        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
-          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">雖然DCF模型顯示合理價僅約3.3美元，安全邊際為負，現價遠高於內在價值，但透過在53美元履約價賣出Cash‑Secured Put，可取得57.72%年化權利金（含SGOV綜合62.22%），以高租金收益抵銷估值風險，符合Wheel收租邏輯。</p>
-        </section>
+    <div class="panel">
+      <h2 style="margin-top:0;">新聞風險摘要</h2>
+      <p style="margin-bottom:0; color:#cbd5f0;">近期有投資人提起訴訟、分析師降級及 PC 需求疲弱的負面消息，可能衝擊營收與股價</p>
+      <p style="margin-top:10px; color:#93a4c9; font-size:0.88rem;">含 SGOV 預估年化殖利率：55.1%</p>
+    </div>
 
-        <section class="space-y-3">
-          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
-          
-            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">INTC 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據DCF模型，合理價約3.3美元，遠低於目前59.2美元的市場價格，顯示股價並未低估，反而顯著高估。</p>
-            </div>
-            
-            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">操作 INTC Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需留意履約價53美元低於現價，權利金年化57%相對吸引；同時注意近期訴訟、分析師降級及PC需求疲弱等負面新聞，若股價跌破損益兩平點49.81美元可能被指派，並考慮持有SGOV降低波動風險。</p>
-            </div>
-            
-        </section>
-        
-  </main>
+    <div class="panel">
+      <h2 style="margin-top:0;">常見問題 (FAQ)</h2>
+      <div class="faq-item"><div class="faq-q">INTC 目前股價被低估嗎？</div><p class="faq-a">根據DCF模型內在價值約3.3美元，遠低於現價56.91美元，顯示目前股價被嚴重高估。</p></div><div class="faq-item"><div class="faq-q">操作 INTC Wheel 策略要注意什麼？</div><p class="faq-a">需留意近期的訴訟與分析師降級風險，選擇履約價52美元的 Put 可獲得約50%年化權利金，但若股價持續下跌至損益平衡點49.26美元以下，可能面臨虧損。</p></div>
+    </div>
 
-  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
-    <p>
-      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
-      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
-    </p>
-    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
-  </footer>
+    <footer>免責聲明：本頁面僅供量化研究與技術展示，不構成任何投資建議。</footer>
+  </div>
 </body>
 </html>
