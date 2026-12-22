@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVDA DCF 合理價與 Wheel 選擇權策略分析</title>
+  <meta name="description" content="NVDA 最新現價 $141.44，DCF 合理價 $56.19，推薦 Put 履約價 $130.0。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:06:50Z", "mainEntity": [{"@type": "Question", "name": "NVDA 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據DCF模型，合理價為56.19美元，遠低於現價141.44美元，顯示從估值角度看目前股價被高估。"}}, {"@type": "Question", "name": "操作 NVDA Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "選擇130美元履約價的Cash‑Secured Put，可獲得約47.29%（含SGOV 51.79%）的年化權利金；需留意近期訴訟與股價下跌的新聞風險，若股價跌破損益平衡點123.6美元，可能面臨實際持股損失。"}}]}</script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
+    
+        <div class="mb-6">
+          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
+          <div class="flex items-center gap-3 mt-3">
+            <h1 class="text-3xl font-bold text-white">NVDA</h1>
+            <span class="text-lg text-slate-300">$141.44</span>
+            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:06:50Z</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">DCF 合理價</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$56.19</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$130.0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">51.79%</div>
+          </div>
+        </div>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">雖然DCF模型顯示目前股價遠高於內在價，但透過Cash‑Secured Put策略，可在130美元履約價賣出認沽，取得年化近47%權利金，若股價回落至損益平衡點123.6美元仍可保本；高權利金收入可在波動期間提供現金流，降低持有成本。</p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
+          
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">NVDA 目前股價被低估嗎？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據DCF模型，合理價為56.19美元，遠低於現價141.44美元，顯示從估值角度看目前股價被高估。</p>
+            </div>
+            
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">操作 NVDA Wheel 策略要注意什麼？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">選擇130美元履約價的Cash‑Secured Put，可獲得約47.29%（含SGOV 51.79%）的年化權利金；需留意近期訴訟與股價下跌的新聞風險，若股價跌破損益平衡點123.6美元，可能面臨實際持股損失。</p>
+            </div>
+            
+        </section>
+        
+  </main>
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
+  </footer>
+</body>
+</html>

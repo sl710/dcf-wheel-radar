@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTC DCF 合理價與 Wheel 選擇權策略分析</title>
+  <meta name="description" content="INTC 最新現價 $59.2，DCF 合理價 $3.3，推薦 Put 履約價 $53.0。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:06:50Z", "mainEntity": [{"@type": "Question", "name": "INTC 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據DCF模型，合理價約3.3美元，遠低於目前59.2美元的市場價格，顯示股價並未低估，反而顯著高估。"}}, {"@type": "Question", "name": "操作 INTC Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意履約價53美元低於現價，權利金年化57%相對吸引；同時注意近期訴訟、分析師降級及PC需求疲弱等負面新聞，若股價跌破損益兩平點49.81美元可能被指派，並考慮持有SGOV降低波動風險。"}}]}</script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
+    
+        <div class="mb-6">
+          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
+          <div class="flex items-center gap-3 mt-3">
+            <h1 class="text-3xl font-bold text-white">INTC</h1>
+            <span class="text-lg text-slate-300">$59.2</span>
+            <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:06:50Z</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">DCF 合理價</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$3.3</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$53.0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">62.22%</div>
+          </div>
+        </div>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">雖然DCF模型顯示合理價僅約3.3美元，安全邊際為負，現價遠高於內在價值，但透過在53美元履約價賣出Cash‑Secured Put，可取得57.72%年化權利金（含SGOV綜合62.22%），以高租金收益抵銷估值風險，符合Wheel收租邏輯。</p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
+          
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">INTC 目前股價被低估嗎？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據DCF模型，合理價約3.3美元，遠低於目前59.2美元的市場價格，顯示股價並未低估，反而顯著高估。</p>
+            </div>
+            
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">操作 INTC Wheel 策略要注意什麼？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">需留意履約價53美元低於現價，權利金年化57%相對吸引；同時注意近期訴訟、分析師降級及PC需求疲弱等負面新聞，若股價跌破損益兩平點49.81美元可能被指派，並考慮持有SGOV降低波動風險。</p>
+            </div>
+            
+        </section>
+        
+  </main>
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
+  </footer>
+</body>
+</html>

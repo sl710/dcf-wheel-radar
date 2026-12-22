@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOW DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="NOW 最新現價 $78.59，DCF 合理價 $149.19，推薦 Put 履約價 $72.0。" />
+  <meta name="description" content="NOW 最新現價 $78.59，DCF 合理價 $174.15，推薦 Put 履約價 $None。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T03:47:58Z", "mainEntity": [{"@type": "Question", "name": "NOW 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，合理價 $149.19 與現價 $78.59 之間有約 47% 的安全邊際，顯示目前股價被顯著低估。"}}, {"@type": "Question", "name": "操作 NOW Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意履約價 $72 與損益兩平點 $68.5 的折價幅度，以及近期因財報不佳、AI 前景疑慮與證券集體訴訟帶來的負面情緒，這些因素可能影響標的股價波動與被行使風險。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:06:50Z", "mainEntity": [{"@type": "Question", "name": "NOW 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，合理價 174.15 美元，現價 78.59 美元，折價約 55%，顯示明顯低估。"}}, {"@type": "Question", "name": "操作 NOW Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意近期的證券集體訴訟與財報不佳可能導致股價波動，選擇履約價有足夠折價且避免過近行使價，以降低被指派買入的風險。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -28,27 +28,27 @@
             <span class="text-lg text-slate-300">$78.59</span>
             <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T03:47:58Z</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:06:50Z</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">DCF 合理價</div>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">$149.19</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$174.15</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
-            <div class="text-2xl font-bold text-sky-400 mt-1">$72.0</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$N/A</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">51.19%</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">N/A%</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">ServiceNow 目前股價 $78.59 明顯低於 DCF 計算的合理價 $149.19，安全邊際約 47%。在此估值差距下，透過 Wheel 策略賣出現金擔保賣權，可取得年化 46.69% 的權利金，若加上 SGOV 結合可達 51.19%，同時持有現金備兌降低下跌風險。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">ServiceNow 目前股價 78.59 美元遠低於 DCF 計算的合理價 174.15 美元，安全邊際逾 50%，具備長期價值；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價持平或上漲時持有低成本股票，符合收租與安全邊際雙重優勢。</p>
         </section>
 
         <section class="space-y-3">
@@ -56,12 +56,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">NOW 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，合理價 $149.19 與現價 $78.59 之間有約 47% 的安全邊際，顯示目前股價被顯著低估。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，合理價 174.15 美元，現價 78.59 美元，折價約 55%，顯示明顯低估。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 NOW Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需留意履約價 $72 與損益兩平點 $68.5 的折價幅度，以及近期因財報不佳、AI 前景疑慮與證券集體訴訟帶來的負面情緒，這些因素可能影響標的股價波動與被行使風險。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">需留意近期的證券集體訴訟與財報不佳可能導致股價波動，選擇履約價有足夠折價且避免過近行使價，以降低被指派買入的風險。</p>
             </div>
             
         </section>
