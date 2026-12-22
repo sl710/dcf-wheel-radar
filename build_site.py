@@ -22,6 +22,17 @@ def load_data() -> dict:
     raise FileNotFoundError("找不到 data/daily_report.json 或 data/daily_signals.json")
 
 
+def get_items(data: dict) -> list:
+    """兼容各種 JSON 輸出鍵名（優先讀取 top_5_signals）"""
+    return (
+        data.get("top_5_signals")
+        or data.get("top_5")
+        or data.get("results")
+        or data.get("all_watchlist")
+        or []
+    )
+
+
 def safe_money(val, fallback="資料待補") -> str:
     if val is None or val == "" or str(val).lower() in ("none", "nan", "n/a"):
         return fallback
@@ -49,7 +60,9 @@ def get_risk_badge(ai_data: dict) -> tuple[str, str, str]:
         return "中性關注", "#fbbf24", "rgba(245, 158, 11, 0.16)"
 
     level = str(ai_data.get("risk_level", "")).lower().strip()
-    news_flag = ai_data.get("has_major_risk") or ai_data.get("risk_flag")
+    news_flag = ai_data.get("has_major_risk")
+    if news_flag is None:
+        news_flag = ai_data.get("risk_flag")
 
     if level in ("high", "red", "高", "高風險") or news_flag is True:
         return "高風險警示", "#f87171", "rgba(239, 68, 68, 0.16)"
@@ -165,7 +178,7 @@ footer {
 
 def render_index(data: dict) -> str:
     updated_at = data.get("generated_at_utc", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    items = data.get("top_5") or data.get("results") or []
+    items = get_items(data)
     cards_html = []
 
     for idx, item in enumerate(items, start=1):
@@ -325,7 +338,7 @@ def render_stock_page(item: dict, updated_at: str) -> str:
 
 def render_llms_txt(data: dict) -> str:
     updated_at = data.get("generated_at_utc", "")
-    items = data.get("top_5") or data.get("results") or []
+    items = get_items(data)
     lines = [
         "# DCF × Wheel 雷達站",
         f"Updated (UTC): {updated_at}",
@@ -343,7 +356,7 @@ def render_llms_txt(data: dict) -> str:
 def main():
     data = load_data()
     updated_at = data.get("generated_at_utc", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    items = data.get("top_5") or data.get("results") or []
+    items = get_items(data)
 
     (OUTPUT_DIR / "stock").mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "api" / "v1").mkdir(parents=True, exist_ok=True)
