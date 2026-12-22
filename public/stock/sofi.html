@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOFI DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="SOFI 最新現價 $13.15，DCF 合理價 $None，推薦 Put 履約價 $12.0。" />
+  <meta name="description" content="SOFI 最新現價 $13.06，DCF 合理價 $None，推薦 Put 履約價 $12.0。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-21T19:48:01Z", "mainEntity": [{"@type": "Question", "name": "SOFI 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "模型未提供 DCF 合理價與安全邊際，無法直接判斷是否低估，需結合市場情緒與技術面進一步評估"}}, {"@type": "Question", "name": "操作 SOFI Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "注意履約價 $12 與損益兩平 $11.72 的折價幅度，並留意近期盈餘超預期卻股價下跌及目標價被下修的新聞風險，避免在高波動期間過度曝險"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T03:47:58Z", "mainEntity": [{"@type": "Question", "name": "SOFI 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據模型資料，DCF 合理價未提供，現價 $13.06 低於部分分析師的目標價 $15，顯示相對被低估，但需留意近期分析師大幅下修至 $2.5 的風險。"}}, {"@type": "Question", "name": "操作 SOFI Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "應選擇低於現價的履約價（如 $12）以取得折價，同時關注近期分析師降目標價與盈利不確定性，避免在高波動期間過度曝險。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">SOFI</h1>
-            <span class="text-lg text-slate-300">$13.15</span>
+            <span class="text-lg text-slate-300">$13.06</span>
             <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-21T19:48:01Z</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T03:47:58Z</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6">
@@ -42,13 +42,13 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">30.64%</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">39.32%</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">SOFI 現價 $13.15 接近可賣出現金保證賣權的履約價 $12，年化權利金 26.14%（含 SGOV 30.64%）提供穩定現金流；即使 DCF 合理價未明確，Wheel 策略透過低位賣出 Put 取得高折價，若被行使則以低於現價的成本持有，符合收租邏輯</p>
+          <p class="text-sm text-slate-300 leading-relaxed">雖然目前缺乏明確的 DCF 合理價，但以現價 $13.06 實施 $12 履約價的 cash‑secured put，可獲得 34.82% 年化權利金（含 SGOV 39.32%），提供穩定現金回報。此策略符合 Wheel 收租邏輯，透過賣出低價位看跌期權收取高額權利金，同時保有持股機會。</p>
         </section>
 
         <section class="space-y-3">
@@ -56,12 +56,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">SOFI 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">模型未提供 DCF 合理價與安全邊際，無法直接判斷是否低估，需結合市場情緒與技術面進一步評估</p>
+              <p class="text-xs text-slate-300 leading-relaxed">根據模型資料，DCF 合理價未提供，現價 $13.06 低於部分分析師的目標價 $15，顯示相對被低估，但需留意近期分析師大幅下修至 $2.5 的風險。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 SOFI Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">注意履約價 $12 與損益兩平 $11.72 的折價幅度，並留意近期盈餘超預期卻股價下跌及目標價被下修的新聞風險，避免在高波動期間過度曝險</p>
+              <p class="text-xs text-slate-300 leading-relaxed">應選擇低於現價的履約價（如 $12）以取得折價，同時關注近期分析師降目標價與盈利不確定性，避免在高波動期間過度曝險。</p>
             </div>
             
         </section>

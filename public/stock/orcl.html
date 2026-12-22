@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ORCL DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="ORCL 最新現價 $120.99，DCF 合理價 $None，推薦 Put 履約價 $113.0。" />
+  <meta name="description" content="ORCL 最新現價 $120.98，DCF 合理價 $None，推薦 Put 履約價 $112.0。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-21T19:48:01Z", "mainEntity": [{"@type": "Question", "name": "ORCL 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "因缺乏具體的DCF合理價，模型無法確認低估或高估，僅能觀察到市場因降級而出現折價。"}}, {"@type": "Question", "name": "操作 ORCL Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "留意履約價113美元的折價、損益平衡109.1美元、權利金年化約39%以及近期分析師降級與客戶集中風險可能帶來的股價波動。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T03:47:58Z", "mainEntity": [{"@type": "Question", "name": "ORCL 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "模型未提供DCF合理價，無法判斷是否低估，建議以基本面與相對估值自行評估。"}}, {"@type": "Question", "name": "操作 ORCL Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "注意112美元履約價相對於現價有折價，年化權利金高達37.09%（含SGOV 41.59%），但需留意分析師降級與客戶集中風險可能導致股價持續下探。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">ORCL</h1>
-            <span class="text-lg text-slate-300">$120.99</span>
+            <span class="text-lg text-slate-300">$120.98</span>
             <span class="text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">注意新聞</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-21T19:48:01Z</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T03:47:58Z</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6">
@@ -38,17 +38,17 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
-            <div class="text-2xl font-bold text-sky-400 mt-1">$113.0</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">$112.0</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">43.87%</div>
+            <div class="text-2xl font-bold text-emerald-300 mt-1">41.59%</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">目前股價120.99美元，透過賣出履約價113美元、損益平衡109.1美元的現金擔保賣權，可取得年化權利金39.37%（含SGOV 43.87%），在缺乏明確DCF安全邊際的情況下，仍能以高收益的Wheel策略收租。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">雖缺乏明確DCF安全邊際，但現價120.98美元相較於112美元履約價仍有折價空間；賣出112美元的Cash‑Secured Put 可獲得年化37.09%權利金，若結合SGOV可提升至41.59%，形成穩定現金流；在股價回升至行使價以上時，可再賣出Covered Call，延續Wheel策略。</p>
         </section>
 
         <section class="space-y-3">
@@ -56,12 +56,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">ORCL 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">因缺乏具體的DCF合理價，模型無法確認低估或高估，僅能觀察到市場因降級而出現折價。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">模型未提供DCF合理價，無法判斷是否低估，建議以基本面與相對估值自行評估。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 ORCL Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">留意履約價113美元的折價、損益平衡109.1美元、權利金年化約39%以及近期分析師降級與客戶集中風險可能帶來的股價波動。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">注意112美元履約價相對於現價有折價，年化權利金高達37.09%（含SGOV 41.59%），但需留意分析師降級與客戶集中風險可能導致股價持續下探。</p>
             </div>
             
         </section>
