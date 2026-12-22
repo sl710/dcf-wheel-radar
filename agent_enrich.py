@@ -46,28 +46,51 @@ def enrich_signal_with_llm(client: OpenAI, signal: Dict, news_text: str) -> Dict
     dcf = signal.get("dcf", {})
     csp = signal.get("best_csp") or {}
 
-    prompt = f"""你是一位資深美股基本面與選擇權分析師。請根據以下「確定性數據」與「近期新聞」，產出結構化的繁體中文 JSON 報告。
-嚴格遵守：不要捏造任何沒出現的數字，語氣冷靜專業、適合散戶與 AI Agent 直接讀取。
+    dcf = item.get("dcf") or {}
+csp = item.get("best_csp")
+val_method = dcf.get("valuation_method") or "DCF"
+is_eps_fallback = "EPS" in val_method
+val_term = "Forward EPS 估算參考價" if is_eps_fallback else "DCF 內在價值"
 
-【股票數據】
-- 代號: {ticker}
-- 現價: ${spot}
-- DCF 合理價: ${dcf.get('intrinsic_value')} (安全邊際: {dcf.get('margin_of_safety_pct')}%)
-- 推薦 Cash-Secured Put: 到期日 {csp.get('expiration')} ({csp.get('dte')} DTE), 履約價 ${csp.get('strike')}, 損益兩平 ${csp.get('breakeven')}, 權利金年化 {csp.get('premium_yield_ann_pct')}%, 含 SGOV 綜合年化 {csp.get('combined_yield_ann_pct')}%
+if csp:
+    csp_instruction = (
+        f"推薦 Put 合約：到期日 {csp.get('expiration')}、履約價 ${csp.get('strike')}、"
+        f"純權利金年化 {csp.get('premium_yield_ann_pct')}%、含 SGOV 年化 {csp.get('combined_yield_ann_pct')}%。"
+        f"請依據此數據撰寫 Wheel 收租與接股邏輯。"
+    )
+else:
+    csp_instruction = (
+        "【重要限制】今日無符合流動性/條件的 Cash-Secured Put 合約 (best_csp 為空)。"
+        "請絕對不要建議或編造任何賣出 Put 的履約價、到期日或年化報酬率，"
+        "在 trade_thesis 中明確說明「今日無符合條件之選擇權合約，建議僅觀察現股估值或等待波動率放大」。"
+    )
 
-【近期新聞】
-{news_text}
+prompt = f"""
+你是一位專業、嚴謹的美股量化與選擇權分析師。請使用繁體中文，針對 {item['ticker']} 產出結構化 JSON 分析。
 
-請只回傳純 JSON（不要包含 Markdown ```json 標記），欄位如下：
+已知定量數據：
+- 現價：${item.get('spot_price')}
+- 估值方式：{val_method}（請務必稱此數字為「{val_term}」，若為 EPS 備援則絕對不可寫成「DCF」！）
+- 估算合理價：${dcf.get('intrinsic_value')}
+- 安全邊際：{dcf.get('margin_of_safety_pct')}%
+- {csp_instruction}
+
+風險分級（risk_flag）嚴格定義（請勿過度警示）：
+- "HIGH"：僅限「未來 7 天內有財報公布、重大訴訟、SEC/監管調查、下市或破產危機」。
+- "MEDIUM"：一般分析師目標價/評等調整、短期股價波動、產業雜音、客戶集中度討論。
+- "LOW"：近期無重大負面事件與財報干擾。
+
+請嚴格回傳合法 JSON，包含以下欄位：
 {{
-  "risk_flag": "LOW" 或 "HIGH_EARNINGS_OR_NEWS",
-  "risk_note": "一句話總結新聞/財報風險（無風險則寫近期無重大利空干擾）",
-  "trade_thesis": "用 2~3 句白話說明為什麼這檔符合 DCF 安全邊際 + Wheel 收租邏輯",
+  "risk_flag": "HIGH" | "MEDIUM" | "LOW",
+  "risk_note": "簡短一句話說明風險或近期焦點",
+  "trade_thesis": "2~3 句簡潔分析（必須與上述估值方式及有無 Put 合約完全一致）",
   "seo_faqs": [
-    {{"q": "{ticker} 目前股價被低估嗎？", "a": "根據模型數據回答..."}},
-    {{"q": "操作 {ticker} Wheel 策略要注意什麼？", "a": "結合履約價折價與新聞風險回答..."}}
+    {{"q": "問題1", "a": "回答1"}},
+    {{"q": "問題2", "a": "回答2"}}
   ]
-}}"""
+}}
+"""
 
     try:
         resp = client.chat.completions.create(
