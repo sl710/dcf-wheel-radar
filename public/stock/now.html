@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOW 合理價估值與賣 Put 策略分析</title>
-  <meta name="description" content="NOW 最新現價 $78.03，DCF 合理價 $174.15，參考 Put 履約價 $70.00。" />
+  <meta name="description" content="NOW 最新現價 $77.62，DCF 合理價 $174.46，參考 Put 履約價 $70.00。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:45:16Z", "mainEntity": [{"@type": "Question", "name": "ServiceNow 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據現金流折現（DCF）估算，合理價約為174.15美元。"}}, {"@type": "Question", "name": "什麼是賣出 Put 收權利金的策略？", "acceptedAnswer": {"@type": "Answer", "text": "投資人以現金作為擔保，賣出一張行使價70美元的 Put，收取權利金；若股價跌破70，投資人必須以70美元買進股票，否則保留權利金作為收益。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T16:02:01Z", "mainEntity": [{"@type": "Question", "name": "ServiceNow 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "依據現金流折現（DCF）模型，合理價約為 $174.46。"}}, {"@type": "Question", "name": "賣出 Put 有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "可以先收取權利金，若股價跌破行使價就以較低價格買進股票，若股價不跌則保留權利金作為額外收益。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">NOW</h1>
-            <span class="text-lg text-slate-300">$78.03</span>
+            <span class="text-lg text-slate-300">$77.62</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:45:16Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：8.6%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T16:02:01Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：8.6%</p>
         </div>
 
         <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日不是當月第三個星期五（屬於週合約），週合約的買賣價差通常較大，成交時請留意滑價。</div>
@@ -36,34 +36,34 @@
         <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">DCF 合理價</div>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">$174.15</div>
-            <div class="text-xs text-slate-500 mt-1">折價空間：55.2%</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$174.46</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：55.5%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$70.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜安全距離：14.0%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜安全距離：13.6%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">39.6% / 44.1%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">40.5% / 45.0%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$1.44</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$1.48</div>
             <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">服務公司目前股價78.03美元，遠低於現金流折現（DCF）估算的合理價174.15美元，折價幅度超過55%，顯示有相當安全邊際。若投資人願意以70美元的履約價賣出 Put，可一次收取約44%年化的權利金，若股價跌破70則以低價取得股票，否則保留權利金。考量訴訟與盈餘不佳的短期風險，建議以此方式先收取現金再視情況決定持股。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算的合理價 $174.46，現價 $77.62 低了約55.5%，提供很大的安全邊際。若以現金擔保賣出行使價 $70 的 Put，可每年收取約45% 的權利金，若股價跌破 $70，則以低價取得股票；若股價持平或上漲，則直接保留權利金收益。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期有訴訟與財報不如預期的負面消息</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期有證券集體訴訟與財報不及預期，可能拖累股價</p>
         </section>
 
         <section class="space-y-3">
@@ -71,12 +71,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">ServiceNow 的合理價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據現金流折現（DCF）估算，合理價約為174.15美元。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">依據現金流折現（DCF）模型，合理價約為 $174.46。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金的策略？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">投資人以現金作為擔保，賣出一張行使價70美元的 Put，收取權利金；若股價跌破70，投資人必須以70美元買進股票，否則保留權利金作為收益。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 有什麼好處？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">可以先收取權利金，若股價跌破行使價就以較低價格買進股票，若股價不跌則保留權利金作為額外收益。</p>
             </div>
             
         </section>
