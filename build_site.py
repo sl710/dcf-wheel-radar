@@ -9,7 +9,6 @@ API_DIR = os.path.join(PUBLIC_DIR, "api", "v1")
 
 
 def get_items(data: dict) -> list:
-    """兼容多種 JSON 陣列鍵名，優先讀取 top_5_enriched"""
     return (
         data.get("top_5_enriched")
         or data.get("top_5_signals")
@@ -38,10 +37,6 @@ def safe_pct(val, fallback="不適用") -> str:
 
 
 def get_risk_badge(ai_data: dict) -> tuple[str, str]:
-    """
-    回傳 (Tailwind class, 標籤文字)
-    支援 risk_level 與字串型 risk_flag（例如 HIGH_EARNINGS_OR_NEWS），消除警示疲勞。
-    """
     if not isinstance(ai_data, dict):
         return "bg-amber-500/20 text-amber-300 border border-amber-500/30", "中性關注"
 
@@ -56,6 +51,26 @@ def get_risk_badge(ai_data: dict) -> tuple[str, str]:
     if level in ("low", "green", "低", "無異常") or news_flag is False or "LOW" in flag_upper:
         return "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30", "無重大異常"
     return "bg-amber-500/20 text-amber-300 border border-amber-500/30", "中性關注"
+
+
+def get_vix_banner_html(data: dict) -> str:
+    mr = data.get("market_regime") or {}
+    vix = mr.get("vix")
+    label = mr.get("label") or "VIX 情緒指標"
+    regime = mr.get("regime", "UNKNOWN")
+    if vix is None:
+        return ""
+    cls = (
+        "bg-rose-500/15 border-rose-500/30 text-rose-300"
+        if regime == "HIGH_FEAR"
+        else ("bg-amber-500/15 border-amber-500/30 text-amber-300" if regime == "GREED" else "bg-sky-500/15 border-sky-500/30 text-sky-300")
+    )
+    return f"""
+    <div class="mb-5 px-4 py-2.5 rounded-xl border text-xs flex items-center justify-between {cls}">
+      <span><strong>市場情緒濾網 (^VIX)：{vix}</strong> — {label}</span>
+      <span class="opacity-75">80% 常規 30–45 DTE / 20% 恐慌子彈</span>
+    </div>
+    """
 
 
 def render_html_shell(title: str, description: str, body_html: str, json_ld: dict | None = None) -> str:
@@ -113,16 +128,26 @@ def build_stock_pages(data: dict):
         ai = item.get("ai_analysis") or {}
         faqs = ai.get("seo_faqs") or []
 
-        iv_raw = dcf.get("intrinsic_value")
-        iv_str = safe_money(iv_raw, "資料待補")
+        iv_str = safe_money(dcf.get("intrinsic_value"), "資料待補")
         val_method = dcf.get("valuation_method") or "DCF"
         val_label = "DCF 合理價" if "DCF" in val_method else ("參考估值 (EPS)" if "EPS" in val_method else "估值狀態")
         mos_str = safe_pct(dcf.get("margin_of_safety_pct"), "不適用")
         wacc_str = safe_pct(dcf.get("wacc_pct"), "9.5%")
 
         strike_str = safe_money(csp.get("strike"), "無符合條件") if csp else "無符合條件"
-        yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
+        pure_yield_str = safe_pct(csp.get("premium_yield_ann_pct"), "不適用") if csp else "不適用"
+        comb_yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
+        discount_str = safe_pct(csp.get("discount_to_spot_pct"), "—") if csp else "—"
         exp_str = csp.get("expiration", "—") if csp else "—"
+        tp50_str = safe_money(csp.get("take_profit_50_price"), "—") if csp else "—"
+
+        exp_warning_html = ""
+        if csp and csp.get("is_monthly_exp") is False:
+            exp_warning_html = (
+                '<div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">'
+                '⚠️ 注意：此合約到期日非當月第三個星期五（非標準月結算日），請留意週合約可能存在較大的買賣價差與流動性折價風險。'
+                '</div>'
+            )
 
         badge_cls, badge_txt = get_risk_badge(ai)
         risk_note = (
@@ -153,7 +178,9 @@ def build_stock_pages(data: dict):
           <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：{updated_at}｜估值方式：{val_method}｜WACC：{wacc_str}</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-4 mb-6">
+        {exp_warning_html}
+
+        <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">{val_label}</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">{iv_str}</div>
@@ -162,11 +189,17 @@ def build_stock_pages(data: dict):
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">{strike_str}</div>
-            <div class="text-xs text-slate-500 mt-1">到期日：{exp_str}</div>
+            <div class="text-xs text-slate-500 mt-1">到期：{exp_str}｜折價：{discount_str}</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">{yield_str}</div>
+            <div class="text-xs text-slate-400">純權利金 / 含 SGOV</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">{pure_yield_str} / {comb_yield_str}</div>
+            <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">50% 止盈買回目標</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">{tp50_str}</div>
+            <div class="text-xs text-slate-500 mt-1">Tastytrade 原則 / DTE 21 轉倉</div>
           </div>
         </div>
 
@@ -194,10 +227,7 @@ def build_stock_pages(data: dict):
                 {
                     "@type": "Question",
                     "name": f.get("q", ""),
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": f.get("a", ""),
-                    },
+                    "acceptedAnswer": {"@type": "Answer", "text": f.get("a", "")},
                 }
                 for f in faqs if isinstance(f, dict)
             ],
@@ -229,7 +259,8 @@ def build_index_page(data: dict):
         val_label = "DCF 合理價" if "DCF" in val_method else ("參考估值 (EPS)" if "EPS" in val_method else "估值狀態")
         iv_str = safe_money(dcf.get("intrinsic_value"), "資料待補")
         strike_str = safe_money(csp.get("strike"), "無符合條件") if csp else "無符合條件"
-        yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
+        pure_yield_str = safe_pct(csp.get("premium_yield_ann_pct"), "不適用") if csp else "不適用"
+        comb_yield_str = safe_pct(csp.get("combined_yield_ann_pct"), "不適用") if csp else "不適用"
 
         badge_cls, badge_txt = get_risk_badge(ai)
 
@@ -253,19 +284,43 @@ def build_index_page(data: dict):
               <div class="text-sm font-semibold text-sky-400">{strike_str}</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">含 SGOV 年化</div>
-              <div class="text-sm font-semibold text-emerald-300">{yield_str}</div>
+              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-sm font-semibold text-emerald-300">{pure_yield_str} / {comb_yield_str}</div>
             </div>
           </div>
           <p class="text-xs text-slate-300 line-clamp-2">{ai.get('trade_thesis', '')}</p>
         </a>
         """
 
+    methodology_html = """
+    <details class="mb-6 rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-xs text-slate-300">
+      <summary class="cursor-pointer font-semibold text-emerald-400 select-none">
+        ℹ️ 選股池與量化模型方法論（點擊展開：DCF / WACC / Wheel 篩選與出場紀律）
+      </summary>
+      <div class="grid md:grid-cols-3 gap-4 mt-4 pt-3 border-t border-slate-800 leading-relaxed">
+        <div>
+          <h3 class="font-bold text-white mb-1">1. 選股池與排序邏輯</h3>
+          <p class="text-slate-400">每日掃描 15 檔高品質觀察池（大型科技、半導體與高流動性標的），依 <strong>DCF 安全邊際 (55%) ＋ Wheel 年化權利金 (45%)</strong> 綜合評分取 Top 5。</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-1">2. 兩階段 DCF 與備援機制</h3>
+          <p class="text-slate-400">5 年預測自由現金流＋2.5% 永久成長終值，並計入現金與總負債。依財報動態計算 <strong>WACC</strong>（缺值退回 CAPM）。若遇金融股或 FCF 缺漏，自動降級為 <strong>OCF−CapEx → Forward EPS × 16x</strong>。</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-1">3. Wheel Put 篩選與風控</h3>
+          <p class="text-slate-400">採 100% 現金/SGOV 擔保原則：<strong>25–55 DTE</strong>（優先標準月結算日）、<strong>Delta -0.30 ~ -0.10</strong>、未平倉量 ≥ 50。建議遵循 Tastytrade <strong>獲利 50% 平倉 / DTE 21 轉倉</strong> 紀律。含 SGOV 年化假設基準利率 4.5%。</p>
+        </div>
+      </div>
+    </details>
+    """
+
     body = f"""
-    <div class="mb-8">
+    <div class="mb-6">
       <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
       <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：{updated_at}｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
     </div>
+    {get_vix_banner_html(data)}
+    {methodology_html}
     <div class="grid md:grid-cols-2 gap-4">
       {cards_html}
     </div>
