@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-22T15:24:52Z",
+  "generated_at_utc": "2026-12-22T15:45:16Z",
   "market_regime": {
-    "vix": 18.02,
+    "vix": 17.3,
     "regime": "NORMAL",
-    "label": "常態區 (VIX 15–20)：機械式收租"
+    "label": "市場常態 (VIX 15–20)：波動適中，適合穩健執行"
   },
   "model_assumptions": {
     "risk_free_rate_pct": 4.2,
@@ -25,11 +25,11 @@
   "top_5_enriched": [
     {
       "ticker": "NOW",
-      "spot_price": 78.39,
-      "composite_score": 100.0,
+      "spot_price": 78.03,
+      "composite_score": 99.54,
       "dcf": {
         "intrinsic_value": 174.15,
-        "margin_of_safety_pct": 54.99,
+        "margin_of_safety_pct": 55.19,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 8.57,
         "wacc_source": "full_wacc",
@@ -42,41 +42,41 @@
         "is_monthly_exp": false,
         "open_interest": 155,
         "strike": 70.0,
-        "mid_price": 2.95,
-        "take_profit_50_price": 1.48,
-        "iv_pct": 65.0,
-        "delta": -0.253,
-        "breakeven": 67.05,
-        "discount_to_spot_pct": 14.47,
-        "premium_yield_ann_pct": 40.48,
-        "combined_yield_ann_pct": 44.98
+        "mid_price": 2.88,
+        "take_profit_50_price": 1.44,
+        "iv_pct": 63.1,
+        "delta": -0.256,
+        "breakeven": 67.11,
+        "discount_to_spot_pct": 13.99,
+        "premium_yield_ann_pct": 39.59,
+        "combined_yield_ann_pct": 44.09
       },
       "recent_news": "- NOW Shareholder Alert: February 9, 2027 Lead Plaintiff Deadline i: Q: What is the NOW class action lawsuit about? A: A securities class action has been filed against ServiceNow, Inc. (NYS\n- NOW News Today | Why did ServiceNow stock go down today?: Morgan Stanley rating and price target Negative Sentiment: Multiple law firms publicized a filed securities class action\n- NOW Stock Declines Double Digits After Hours On Earnings Miss And AI Concerns — TradingView News: # NOW Stock Declines Double Digits After Hours On Earnings Miss And AI Concerns\n- The company guided for fourth-quarter ",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "近期有訴訟與財報不及預期的負面消息",
-        "trade_thesis": "ServiceNow 目前股價 $78.39 明顯低於 DCF 內在價值 $174.15，安全邊際高達 54.99%，顯示長期估值具吸引力。建議利用 2027-01-29 到期、履約價 $70 的認沽合約，以年化 40.48%（含 SGOV 44.98%）的純權利金收租，若被指派則持有股票並可進一步賣出覆蓋性認購期權。",
+        "risk_note": "近期有訴訟與財報不如預期的負面消息",
+        "trade_thesis": "服務公司目前股價78.03美元，遠低於現金流折現（DCF）估算的合理價174.15美元，折價幅度超過55%，顯示有相當安全邊際。若投資人願意以70美元的履約價賣出 Put，可一次收取約44%年化的權利金，若股價跌破70則以低價取得股票，否則保留權利金。考量訴訟與盈餘不佳的短期風險，建議以此方式先收取現金再視情況決定持股。",
         "seo_faqs": [
           {
-            "q": "ServiceNow 的 DCF 內在價值為何？",
-            "a": "根據 DCF (info_fcf) 模型，ServiceNow 的內在價值約為 $174.15。"
+            "q": "ServiceNow 的合理價是多少？",
+            "a": "根據現金流折現（DCF）估算，合理價約為174.15美元。"
           },
           {
-            "q": "如何運用 Wheel 策略在 NOW 上獲利？",
-            "a": "先賣出到期日 2027-01-29、履約價 $70 的現金擔保認沽，收取年化約 40.48% 的權利金；若被指派持股後，可再賣出覆蓋性認購期權持續收租。"
+            "q": "什麼是賣出 Put 收權利金的策略？",
+            "a": "投資人以現金作為擔保，賣出一張行使價70美元的 Put，收取權利金；若股價跌破70，投資人必須以70美元買進股票，否則保留權利金作為收益。"
           }
         ]
       }
     },
     {
       "ticker": "ORCL",
-      "spot_price": 118.43,
-      "composite_score": 89.49,
+      "spot_price": 117.97,
+      "composite_score": 86.69,
       "dcf": {
         "intrinsic_value": 173.89,
-        "margin_of_safety_pct": 31.9,
+        "margin_of_safety_pct": 32.16,
         "assumed_growth_pct": null,
-        "wacc_pct": 9.53,
+        "wacc_pct": 9.52,
         "wacc_source": "full_wacc",
         "valuation_method": "EPS 備援 (16x)",
         "dcf_status": "eps_fallback"
@@ -87,39 +87,39 @@
         "is_monthly_exp": false,
         "open_interest": 177,
         "strike": 110.0,
-        "mid_price": 4.53,
-        "take_profit_50_price": 2.26,
-        "iv_pct": 54.1,
+        "mid_price": 4.22,
+        "take_profit_50_price": 2.11,
+        "iv_pct": 50.9,
         "delta": -0.296,
-        "breakeven": 105.47,
-        "discount_to_spot_pct": 10.94,
-        "premium_yield_ann_pct": 39.51,
-        "combined_yield_ann_pct": 44.01
+        "breakeven": 105.78,
+        "discount_to_spot_pct": 10.34,
+        "premium_yield_ann_pct": 36.89,
+        "combined_yield_ann_pct": 41.39
       },
-      "recent_news": "- Oracle (NYSE:ORCL) Stock Falls 2.7% on Analyst Downgrade: Oracle (NYSE:ORCL) Stock Falls 2.7% on Analyst Downgrade Written by MarketBeatDecember 7, 2026Add As Preferred SourceSha\n- Oracle (NYSE:ORCL) Trading Down 3.9% on Analyst Downgrade: # Oracle (NYSE:ORCL) Trading Down 3.9% on Analyst Downgrade\n## Key Stories Impacting Oracle\n* Positive Sentiment: Oracle\n- ORCL Stock Near 3-Year Low: ‘Customer Concentration Risk Is Real,’ Say Analysts Ahead Of Earnings — TradingView News: # ORCL Stock Near 3-Year Low: ‘Customer Concentration Risk Is Real,’ Say Analysts Ahead Of Earnings\nAnalysts expect Orac",
+      "recent_news": "- Oracle (NYSE:ORCL) Stock Falls 2.7% on Analyst Downgrade: Oracle (NYSE:ORCL) Stock Falls 2.7% on Analyst Downgrade Written by MarketBeatDecember 7, 2026Add As Preferred SourceSha\n- Oracle (NYSE:ORCL) Trading Down 3.9% on Analyst Downgrade: # Oracle (NYSE:ORCL) Trading Down 3.9% on Analyst Downgrade\n## Key Stories Impacting Oracle\n* Positive Sentiment: Oracle\n- Oracle Stock Outlook Before Dec 14 Earnings: Can ORCL Hold $92.44?: Analysts expect adjusted EPS of about $1.89 on revenue of $21.33 billion, according to MarketBeat. That EPS figure is th",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "分析師降級與客戶集中度討論導致短期波動",
-        "trade_thesis": "以 16 倍 Forward EPS 估算參考價 $173.89 計算，較現價 $118.43 有 31.9% 安全邊際，顯示低估。建議使用 2027-01-29 到期、履約價 $110 的 Put，年化純權利金 39.51%（含 SGOV 44.01%），採取 Wheel 收租策略，先收取高額權利金，若被行使則以低於合理價取得股票，長期持有以獲取增值。",
+        "risk_note": "分析師降級導致短期股價波動",
+        "trade_thesis": "以 EPS 備援 16 倍本益比估算，合理價約 173.89 美元，現價 117.97 美元，折讓超過 30%，提供相當安全的安全邊際。若以 110 美元履約價的 Put 合約賣出，年化可收 41.39% 權利金，若股價跌破 110 則以較低成本取得股票，否則保留權利金作為額外收益。",
         "seo_faqs": [
           {
-            "q": "什麼是 Wheel 策略？",
-            "a": "Wheel 策略先賣出現金保證金的賣權收取權利金，若被執行則取得股票，再賣出認購權證持續收租，循環操作以提升整體報酬。"
+            "q": "Oracle 現在的股價是否被低估？",
+            "a": "依照 16 倍本益比的估算，合理價約 174 美元，較現價低約 32%，顯示有相當的折價空間。"
           },
           {
-            "q": "為何選擇履約價 $110 的 Put 合約？",
-            "a": "$110 履約價低於現價且遠低於 Forward EPS 估算參考價 $173.89，提供約 39.5% 年化純權利金，若被執行可以顯著折價取得股票，符合安全邊際與長期增值目標。"
+            "q": "賣出 Put 收權利金的風險是什麼？",
+            "a": "若股價跌破履約價，你必須以該價格買進股票，可能會持有跌幅較大的部位；若股價持平或上漲，則只保留權利金收益。"
           }
         ]
       }
     },
     {
       "ticker": "SOFI",
-      "spot_price": 13.0,
-      "composite_score": 77.71,
+      "spot_price": 13.09,
+      "composite_score": 74.71,
       "dcf": {
         "intrinsic_value": 14.36,
-        "margin_of_safety_pct": 9.47,
+        "margin_of_safety_pct": 8.88,
         "assumed_growth_pct": null,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -132,70 +132,70 @@
         "is_monthly_exp": false,
         "open_interest": 546,
         "strike": 12.0,
-        "mid_price": 0.5,
-        "take_profit_50_price": 0.25,
-        "iv_pct": 56.3,
-        "delta": -0.289,
-        "breakeven": 11.5,
-        "discount_to_spot_pct": 11.54,
-        "premium_yield_ann_pct": 40.02,
-        "combined_yield_ann_pct": 44.52
+        "mid_price": 0.47,
+        "take_profit_50_price": 0.23,
+        "iv_pct": 55.9,
+        "delta": -0.276,
+        "breakeven": 11.53,
+        "discount_to_spot_pct": 11.88,
+        "premium_yield_ann_pct": 37.62,
+        "combined_yield_ann_pct": 42.12
       },
       "recent_news": "- Why SoFi's stock is dropping, even after its earnings beat expectations | Morningstar: # Why SoFi's stock is dropping, even after its earnings beat expectations\nSoFi on Wednesday also raised its full-year ou\n- SoFi Stock Hits New Low as Growth Spending Spooks Investors — TradingView News: # SoFi Stock Hits New Low as Growth Spending Spooks Investors\nThe problem was guidance. SoFi raised its 2026 adjusted re\n- Did SOFI Technologies Deserve a Price Target Cut to $2.50?: # Did SOFI Technologies Deserve a Price Target Cut to $2.50?\nDespite robust results, Fintech personal finance companySoF",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "指引下修與分析師目標價下降，造成短期股價波動",
-        "trade_thesis": "以 16 倍 Forward EPS 估算的參考價為 $14.36，較現價 $13.0 有約 9.5% 安全邊際，屬於低估。建議賣出 2027-01-29 履約價 $12 的現金保證 Put，年化純權利金 40.02%（含 SGOV 44.52%），若被執行則持有股票並可進一步以 Covered Call 收租。",
+        "risk_note": "近期因營運指引下修與分析師降目標，股價波動較大",
+        "trade_thesis": "以 EPS 16 倍估算的參考價 $14.36 高於目前 $13.09，折價約 9% 提供安全邊際。若投資人願意以 $12 的價格買進，可賣出 Put 收取年化約 42% 的權利金，若股價跌破 $12 則以較低成本取得股票，否則保留權利金作為額外收益。",
         "seo_faqs": [
           {
-            "q": "SOFI 的合理估值是多少？",
-            "a": "根據 16 倍 Forward EPS 估算，合理價為 $14.36，較現價有約 9.5% 的安全邊際。"
+            "q": "SOFI 的合理價是多少？",
+            "a": "根據 EPS 16 倍的估值方式，參考價約為 $14.36。"
           },
           {
-            "q": "如何在 SOFI 上使用 Wheel 策略？",
-            "a": "先賣出履約價 $12、到期 2027-01-29 的現金保證 Put，收取約 40% 年化權利金；若被指派持股，則持有至適當時機再賣出 Covered Call 以持續收租。"
+            "q": "賣出 Put 有什麼好處？",
+            "a": "用現金作為擔保賣出 Put，可在股價不跌破履約價時保留高達 42% 年化的權利金，若跌破則以較低的 $12 成本買進股票。"
           }
         ]
       }
     },
     {
       "ticker": "ICHR",
-      "spot_price": 28.2,
-      "composite_score": 54.54,
+      "spot_price": 28.6,
+      "composite_score": 54.15,
       "dcf": {
         "intrinsic_value": 55.48,
-        "margin_of_safety_pct": 49.16,
+        "margin_of_safety_pct": 48.45,
         "assumed_growth_pct": null,
-        "wacc_pct": 12.79,
+        "wacc_pct": 12.8,
         "wacc_source": "full_wacc",
         "valuation_method": "EPS 備援 (16x)",
         "dcf_status": "eps_fallback"
       },
       "best_csp": null,
-      "recent_news": "- Ichor (NASDAQ:ICHR) Stock Rating Lowered by Zacks Research: # Ichor (NASDAQ:ICHR) Stock Rating Lowered by Zacks Research\n## Key Points\nIchor (NASDAQ:ICHR - Get Free Report) was dow\n- Needham cuts Ichor Holdings stock price target on revenue outlook By Investing.com: Investing.com - Needham lowered its price target on Ichor Holdings (NASDAQ:ICHR) to $55 from $88 while maintaining a Buy\n- Ichor (ICHR) Earnings Date and Reports 2027: earnings date? Ichor has not confirmed its next earnings publication date, but the company's estimated earnings date is ",
+      "recent_news": "- Ichor (ICHR) Earnings Date and Reports 2027: earnings date? Ichor has not confirmed its next earnings publication date, but the company's estimated earnings date is \n- Ichor (NASDAQ:ICHR)  Shares Down 7.4%  Following Analyst Downgrade: # Ichor (NASDAQ:ICHR) Shares Down 7.4% Following Analyst Downgrade\n## Insider Activity at Ichor\nCorporate insiders own 1\n- Needham cuts Ichor Holdings stock price target on revenue outlook By Investing.com: Investing.com - Needham lowered its price target on Ichor Holdings (NASDAQ:ICHR) to $55 from $88 while maintaining a Buy",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "分析師調降評等與目標價，短期股價波動可能加劇。",
-        "trade_thesis": "依據 Forward EPS 估算參考價 16 倍，合理價 $55.48，現價 $28.2，安全邊際 49.16%。今日無符合條件之 Cash‑Secured Put 合約，建議僅觀察現股估值或等待波動率放大後再考慮進場。",
+        "risk_note": "分析師降級與目標價下修，短期股價可能波動。",
+        "trade_thesis": "ICHR 現價 28.6 美元，依 EPS 備援（16 倍本益比）估算的參考價約 55.48 美元，折價約 48.45%，顯示有相當安全邊際。但今天找不到流動性足夠的賣 Put 合約，建議先觀察股價走勢或等波動加大再考慮賣出 Put 收權利金。",
         "seo_faqs": [
           {
-            "q": "ICHR 的合理估值是多少？",
-            "a": "根據 Forward EPS 估算參考價 16 倍，合理價約為 $55.48。"
+            "q": "ICHR 的合理價是多少？",
+            "a": "依 EPS 備援（16 倍本益比）計算，合理參考價約為 55.48 美元。"
           },
           {
-            "q": "目前是否有適合的賣出 Put 合約？",
-            "a": "目前市場上無符合條件的 Cash‑Secured Put 合約，建議先觀察股價或等待波動率提升。"
+            "q": "目前為什麼不建議賣 Put？",
+            "a": "因為今天市場上沒有符合流動性或條件的 Put 合約，若強行賣出可能無法順利執行或取得合理權利金。"
           }
         ]
       }
     },
     {
       "ticker": "INTC",
-      "spot_price": 56.02,
+      "spot_price": 55.71,
       "composite_score": 45.0,
       "dcf": {
         "intrinsic_value": 3.3,
-        "margin_of_safety_pct": -1597.72,
+        "margin_of_safety_pct": -1588.42,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -208,28 +208,28 @@
         "is_monthly_exp": false,
         "open_interest": 320,
         "strike": 50.0,
-        "mid_price": 2.48,
-        "take_profit_50_price": 1.24,
-        "iv_pct": 71.3,
-        "delta": -0.265,
-        "breakeven": 47.52,
-        "discount_to_spot_pct": 15.17,
-        "premium_yield_ann_pct": 47.64,
-        "combined_yield_ann_pct": 52.14
+        "mid_price": 2.39,
+        "take_profit_50_price": 1.2,
+        "iv_pct": 68.4,
+        "delta": -0.268,
+        "breakeven": 47.61,
+        "discount_to_spot_pct": 14.54,
+        "premium_yield_ann_pct": 45.91,
+        "combined_yield_ann_pct": 50.41
       },
-      "recent_news": "- INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Securities Lawsuit - Contact Levi & Korsinsky: Intel guided fourth-quarter 2026 revenue to $15 billion to $16 billion, about $1.5 billion below consensus. It guided no\n- INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Secu - Benzinga: Intel Analyst Downgrade Timeline on Wall Street\n- Morgan Stanley, continued: The firm said \"PC weakness drives most of t\n- INTEL CORP (INTC) Stock News — Latest Headlines & Analysis | Kinvestor: # INTEL CORP(INTC) Stock News\nThe suit alleges Intel misled investors that PC demand was holding up despite rising memor",
+      "recent_news": "- INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Securities Lawsuit - Contact Levi & Korsinsky: Intel guided fourth-quarter 2026 revenue to $15 billion to $16 billion, about $1.5 billion below consensus. It guided no\n- INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Secu - Benzinga: - Ratings and targets: Analysts slashed price targets, and several downgraded Intel common stock.\nWhy Analyst Shifts Mat\n- INTEL CORP (INTC) Stock News — Latest Headlines & Analysis | Kinvestor: # INTEL CORP(INTC) Stock News\nThe suit alleges Intel misled investors that PC demand was holding up despite rising memor",
       "ai_analysis": {
-        "risk_flag": "HIGH",
-        "risk_note": "面臨重大訴訟與營收指引低於預期，短期風險升高",
-        "trade_thesis": "DCF 內在價值僅 $3.3，遠低於現價 $56.02，安全邊際 -1597.72%，顯示股價嚴重高估。建議採用 Wheel 策略，賣出 2027-01-29 到期、履約價 $50 的 Put，年化純權利金 47.64%（含 SGOV 52.14%），以收取高額權利金並在股價跌破 $50 時取得低成本持股。",
+        "risk_flag": "MEDIUM",
+        "risk_note": "面臨訴訟與營收指引下修的壓力",
+        "trade_thesis": "根據現金流折現（DCF）估算的合理價只有3.3美元，遠低於目前55.71美元的市場價，顯示股價被高估。若以50美元履約價賣出Put，收取約45%年化的權利金，使用現金作為擔保，股價跌破才會被迫低價買進，否則保留權利金。",
         "seo_faqs": [
           {
-            "q": "Intel 的 DCF 內在價值為何如此低？",
-            "a": "根據自由現金流折現模型（DCF），未來現金流折現後僅得出約 $3.3 的內在價值，反映出營運現金流與成長前景被嚴重低估。"
+            "q": "什麼是賣出 Put 收權利金？",
+            "a": "投資人把現金當作保證金，賣出給予他人未來以特定價格賣出股票的權利，收取權利金；若股價跌破履約價，投資人必須以該價格買進股票。"
           },
           {
-            "q": "什麼是 Wheel 策略，如何應用於 INTC？",
-            "a": "Wheel 策略先賣出現金擔保 Put 收取權利金，若股價跌破履約價則被指派買入股票，之後再賣出 Covered Call 獲取額外收入；對 INTC 可賣出 2027-01-29、履約價 $50 的 Put，年化純權利金約 47.64%。"
+            "q": "為什麼 Intel 的 DCF 合理價只有 3.3 美元？",
+            "a": "DCF 以未來自由現金流折現計算，考量到 Intel 近年營收成長放緩、資本支出與研發成本高，以及訴訟風險，導致折現後的價值非常低。"
           }
         ]
       }
@@ -238,11 +238,11 @@
   "all_watchlist": [
     {
       "ticker": "NOW",
-      "spot_price": 78.39,
-      "composite_score": 100.0,
+      "spot_price": 78.03,
+      "composite_score": 99.54,
       "dcf": {
         "intrinsic_value": 174.15,
-        "margin_of_safety_pct": 54.99,
+        "margin_of_safety_pct": 55.19,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 8.57,
         "wacc_source": "full_wacc",
@@ -255,25 +255,25 @@
         "is_monthly_exp": false,
         "open_interest": 155,
         "strike": 70.0,
-        "mid_price": 2.95,
-        "take_profit_50_price": 1.48,
-        "iv_pct": 65.0,
-        "delta": -0.253,
-        "breakeven": 67.05,
-        "discount_to_spot_pct": 14.47,
-        "premium_yield_ann_pct": 40.48,
-        "combined_yield_ann_pct": 44.98
+        "mid_price": 2.88,
+        "take_profit_50_price": 1.44,
+        "iv_pct": 63.1,
+        "delta": -0.256,
+        "breakeven": 67.11,
+        "discount_to_spot_pct": 13.99,
+        "premium_yield_ann_pct": 39.59,
+        "combined_yield_ann_pct": 44.09
       }
     },
     {
       "ticker": "ORCL",
-      "spot_price": 118.43,
-      "composite_score": 89.49,
+      "spot_price": 117.97,
+      "composite_score": 86.69,
       "dcf": {
         "intrinsic_value": 173.89,
-        "margin_of_safety_pct": 31.9,
+        "margin_of_safety_pct": 32.16,
         "assumed_growth_pct": null,
-        "wacc_pct": 9.53,
+        "wacc_pct": 9.52,
         "wacc_source": "full_wacc",
         "valuation_method": "EPS 備援 (16x)",
         "dcf_status": "eps_fallback"
@@ -284,23 +284,23 @@
         "is_monthly_exp": false,
         "open_interest": 177,
         "strike": 110.0,
-        "mid_price": 4.53,
-        "take_profit_50_price": 2.26,
-        "iv_pct": 54.1,
+        "mid_price": 4.22,
+        "take_profit_50_price": 2.11,
+        "iv_pct": 50.9,
         "delta": -0.296,
-        "breakeven": 105.47,
-        "discount_to_spot_pct": 10.94,
-        "premium_yield_ann_pct": 39.51,
-        "combined_yield_ann_pct": 44.01
+        "breakeven": 105.78,
+        "discount_to_spot_pct": 10.34,
+        "premium_yield_ann_pct": 36.89,
+        "combined_yield_ann_pct": 41.39
       }
     },
     {
       "ticker": "SOFI",
-      "spot_price": 13.0,
-      "composite_score": 77.71,
+      "spot_price": 13.09,
+      "composite_score": 74.71,
       "dcf": {
         "intrinsic_value": 14.36,
-        "margin_of_safety_pct": 9.47,
+        "margin_of_safety_pct": 8.88,
         "assumed_growth_pct": null,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -313,25 +313,25 @@
         "is_monthly_exp": false,
         "open_interest": 546,
         "strike": 12.0,
-        "mid_price": 0.5,
-        "take_profit_50_price": 0.25,
-        "iv_pct": 56.3,
-        "delta": -0.289,
-        "breakeven": 11.5,
-        "discount_to_spot_pct": 11.54,
-        "premium_yield_ann_pct": 40.02,
-        "combined_yield_ann_pct": 44.52
+        "mid_price": 0.47,
+        "take_profit_50_price": 0.23,
+        "iv_pct": 55.9,
+        "delta": -0.276,
+        "breakeven": 11.53,
+        "discount_to_spot_pct": 11.88,
+        "premium_yield_ann_pct": 37.62,
+        "combined_yield_ann_pct": 42.12
       }
     },
     {
       "ticker": "ICHR",
-      "spot_price": 28.2,
-      "composite_score": 54.54,
+      "spot_price": 28.6,
+      "composite_score": 54.15,
       "dcf": {
         "intrinsic_value": 55.48,
-        "margin_of_safety_pct": 49.16,
+        "margin_of_safety_pct": 48.45,
         "assumed_growth_pct": null,
-        "wacc_pct": 12.79,
+        "wacc_pct": 12.8,
         "wacc_source": "full_wacc",
         "valuation_method": "EPS 備援 (16x)",
         "dcf_status": "eps_fallback"
@@ -340,11 +340,11 @@
     },
     {
       "ticker": "INTC",
-      "spot_price": 56.02,
+      "spot_price": 55.71,
       "composite_score": 45.0,
       "dcf": {
         "intrinsic_value": 3.3,
-        "margin_of_safety_pct": -1597.72,
+        "margin_of_safety_pct": -1588.42,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -357,23 +357,23 @@
         "is_monthly_exp": false,
         "open_interest": 320,
         "strike": 50.0,
-        "mid_price": 2.48,
-        "take_profit_50_price": 1.24,
-        "iv_pct": 71.3,
-        "delta": -0.265,
-        "breakeven": 47.52,
-        "discount_to_spot_pct": 15.17,
-        "premium_yield_ann_pct": 47.64,
-        "combined_yield_ann_pct": 52.14
+        "mid_price": 2.39,
+        "take_profit_50_price": 1.2,
+        "iv_pct": 68.4,
+        "delta": -0.268,
+        "breakeven": 47.61,
+        "discount_to_spot_pct": 14.54,
+        "premium_yield_ann_pct": 45.91,
+        "combined_yield_ann_pct": 50.41
       }
     },
     {
       "ticker": "SPCX",
-      "spot_price": 150.1,
-      "composite_score": 36.85,
+      "spot_price": 149.03,
+      "composite_score": 36.47,
       "dcf": {
         "intrinsic_value": 43.88,
-        "margin_of_safety_pct": -242.09,
+        "margin_of_safety_pct": -239.65,
         "assumed_growth_pct": null,
         "wacc_pct": 9.5,
         "wacc_source": "default_9.5%",
@@ -386,23 +386,23 @@
         "is_monthly_exp": false,
         "open_interest": 506,
         "strike": 140.0,
-        "mid_price": 4.78,
-        "take_profit_50_price": 2.39,
-        "iv_pct": 48.3,
-        "delta": -0.29,
-        "breakeven": 135.22,
-        "discount_to_spot_pct": 9.91,
-        "premium_yield_ann_pct": 32.76,
-        "combined_yield_ann_pct": 37.26
+        "mid_price": 4.72,
+        "take_profit_50_price": 2.36,
+        "iv_pct": 45.5,
+        "delta": -0.299,
+        "breakeven": 135.28,
+        "discount_to_spot_pct": 9.23,
+        "premium_yield_ann_pct": 32.42,
+        "combined_yield_ann_pct": 36.92
       }
     },
     {
       "ticker": "NVDA",
-      "spot_price": 135.81,
-      "composite_score": 36.09,
+      "spot_price": 135.77,
+      "composite_score": 35.01,
       "dcf": {
         "intrinsic_value": 56.19,
-        "margin_of_safety_pct": -141.71,
+        "margin_of_safety_pct": -141.65,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -415,23 +415,23 @@
         "is_monthly_exp": false,
         "open_interest": 3353,
         "strike": 125.0,
-        "mid_price": 4.17,
-        "take_profit_50_price": 2.09,
-        "iv_pct": 50.1,
-        "delta": -0.267,
-        "breakeven": 120.83,
-        "discount_to_spot_pct": 11.03,
-        "premium_yield_ann_pct": 32.08,
-        "combined_yield_ann_pct": 36.58
+        "mid_price": 4.05,
+        "take_profit_50_price": 2.02,
+        "iv_pct": 49.5,
+        "delta": -0.266,
+        "breakeven": 120.95,
+        "discount_to_spot_pct": 10.92,
+        "premium_yield_ann_pct": 31.12,
+        "combined_yield_ann_pct": 35.62
       }
     },
     {
       "ticker": "AVGO",
-      "spot_price": 382.91,
-      "composite_score": 34.67,
+      "spot_price": 383.05,
+      "composite_score": 32.27,
       "dcf": {
         "intrinsic_value": 139.95,
-        "margin_of_safety_pct": -173.6,
+        "margin_of_safety_pct": -173.7,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 11.52,
         "wacc_source": "full_wacc",
@@ -444,23 +444,23 @@
         "is_monthly_exp": false,
         "open_interest": 100,
         "strike": 360.0,
-        "mid_price": 11.55,
-        "take_profit_50_price": 5.78,
-        "iv_pct": 45.3,
-        "delta": -0.3,
-        "breakeven": 348.45,
-        "discount_to_spot_pct": 9.0,
-        "premium_yield_ann_pct": 30.82,
-        "combined_yield_ann_pct": 35.32
+        "mid_price": 10.75,
+        "take_profit_50_price": 5.38,
+        "iv_pct": 42.9,
+        "delta": -0.291,
+        "breakeven": 349.25,
+        "discount_to_spot_pct": 8.82,
+        "premium_yield_ann_pct": 28.68,
+        "combined_yield_ann_pct": 33.18
       }
     },
     {
       "ticker": "MSFT",
-      "spot_price": 461.78,
-      "composite_score": 28.14,
+      "spot_price": 459.95,
+      "composite_score": 26.46,
       "dcf": {
         "intrinsic_value": 2.3,
-        "margin_of_safety_pct": -19992.52,
+        "margin_of_safety_pct": -19912.89,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 9.2,
         "wacc_source": "full_wacc",
@@ -473,25 +473,25 @@
         "is_monthly_exp": false,
         "open_interest": 109,
         "strike": 435.0,
-        "mid_price": 11.32,
-        "take_profit_50_price": 5.66,
-        "iv_pct": 39.1,
+        "mid_price": 10.65,
+        "take_profit_50_price": 5.33,
+        "iv_pct": 36.4,
         "delta": -0.284,
-        "breakeven": 423.68,
-        "discount_to_spot_pct": 8.25,
-        "premium_yield_ann_pct": 25.01,
-        "combined_yield_ann_pct": 29.51
+        "breakeven": 424.35,
+        "discount_to_spot_pct": 7.74,
+        "premium_yield_ann_pct": 23.52,
+        "combined_yield_ann_pct": 28.02
       }
     },
     {
       "ticker": "TPR",
-      "spot_price": 123.18,
-      "composite_score": 26.91,
+      "spot_price": 124.21,
+      "composite_score": 26.35,
       "dcf": {
-        "intrinsic_value": 121.87,
-        "margin_of_safety_pct": -1.07,
+        "intrinsic_value": 121.67,
+        "margin_of_safety_pct": -2.09,
         "assumed_growth_pct": 11.1,
-        "wacc_pct": 9.81,
+        "wacc_pct": 9.82,
         "wacc_source": "full_wacc",
         "valuation_method": "DCF (info_fcf)",
         "dcf_status": "ok"
@@ -500,11 +500,11 @@
     },
     {
       "ticker": "AAPL",
-      "spot_price": 344.28,
-      "composite_score": 17.52,
+      "spot_price": 342.95,
+      "composite_score": 16.54,
       "dcf": {
         "intrinsic_value": 155.01,
-        "margin_of_safety_pct": -122.1,
+        "margin_of_safety_pct": -121.25,
         "assumed_growth_pct": 11.7,
         "wacc_pct": 9.44,
         "wacc_source": "full_wacc",
@@ -517,23 +517,23 @@
         "is_monthly_exp": false,
         "open_interest": 497,
         "strike": 330.0,
-        "mid_price": 5.35,
-        "take_profit_50_price": 2.67,
-        "iv_pct": 25.5,
-        "delta": -0.272,
-        "breakeven": 324.65,
-        "discount_to_spot_pct": 5.7,
-        "premium_yield_ann_pct": 15.57,
-        "combined_yield_ann_pct": 20.07
+        "mid_price": 5.05,
+        "take_profit_50_price": 2.53,
+        "iv_pct": 24.4,
+        "delta": -0.28,
+        "breakeven": 324.95,
+        "discount_to_spot_pct": 5.25,
+        "premium_yield_ann_pct": 14.7,
+        "combined_yield_ann_pct": 19.2
       }
     },
     {
       "ticker": "TEL",
-      "spot_price": 215.55,
-      "composite_score": 10.0,
+      "spot_price": 215.16,
+      "composite_score": 10.13,
       "dcf": {
         "intrinsic_value": 163.53,
-        "margin_of_safety_pct": -31.82,
+        "margin_of_safety_pct": -31.58,
         "assumed_growth_pct": 11.9,
         "wacc_pct": 9.12,
         "wacc_source": "full_wacc",
@@ -544,11 +544,11 @@
     },
     {
       "ticker": "VRT",
-      "spot_price": 183.68,
-      "composite_score": 5.54,
+      "spot_price": 183.51,
+      "composite_score": 5.62,
       "dcf": {
         "intrinsic_value": 131.28,
-        "margin_of_safety_pct": -39.92,
+        "margin_of_safety_pct": -39.79,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 13.5,
         "wacc_source": "full_wacc",
@@ -559,11 +559,11 @@
     },
     {
       "ticker": "KLAC",
-      "spot_price": 138.3,
+      "spot_price": 138.01,
       "composite_score": 0.0,
       "dcf": {
         "intrinsic_value": 44.47,
-        "margin_of_safety_pct": -211.0,
+        "margin_of_safety_pct": -210.35,
         "assumed_growth_pct": 18.0,
         "wacc_pct": 11.52,
         "wacc_source": "full_wacc",
@@ -574,11 +574,11 @@
     },
     {
       "ticker": "BSX",
-      "spot_price": 46.09,
+      "spot_price": 45.99,
       "composite_score": 0.0,
       "dcf": {
         "intrinsic_value": 29.83,
-        "margin_of_safety_pct": -54.5,
+        "margin_of_safety_pct": -54.16,
         "assumed_growth_pct": 4.0,
         "wacc_pct": 7.5,
         "wacc_source": "full_wacc",
