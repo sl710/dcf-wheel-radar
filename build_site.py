@@ -66,9 +66,9 @@ def get_vix_banner_html(data: dict) -> str:
         else ("bg-amber-500/15 border-amber-500/30 text-amber-300" if regime == "GREED" else "bg-sky-500/15 border-sky-500/30 text-sky-300")
     )
     return f"""
-    <div class="mb-5 px-4 py-2.5 rounded-xl border text-xs flex items-center justify-between {cls}">
-      <span><strong>市場情緒濾網 (^VIX)：{vix}</strong> — {label}</span>
-      <span class="opacity-75">80% 常規 30–45 DTE / 20% 恐慌子彈</span>
+    <div class="mb-5 px-4 py-2.5 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 {cls}">
+      <span><strong>市場波動指標 (^VIX)：{vix}</strong> — {label}</span>
+      <span class="opacity-80">建議配置：80% 穩健月合約（1–2 個月到期）｜20% 保留現金等大跌</span>
     </div>
     """
 
@@ -145,7 +145,7 @@ def build_stock_pages(data: dict):
         if csp and csp.get("is_monthly_exp") is False:
             exp_warning_html = (
                 '<div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">'
-                '⚠️ 注意：此合約到期日非當月第三個星期五（非標準月結算日），請留意週合約可能存在較大的買賣價差與流動性折價風險。'
+                '⚠️ 注意：此合約到期日不是當月第三個星期五（屬於週合約），週合約的買賣價差通常較大，成交時請留意滑價。'
                 '</div>'
             )
 
@@ -175,7 +175,7 @@ def build_stock_pages(data: dict):
             <span class="text-lg text-slate-300">{spot_str}</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold {badge_cls}">{badge_txt}</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：{updated_at}｜估值方式：{val_method}｜WACC：{wacc_str}</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：{updated_at}｜估值方式：{val_method}｜折現率 (WACC)：{wacc_str}</p>
         </div>
 
         {exp_warning_html}
@@ -184,27 +184,27 @@ def build_stock_pages(data: dict):
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">{val_label}</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">{iv_str}</div>
-            <div class="text-xs text-slate-500 mt-1">安全邊際：{mos_str}</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：{mos_str}</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
+            <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">{strike_str}</div>
-            <div class="text-xs text-slate-500 mt-1">到期：{exp_str}｜折價：{discount_str}</div>
+            <div class="text-xs text-slate-500 mt-1">到期：{exp_str}｜安全距離：{discount_str}</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
+            <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
             <div class="text-lg font-bold text-emerald-300 mt-1">{pure_yield_str} / {comb_yield_str}</div>
-            <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
+            <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">50% 止盈買回目標</div>
+            <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
             <div class="text-2xl font-bold text-amber-300 mt-1">{tp50_str}</div>
-            <div class="text-xs text-slate-500 mt-1">Tastytrade 原則 / DTE 21 轉倉</div>
+            <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
-          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
+          <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
           <p class="text-sm text-slate-300 leading-relaxed">{ai.get('trade_thesis', '暫無分析')}</p>
         </section>
 
@@ -234,8 +234,8 @@ def build_stock_pages(data: dict):
         }
 
         html = render_html_shell(
-            title=f"{t} DCF 合理價與 Wheel 選擇權策略分析",
-            description=f"{t} 最新現價 {spot_str}，{val_label} {iv_str}，推薦 Put 履約價 {strike_str}。",
+            title=f"{t} 合理價估值與賣 Put 策略分析",
+            description=f"{t} 最新現價 {spot_str}，{val_label} {iv_str}，參考 Put 履約價 {strike_str}。",
             body_html=body,
             json_ld=json_ld,
         )
@@ -276,15 +276,15 @@ def build_index_page(data: dict):
           </div>
           <div class="grid grid-cols-3 gap-2 text-xs my-3">
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">{val_label}</div>
+              <div class="text-slate-400 whitespace-nowrap">{val_label}</div>
               <div class="text-sm font-semibold text-emerald-400">{iv_str}</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-slate-400 whitespace-nowrap">推薦 Put 履約價</div>
               <div class="text-sm font-semibold text-sky-400">{strike_str}</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
               <div class="text-sm font-semibold text-emerald-300">{pure_yield_str} / {comb_yield_str}</div>
             </div>
           </div>
@@ -295,20 +295,20 @@ def build_index_page(data: dict):
     methodology_html = """
     <details class="mb-6 rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-xs text-slate-300">
       <summary class="cursor-pointer font-semibold text-emerald-400 select-none">
-        ℹ️ 選股池與量化模型方法論（點擊展開：DCF / WACC / Wheel 篩選與出場紀律）
+        ℹ️ 選股池與計算方法（點擊展開：怎麼挑股、怎麼算合理價與風險）
       </summary>
       <div class="grid md:grid-cols-3 gap-4 mt-4 pt-3 border-t border-slate-800 leading-relaxed">
         <div>
-          <h3 class="font-bold text-white mb-1">1. 選股池與排序邏輯</h3>
-          <p class="text-slate-400">每日掃描 15 檔高品質觀察池（大型科技、半導體與高流動性標的），依 <strong>DCF 安全邊際 (55%) ＋ Wheel 年化權利金 (45%)</strong> 綜合評分取 Top 5。</p>
+          <h3 class="font-bold text-white mb-1">1. 每天怎麼挑出 Top 5？</h3>
+          <p class="text-slate-400">每天從 15 檔大型科技、半導體與高流動性美股觀察名單中，依 <strong>估值折價幅度 (55%) ＋ 賣 Put 年化權利金 (45%)</strong> 綜合評分取前 5 名。</p>
         </div>
         <div>
-          <h3 class="font-bold text-white mb-1">2. 兩階段 DCF 與備援機制</h3>
-          <p class="text-slate-400">5 年預測自由現金流＋2.5% 永久成長終值，並計入現金與總負債。依財報動態計算 <strong>WACC</strong>（缺值退回 CAPM）。若遇金融股或 FCF 缺漏，自動降級為 <strong>OCF−CapEx → Forward EPS × 16x</strong>。</p>
+          <h3 class="font-bold text-white mb-1">2. 合理價怎麼算？</h3>
+          <p class="text-slate-400">採用 5 年現金流折現（DCF）並計入公司現金與負債，折現率依財報動態計算。若缺少自由現金流資料（例如金融股），系統會改用「營業現金流扣資本支出」或「<strong>預估獲利 × 16 倍</strong>」作為參考價。</p>
         </div>
         <div>
-          <h3 class="font-bold text-white mb-1">3. Wheel Put 篩選與風控</h3>
-          <p class="text-slate-400">採 100% 現金/SGOV 擔保原則：<strong>25–55 DTE</strong>（優先標準月結算日）、<strong>Delta -0.30 ~ -0.10</strong>、未平倉量 ≥ 50。建議遵循 Tastytrade <strong>獲利 50% 平倉 / DTE 21 轉倉</strong> 紀律。<strong>「+美債」</strong>假設以短期美債 ETF（SGOV，基準年化 4.5%）作為 100% 擔保品；若使用一般現金帳戶，請僅參考前者（純權利金年化）。</p>
+          <h3 class="font-bold text-white mb-1">3. 選擇權篩選與常見紀律</h3>
+          <p class="text-slate-400">採 100% 現金擔保不開槓桿原則：挑選 <strong>25–55 天到期（優先每月第三週五）</strong>、<strong>被跌破機率約 10%–30%（Delta）</strong>、未平倉量 ≥ 50 的合約。常見紀律為「獲利達 50% 先平倉」或「剩 21 天視情況轉倉」。<strong>「+美債」</strong>假設以短期美債 ETF（SGOV，約 4.5%）作為擔保品；若用一般現金帳戶，請只參考前面的純權利金年化。</p>
         </div>
       </div>
     </details>
@@ -317,7 +317,7 @@ def build_index_page(data: dict):
     body = f"""
     <div class="mb-6">
       <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
-      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：{updated_at}｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
+      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：{updated_at}｜每天自動從 15 檔觀察美股中，挑出「價格相對划算」且「適合用現金收權利金」的前 5 名。</p>
     </div>
     {get_vix_banner_html(data)}
     {methodology_html}
@@ -336,7 +336,7 @@ def build_index_page(data: dict):
 
     html = render_html_shell(
         title="今日 Top 5 美股安全邊際 × Wheel 收租雷達",
-        description="結合兩階段 DCF 估值與 25–55 DTE Cash-Secured Put 篩選的每日自動化美股雷達。",
+        description="每天自動從 15 檔觀察美股中，挑出價格相對划算且適合用現金收權利金的前 5 名。",
         body_html=body,
         json_ld=json_ld,
     )
