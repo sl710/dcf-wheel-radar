@@ -1,6 +1,6 @@
-import os
 import json
 import math
+import os
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
@@ -10,7 +10,7 @@ import yfinance as yf
 from scipy.stats import norm
 
 # ==========================================
-# 1. 核心參數與觀察清單設定（可依需求調整）
+# 1. 核心參數與觀察清單設定
 # ==========================================
 WATCHLIST = [
     "NVDA", "KLAC", "AVGO", "MSFT", "AAPL",
@@ -19,55 +19,69 @@ WATCHLIST = [
 ]
 
 # DCF / WACC 模型預設假設（對齊《現金流折現估值模型(含WACC).xlsx》）
-RISK_FREE_RATE = 0.042          # 公債利率 / 無風險利率 (10Y US Treasury 參考)
-EXPECTED_MARKET_RETURN = 0.092  # 預期市場回報 (Equity Risk Premium = 5.0%)
-SGOV_YIELD = 0.045              # 現金擔保底倉 SGOV 年化殖利率
-DEFAULT_WACC = 0.095            # 預設折現率 (WACC 備援值)
-TERMINAL_GROWTH = 0.025         # 永久成長率 (Terminal Growth)
+RISK_FREE_RATE = 0.042          # 公債利率 / 無風險利率 (10Y US Treasury)
+EXPECTED_MARKET_RETURN = 0.092  # 預期市場回報 (ERP = 5.0%)
+SGOV_YIELD = 0.045              # 現金擔保底倉 SGOV 年化殖利率基準
+DEFAULT_WACC = 0.095            # 預設折現率備援
+TERMINAL_GROWTH = 0.025         # 永久成長率
 PROJECTION_YEARS = 5            # 預測年數
 EPS_FALLBACK_MULTIPLE = 16.0    # 金融股 / FCF 缺漏時的 Forward EPS 備援倍數
 
 # Wheel / Cash-Secured Put 篩選條件
 TARGET_DTE_MIN = 25             # 最短到期天數
 TARGET_DTE_MAX = 55             # 最長到期天數
-TARGET_DELTA_MIN = -0.30        # Put Delta 下限 (偏保守接盤)
-TARGET_DELTA_MAX = -0.10        # Put Delta 上限 (抓高勝率權利金)
+TARGET_DELTA_MIN = -0.30        # Put Delta 下限
+TARGET_DELTA_MAX = -0.10        # Put Delta 上限
+MIN_OPEN_INTEREST = 50          # 流動性門檻（未平倉量）
 
 OUTPUT_PATH = "data/daily_signals.json"
 
 
 # ==========================================
-# 2. Black-Scholes Delta 近似計算（yfinance 無提供 Greeks）
+# 2. 輔助工具：Black-Scholes Delta、月結算日、VIX 情緒
 # ==========================================
 def calc_put_delta(S: float, K: float, T: float, r: float, sigma: float) -> float:
-    """使用 Black-Scholes 公式計算 European Put Delta"""
     if T <= 0 or sigma <= 0 or S <= 0 or K <= 0:
         return 0.0
     d1 = (math.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * math.sqrt(T))
     return float(norm.cdf(d1) - 1.0)
 
 
+def is_third_friday(exp_str: str) -> bool:
+    """檢查到期日是否為當月第三個星期五（標準月結算日）"""
+    d = datetime.strptime(exp_str, "%Y-%m-%d").date()
+    return d.weekday() == 4 and 15 <= d.day <= 21
+
+
+def fetch_vix_regime() -> Dict:
+    """抓取 ^VIX 判斷當前市場情緒階梯"""
+    try:
+        vix_hist = yf.Ticker("^VIX").history(period="5d")
+        if not vix_hist.empty:
+            vix_val = round(float(vix_hist["Close"].iloc[-1]), 2)
+            if vix_val > 20:
+                return {"vix": vix_val, "regime": "HIGH_FEAR", "label": "恐慌區 (VIX > 20)：黃金收租期"}
+            elif vix_val >= 15:
+                return {"vix": vix_val, "regime": "NORMAL", "label": "常態區 (VIX 15–20)：機械式收租"}
+            else:
+                return {"vix": vix_val, "regime": "GREED", "label": "低波動 (VIX < 15)：建議忍手防守"}
+    except Exception:
+        pass
+    return {"vix": None, "regime": "UNKNOWN", "label": "VIX 暫無資料"}
+
+
 # ==========================================
-# 3. 完整 WACC 計算（對應 Excel 資本結構模型）
+# 3. 完整 WACC 與 3 層 FCF 備援計算
 # ==========================================
 def calculate_wacc(ticker_obj: yf.Ticker, info: Dict, market_cap: float, total_debt: float) -> Tuple[float, str]:
-    """
-    對齊《現金流折現估值模型(含WACC).xlsx》：
-    - 股權成本 (Cost of Equity) = Rf + Beta * (Rm - Rf)
-    - 負債成本 (Cost of Debt) = Interest Expense / Total Debt
-    - 稅率 (Tax Rate) = Tax Provision / Pre-Tax Income
-    - WACC = Weight_E * Cost_E + Weight_D * Cost_D * (1 - Tax Rate)
-    若財報缺少欄位則自動退回簡化 CAPM 或預設 9.5%。
-    """
     beta = info.get("beta")
     if beta is not None and 0.3 <= float(beta) <= 2.5:
         cost_of_equity = RISK_FREE_RATE + float(beta) * (EXPECTED_MARKET_RETURN - RISK_FREE_RATE)
     else:
         return DEFAULT_WACC, "default_9.5%"
 
-    # 嘗試從損益表抓取利息支出、稅前收入、預繳所得稅
     cost_of_debt = None
-    tax_rate = 0.21  # 美國聯邦企業所得稅基準備援
+    tax_rate = 0.21
     try:
         fin = ticker_obj.financials
         if fin is not None and not fin.empty:
@@ -94,27 +108,15 @@ def calculate_wacc(ticker_obj: yf.Ticker, info: Dict, market_cap: float, total_d
         wacc = max(0.075, min(0.135, wacc))
         return round(wacc, 4), "full_wacc"
 
-    # 若無完整負債/利息資料，退回 CAPM 股權成本
     wacc = max(0.075, min(0.135, cost_of_equity))
     return round(wacc, 4), "capm_only"
 
 
-# ==========================================
-# 4. 三層 FCF 缺資料備援
-# ==========================================
 def get_fcf_with_fallback(ticker_obj: yf.Ticker, info: Dict) -> Tuple[Optional[float], str]:
-    """
-    三層備援機制：
-    1. info["freeCashflow"]
-    2. 現金流量表：Free Cash Flow 或 Operating Cash Flow - |Capital Expenditure|
-    3. 回傳 None 交由上層切換 Forward EPS 備援
-    """
-    # 第一層
     fcf = info.get("freeCashflow")
     if fcf is not None and float(fcf) > 0:
         return float(fcf), "info_fcf"
 
-    # 第二層
     try:
         cf = ticker_obj.cashflow
         if cf is not None and not cf.empty:
@@ -143,16 +145,7 @@ def get_fcf_with_fallback(ticker_obj: yf.Ticker, info: Dict) -> Tuple[Optional[f
     return None, "missing"
 
 
-# ==========================================
-# 5. DCF 合理價計算邏輯（含完整 WACC 與 EPS 備援）
-# ==========================================
 def calculate_dcf(ticker_obj: yf.Ticker, current_price: float) -> Dict:
-    """
-    兩階段 DCF 估值（含淨負債調整）+ EPS 備援：
-    1. 取得 FCF（3 層備援）、總現金、總負債、流通股數與市值
-    2. 計算動態 WACC（完整資本結構 -> CAPM -> 9.5%）
-    3. 若 FCF 缺漏或負值（如金融股），切換 Forward EPS × 16x 備援
-    """
     try:
         info = ticker_obj.info or {}
         total_cash = float(info.get("totalCash") or 0)
@@ -164,7 +157,6 @@ def calculate_dcf(ticker_obj: yf.Ticker, current_price: float) -> Dict:
         wacc, wacc_source = calculate_wacc(ticker_obj, info, market_cap, total_debt)
         fcf, fcf_source = get_fcf_with_fallback(ticker_obj, info)
 
-        # 若有正 FCF 且有流通股數 -> 執行標準兩階段 DCF
         if fcf and fcf > 0 and shares and float(shares) > 0:
             shares = float(shares)
             if rev_growth is not None and isinstance(rev_growth, (int, float)):
@@ -172,18 +164,15 @@ def calculate_dcf(ticker_obj: yf.Ticker, current_price: float) -> Dict:
             else:
                 growth_rate = 0.08
 
-            # 前 5 年折現現金流現值
             pv_fcf = 0.0
             projected_fcf = fcf
             for year in range(1, PROJECTION_YEARS + 1):
                 projected_fcf *= (1.0 + growth_rate)
                 pv_fcf += projected_fcf / ((1.0 + wacc) ** year)
 
-            # 終端價值現值 (Gordon Growth Model)
             terminal_value = (projected_fcf * (1.0 + TERMINAL_GROWTH)) / (wacc - TERMINAL_GROWTH)
             pv_terminal = terminal_value / ((1.0 + wacc) ** PROJECTION_YEARS)
 
-            # 股權價值 = 企業價值 + 現金 - 總負債
             equity_value = (pv_fcf + pv_terminal) + total_cash - total_debt
             intrinsic_value = equity_value / shares
 
@@ -199,7 +188,6 @@ def calculate_dcf(ticker_obj: yf.Ticker, current_price: float) -> Dict:
                     "dcf_status": "ok"
                 }
 
-        # 第三層備援：若 FCF 缺漏（如金融股 SOFI），改用 Forward EPS × 16x
         forward_eps = info.get("forwardEps")
         if forward_eps is not None and float(forward_eps) > 0:
             est_value = float(forward_eps) * EPS_FALLBACK_MULTIPLE
@@ -237,33 +225,28 @@ def calculate_dcf(ticker_obj: yf.Ticker, current_price: float) -> Dict:
 
 
 # ==========================================
-# 6. 選擇權（Cash-Secured Put）篩選邏輯
+# 4. Cash-Secured Put 篩選（含流動性、月結算日、50% 止盈價）
 # ==========================================
 def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]:
-    """
-    尋找最適合 Wheel 策略起手式的 Cash-Secured Put：
-    - DTE 介於 25 ~ 55 天
-    - Delta 介於 -0.30 ~ -0.10
-    - 依據「年化權利金報酬率」排序挑最佳履約價
-    """
     try:
         expirations = ticker_obj.options
         if not expirations:
             return None
 
         today = datetime.now(timezone.utc).date()
-        valid_exps: List[Tuple[str, int]] = []
+        valid_exps: List[Tuple[str, int, bool]] = []
         for exp_str in expirations:
             exp_date = datetime.strptime(exp_str, "%Y-%m-%d").date()
             dte = (exp_date - today).days
             if TARGET_DTE_MIN <= dte <= TARGET_DTE_MAX:
-                valid_exps.append((exp_str, dte))
+                valid_exps.append((exp_str, dte, is_third_friday(exp_str)))
 
         if not valid_exps:
             return None
 
-        valid_exps.sort(key=lambda x: abs(x[1] - 35))
-        best_exp, best_dte = valid_exps[0]
+        # 優先選擇「標準月結算日」且最接近 35 DTE 的到期日
+        valid_exps.sort(key=lambda x: (0 if x[2] else 1, abs(x[1] - 35)))
+        best_exp, best_dte, is_monthly = valid_exps[0]
         T = best_dte / 365.0
 
         chain = ticker_obj.option_chain(best_exp)
@@ -280,9 +263,17 @@ def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]
             bid = float(row["bid"]) if pd.notna(row["bid"]) else 0.0
             ask = float(row["ask"]) if pd.notna(row["ask"]) else 0.0
             last_p = float(row["lastPrice"]) if pd.notna(row["lastPrice"]) else 0.0
+            oi = int(row["openInterest"]) if pd.notna(row["openInterest"]) else 0
             iv = float(row["impliedVolatility"])
 
-            mid = (bid + ask) / 2.0 if (bid > 0 and ask > 0) else last_p
+            # 流動性基礎保護：須有買價與一定未平倉量（若 bid/ask 皆缺則退回 lastPrice 僅作參考）
+            if bid > 0 and ask > 0:
+                mid = (bid + ask) / 2.0
+                if oi < MIN_OPEN_INTEREST:
+                    continue
+            else:
+                mid = last_p
+
             if mid <= 0.05:
                 continue
 
@@ -293,12 +284,16 @@ def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]
             premium_yield_ann = (mid / strike) * (365.0 / best_dte) * 100.0
             combined_yield_ann = premium_yield_ann + (SGOV_YIELD * 100.0)
             breakeven = strike - mid
+            take_profit_50 = mid * 0.5  # Tastytrade 50% 獲利平倉目標價
 
             candidates.append({
                 "expiration": best_exp,
                 "dte": best_dte,
+                "is_monthly_exp": is_monthly,
+                "open_interest": oi,
                 "strike": round(strike, 2),
                 "mid_price": round(mid, 2),
+                "take_profit_50_price": round(take_profit_50, 2),
                 "iv_pct": round(iv * 100.0, 1),
                 "delta": round(delta, 3),
                 "breakeven": round(breakeven, 2),
@@ -316,15 +311,7 @@ def find_best_csp(ticker_obj: yf.Ticker, current_price: float) -> Optional[Dict]
         return None
 
 
-# ==========================================
-# 7. 綜合評分與主流程
-# ==========================================
 def compute_composite_score(dcf: Dict, csp: Optional[Dict]) -> float:
-    """
-    綜合評分公式（PM 策略權重）：
-    - 安全邊際 (Margin of Safety) 權重 55%
-    - Wheel 選擇權年化權利金報酬率 權重 45%
-    """
     score = 0.0
     mos = dcf.get("margin_of_safety_pct")
     if mos is not None:
@@ -342,9 +329,11 @@ def compute_composite_score(dcf: Dict, csp: Optional[Dict]) -> float:
 
 
 def main():
-    print(f"[{datetime.now(timezone.utc).isoformat()}] 開始掃描 {len(WATCHLIST)} 檔美股...")
-    results = []
+    print(f"[{datetime.now(timezone.utc).isoformat()}] 開始掃描 VIX 與 {len(WATCHLIST)} 檔美股...")
+    market_regime = fetch_vix_regime()
+    print(f" -> 市場情緒: VIX={market_regime['vix']} ({market_regime['label']})")
 
+    results = []
     for symbol in WATCHLIST:
         print(f" -> 處理 {symbol} ...", end=" ")
         try:
@@ -375,6 +364,7 @@ def main():
 
     output_payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "market_regime": market_regime,
         "model_assumptions": {
             "risk_free_rate_pct": round(RISK_FREE_RATE * 100.0, 2),
             "expected_market_return_pct": round(EXPECTED_MARKET_RETURN * 100.0, 2),
@@ -382,6 +372,7 @@ def main():
             "default_wacc_pct": round(DEFAULT_WACC * 100.0, 2),
             "terminal_growth_pct": round(TERMINAL_GROWTH * 100.0, 2),
             "eps_fallback_multiple": EPS_FALLBACK_MULTIPLE,
+            "min_open_interest": MIN_OPEN_INTEREST,
             "target_dte_range": [TARGET_DTE_MIN, TARGET_DTE_MAX],
             "target_delta_range": [TARGET_DELTA_MIN, TARGET_DELTA_MAX]
         },
