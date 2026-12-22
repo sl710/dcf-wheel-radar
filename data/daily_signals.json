@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T14:06:37Z",
+  "generated_at_utc": "2026-12-22T14:19:44Z",
   "model_assumptions": {
     "risk_free_rate_pct": 4.2,
     "expected_market_return_pct": 9.2,
@@ -91,13 +91,13 @@
         "expiration": "2027-01-29",
         "dte": 38,
         "strike": 130.0,
-        "mid_price": 6.4,
-        "iv_pct": 63.5,
-        "delta": -0.296,
-        "breakeven": 123.6,
-        "discount_to_spot_pct": 12.61,
-        "premium_yield_ann_pct": 47.29,
-        "combined_yield_ann_pct": 51.79
+        "mid_price": 6.3,
+        "iv_pct": 62.8,
+        "delta": -0.295,
+        "breakeven": 123.7,
+        "discount_to_spot_pct": 12.54,
+        "premium_yield_ann_pct": 46.55,
+        "combined_yield_ann_pct": 51.05
       }
     },
     {
@@ -201,13 +201,13 @@
         "expiration": "2027-01-29",
         "dte": 38,
         "strike": 130.0,
-        "mid_price": 6.4,
-        "iv_pct": 63.5,
-        "delta": -0.296,
-        "breakeven": 123.6,
-        "discount_to_spot_pct": 12.61,
-        "premium_yield_ann_pct": 47.29,
-        "combined_yield_ann_pct": 51.79
+        "mid_price": 6.3,
+        "iv_pct": 62.8,
+        "delta": -0.295,
+        "breakeven": 123.7,
+        "discount_to_spot_pct": 12.54,
+        "premium_yield_ann_pct": 46.55,
+        "combined_yield_ann_pct": 51.05
       }
     },
     {
@@ -239,7 +239,7 @@
     {
       "ticker": "AVGO",
       "spot_price": 399.79,
-      "composite_score": 41.76,
+      "composite_score": 41.69,
       "dcf": {
         "intrinsic_value": 139.78,
         "margin_of_safety_pct": -186.01,
@@ -253,13 +253,13 @@
         "expiration": "2027-01-29",
         "dte": 38,
         "strike": 370.0,
-        "mid_price": 14.3,
-        "iv_pct": 53.1,
-        "delta": -0.287,
-        "breakeven": 355.7,
-        "discount_to_spot_pct": 11.03,
-        "premium_yield_ann_pct": 37.12,
-        "combined_yield_ann_pct": 41.62
+        "mid_price": 14.28,
+        "iv_pct": 53.0,
+        "delta": -0.286,
+        "breakeven": 355.73,
+        "discount_to_spot_pct": 11.02,
+        "premium_yield_ann_pct": 37.06,
+        "combined_yield_ann_pct": 41.56
       }
     },
     {
@@ -321,7 +321,7 @@
     {
       "ticker": "AAPL",
       "spot_price": 342.01,
-      "composite_score": 12.02,
+      "composite_score": 12.21,
       "dcf": {
         "intrinsic_value": 155.01,
         "margin_of_safety_pct": -120.64,
@@ -335,13 +335,13 @@
         "expiration": "2027-01-29",
         "dte": 38,
         "strike": 325.0,
-        "mid_price": 3.62,
+        "mid_price": 3.67,
         "iv_pct": 28.4,
         "delta": -0.258,
-        "breakeven": 321.38,
-        "discount_to_spot_pct": 6.03,
-        "premium_yield_ann_pct": 10.68,
-        "combined_yield_ann_pct": 15.18
+        "breakeven": 321.33,
+        "discount_to_spot_pct": 6.05,
+        "premium_yield_ann_pct": 10.85,
+        "combined_yield_ann_pct": 15.35
       }
     },
     {
@@ -409,8 +409,8 @@
       "spot_price": 151.77,
       "composite_score": 0.0,
       "dcf": {
-        "intrinsic_value": 43.88,
-        "margin_of_safety_pct": -245.9,
+        "intrinsic_value": 53.26,
+        "margin_of_safety_pct": -184.97,
         "assumed_growth_pct": null,
         "wacc_pct": 9.5,
         "wacc_source": "default_9.5%",

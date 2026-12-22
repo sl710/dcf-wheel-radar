@@ -1,18 +1,5 @@
-# DCF × Wheel Strategy Daily Radar
+# DCF × Wheel 雷達站
+Updated (UTC): 2026-12-22T14:19:53Z
+API: https://dcf-wheel-radar.vercel.app/api/v1/latest.json
 
-> Automated daily US stock valuation (2-stage DCF) and Cash-Secured Put (Wheel strategy) radar.
-> Last updated (UTC): 2026-12-22T14:06:50Z
-
-## Endpoints
-- [Latest JSON API](https://dcf-wheel-radar.vercel.app/api/v1/latest.json)
-- [Homepage](https://dcf-wheel-radar.vercel.app/)
-
-## Today's Top 5 Signals
-- [ORCL](https://dcf-wheel-radar.vercel.app/stock/orcl.html)
-- [NOW](https://dcf-wheel-radar.vercel.app/stock/now.html)
-- [ICHR](https://dcf-wheel-radar.vercel.app/stock/ichr.html)
-- [NVDA](https://dcf-wheel-radar.vercel.app/stock/nvda.html)
-- [INTC](https://dcf-wheel-radar.vercel.app/stock/intc.html)
-
-## Disclaimer
-All data, DCF valuation models, and AI-generated summaries are automatically produced for technical demonstration and quantitative research only. Nothing on this site constitutes financial or investment advice.
+## Today's Top 5
