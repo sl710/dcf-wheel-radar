@@ -23,9 +23,10 @@ def load_data() -> dict:
 
 
 def get_items(data: dict) -> list:
-    """兼容各種 JSON 輸出鍵名（優先讀取 top_5_signals）"""
+    """兼容各種 JSON 輸出鍵名（優先讀取 top_5_enriched）"""
     return (
-        data.get("top_5_signals")
+        data.get("top_5_enriched")
+        or data.get("top_5_signals")
         or data.get("top_5")
         or data.get("results")
         or data.get("all_watchlist")
@@ -276,7 +277,12 @@ def render_stock_page(item: dict, updated_at: str) -> str:
 
     badge_text, badge_fg, badge_bg = get_risk_badge(ai)
     thesis = ai.get("trade_thesis") or "暫無 AI 交易劇本。"
-    risk_summary = ai.get("risk_summary") or ai.get("news_summary") or "近期無重大異常摘要。"
+    risk_summary = (
+        ai.get("risk_note")
+        or ai.get("risk_summary")
+        or ai.get("news_summary")
+        or "近期無重大異常摘要。"
+    )
     faqs = ai.get("seo_faqs") or []
 
     faq_html = "".join(
@@ -350,7 +356,9 @@ def render_llms_txt(data: dict) -> str:
         t = item.get("ticker", "")
         dcf_val = safe_money((item.get("dcf") or {}).get("intrinsic_value"), "N/A")
         lines.append(f"- {t}: DCF {dcf_val} -> {SITE_URL}/stock/{t.lower()}.html")
-    return "\n".join(lines) + "\n"
+    return "
+".join(lines) + "
+"
 
 
 def main():
