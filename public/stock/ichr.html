@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ICHR DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="ICHR 最新現價 $28.49，參考估值 (EPS) $55.48，推薦 Put 履約價 無符合條件。" />
+  <meta name="description" content="ICHR 最新現價 $28.05，參考估值 (EPS) $55.48，推薦 Put 履約價 無符合條件。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:45:42Z", "mainEntity": [{"@type": "Question", "name": "ICHR 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，公允價 55.48 美元，現價 28.49 美元，低估約 48.7%，顯示明顯被低估。"}}, {"@type": "Question", "name": "操作 ICHR Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需選擇履約價低於或接近現價以取得折價，同時留意 Zacks 降級與 Needham 目標價下修等負面新聞，並注意公司尚未公布下次財報日期，避免在高波動期賣出認沽。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:08:21Z", "mainEntity": [{"@type": "Question", "name": "ICHR 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 合理價 $55.48 與目前 $28.05 的比較，股價低於模型估值約 49%，顯示目前被顯著低估。"}}, {"@type": "Question", "name": "操作 ICHR Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "執行 ICHR Wheel 時，應選擇履約價低於或接近現價以取得折價，留意近期評等下調與目標價下修的負面消息，並確保有足夠現金備抵可能被指派行使。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,37 +25,45 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">ICHR</h1>
-            <span class="text-lg text-slate-300">$28.49</span>
+            <span class="text-lg text-slate-300">$28.05</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:45:42Z｜估值方式：EPS 備援 (16x)｜WACC：12.8%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:08:21Z｜估值方式：EPS 備援 (16x)｜WACC：12.8%</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-4 mb-6">
+        
+
+        <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考估值 (EPS)</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$55.48</div>
-            <div class="text-xs text-slate-500 mt-1">安全邊際：48.7%</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：49.4%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">無符合條件</div>
-            <div class="text-xs text-slate-500 mt-1">到期日：—</div>
+            <div class="text-xs text-slate-500 mt-1">到期：—｜折價：—</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">不適用</div>
+            <div class="text-xs text-slate-400">純權利金 / 含 SGOV</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">不適用 / 不適用</div>
+            <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">50% 止盈買回目標</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">—</div>
+            <div class="text-xs text-slate-500 mt-1">Tastytrade 原則 / DTE 21 轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">股價 28.49 美元遠低於 DCF 公允價 55.48 美元，安全邊際近 49%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">DCF 模型顯示合理價值 $55.48，較現價 $28.05 有近 50% 安全邊際；透過 Wheel 策略賣出現金擔保認沽，可在股價持平或上漲時收取權利金，同時保有未來以折價取得股票的機會。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期 Zacks 降級、Needham 將目標價下修至 55 美元，顯示市場對營收前景持保留態度，屬於新聞面風險。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期 Zacks 降級、Needham 將目標價下修至 $55，且財報公布日期未確定，增加短期不確定性。</p>
         </section>
 
         <section class="space-y-3">
@@ -63,12 +71,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">ICHR 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，公允價 55.48 美元，現價 28.49 美元，低估約 48.7%，顯示明顯被低估。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 合理價 $55.48 與目前 $28.05 的比較，股價低於模型估值約 49%，顯示目前被顯著低估。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">操作 ICHR Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需選擇履約價低於或接近現價以取得折價，同時留意 Zacks 降級與 Needham 目標價下修等負面新聞，並注意公司尚未公布下次財報日期，避免在高波動期賣出認沽。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">執行 ICHR Wheel 時，應選擇履約價低於或接近現價以取得折價，留意近期評等下調與目標價下修的負面消息，並確保有足夠現金備抵可能被指派行使。</p>
             </div>
             
         </section>

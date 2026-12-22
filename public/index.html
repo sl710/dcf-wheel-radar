@@ -6,7 +6,7 @@
   <title>今日 Top 5 美股安全邊際 × Wheel 收租雷達</title>
   <meta name="description" content="結合兩階段 DCF 估值與 25–55 DTE Cash-Secured Put 篩選的每日自動化美股雷達。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DCF × Wheel Strategy Daily Radar", "url": "https://dcf-wheel-radar.vercel.app", "dateModified": "2026-12-22T14:45:42Z"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DCF × Wheel Strategy Daily Radar", "url": "https://dcf-wheel-radar.vercel.app", "dateModified": "2026-12-22T15:08:21Z"}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -21,16 +21,90 @@
 
   <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
     
-    <div class="mb-8">
+    <div class="mb-6">
       <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
-      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：2026-12-22T14:45:42Z｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
+      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：2026-12-22T15:08:21Z｜結合兩階段 DCF（動態 WACC / 3 層 FCF 備援）與 25–55 DTE Cash-Secured Put 篩選。</p>
     </div>
+    
+    
+    <details class="mb-6 rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-xs text-slate-300">
+      <summary class="cursor-pointer font-semibold text-emerald-400 select-none">
+        ℹ️ 選股池與量化模型方法論（點擊展開：DCF / WACC / Wheel 篩選與出場紀律）
+      </summary>
+      <div class="grid md:grid-cols-3 gap-4 mt-4 pt-3 border-t border-slate-800 leading-relaxed">
+        <div>
+          <h3 class="font-bold text-white mb-1">1. 選股池與排序邏輯</h3>
+          <p class="text-slate-400">每日掃描 15 檔高品質觀察池（大型科技、半導體與高流動性標的），依 <strong>DCF 安全邊際 (55%) ＋ Wheel 年化權利金 (45%)</strong> 綜合評分取 Top 5。</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-1">2. 兩階段 DCF 與備援機制</h3>
+          <p class="text-slate-400">5 年預測自由現金流＋2.5% 永久成長終值，並計入現金與總負債。依財報動態計算 <strong>WACC</strong>（缺值退回 CAPM）。若遇金融股或 FCF 缺漏，自動降級為 <strong>OCF−CapEx → Forward EPS × 16x</strong>。</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-1">3. Wheel Put 篩選與風控</h3>
+          <p class="text-slate-400">採 100% 現金/SGOV 擔保原則：<strong>25–55 DTE</strong>（優先標準月結算日）、<strong>Delta -0.30 ~ -0.10</strong>、未平倉量 ≥ 50。建議遵循 Tastytrade <strong>獲利 50% 平倉 / DTE 21 轉倉</strong> 紀律。含 SGOV 年化假設基準利率 4.5%。</p>
+        </div>
+      </div>
+    </details>
+    
     <div class="grid md:grid-cols-2 gap-4">
       
-        <a href="/stock/sofi.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+        <a href="/stock/now.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
               <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#1</span>
+              <h2 class="text-xl font-bold text-white">NOW</h2>
+              <span class="text-sm text-slate-400">$77.95</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$174.46</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$70.00</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-sm font-semibold text-emerald-300">40.5% / 45.0%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2">ServiceNow 的 DCF 合理價 174.46 元，較現價 77.95 元有超過 55% 的安全邊際，顯示基本面被嚴重低估。結合 Cash‑Secured Put 以 70 元履約價、年化權利金 40.48%（含 SGOV 44.98%）的 Wheel 收租策略，可在持有期間持續收取高額權利金，同時若被行使仍遠低於 DCF 價值，整體風險可控。</p>
+        </a>
+        
+        <a href="/stock/orcl.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#2</span>
+              <h2 class="text-xl font-bold text-white">ORCL</h2>
+              <span class="text-sm text-slate-400">$117.34</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">參考估值 (EPS)</div>
+              <div class="text-sm font-semibold text-emerald-400">$173.89</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$109.00</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-sm font-semibold text-emerald-300">36.4% / 40.9%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2">Oracle 的 DCF 內在價值 173.89 美元，較現價 117.34 美元有超過 30% 的安全邊際，屬於明顯低估。透過 2027 年 1 月 29 日到期、履約價 109 美元的 Cash‑Secured Put，可在收取 36.35% 年化權利金的同時，以低於 DCF 的價格取得持股，符合 Wheel 收租策略的風險/報酬配置。若股價持續下跌至損益兩平點 104.88 美元，仍可保有正向年化收益，進一步降低持倉成本。</p>
+        </a>
+        
+        <a href="/stock/sofi.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#3</span>
               <h2 class="text-xl font-bold text-white">SOFI</h2>
               <span class="text-sm text-slate-400">$12.93</span>
             </div>
@@ -43,48 +117,22 @@
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
               <div class="text-slate-400">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">$11.50</div>
+              <div class="text-sm font-semibold text-sky-400">$12.00</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">含 SGOV 年化</div>
-              <div class="text-sm font-semibold text-emerald-300">44.6%</div>
+              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-sm font-semibold text-emerald-300">40.0% / 44.5%</div>
             </div>
           </div>
-          <p class="text-xs text-slate-300 line-clamp-2">SOFI 現價12.93 低於 DCF 合理價14.36，約有 10% 安全邊際；同時可透過 Wheel 策略賣出 2027-01-29 到期、履約價 11.5 的現金擔保賣權，年化權利金 40.09% 形成額外收益</p>
-        </a>
-        
-        <a href="/stock/now.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#2</span>
-              <h2 class="text-xl font-bold text-white">NOW</h2>
-              <span class="text-sm text-slate-400">$78.16</span>
-            </div>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-xs my-3">
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">DCF 合理價</div>
-              <div class="text-sm font-semibold text-emerald-400">$174.15</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">無符合條件</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">含 SGOV 年化</div>
-              <div class="text-sm font-semibold text-emerald-300">不適用</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 line-clamp-2">ServiceNow 目前股價 78.16 美元遠低於 DCF 計算的合理價 174.15 美元，安全邊際逾 55%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位，兼具收租與潛在資本增值</p>
+          <p class="text-xs text-slate-300 line-clamp-2">SOFI 目前的市場價格 12.93 美元低於 DCF 計算的合理價值 14.36 美元，提供約 10% 的安全邊際；同時，透過 2027-01-29 到期、履約價 12.0 美元的 Cash‑Secured Put，可取得年化 40% 以上的權利金，符合 Wheel 收租策略的高收益特性。若股價持平或略跌，仍可在 11.5 美元盈虧平衡點以上保有正向現金流。</p>
         </a>
         
         <a href="/stock/ichr.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#3</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#4</span>
               <h2 class="text-xl font-bold text-white">ICHR</h2>
-              <span class="text-sm text-slate-400">$28.49</span>
+              <span class="text-sm text-slate-400">$28.05</span>
             </div>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
@@ -98,63 +146,37 @@
               <div class="text-sm font-semibold text-sky-400">無符合條件</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">含 SGOV 年化</div>
-              <div class="text-sm font-semibold text-emerald-300">不適用</div>
+              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-sm font-semibold text-emerald-300">不適用 / 不適用</div>
             </div>
           </div>
-          <p class="text-xs text-slate-300 line-clamp-2">股價 28.49 美元遠低於 DCF 公允價 55.48 美元，安全邊際近 49%，具備顯著低估空間；同時可透過 Wheel 策略賣出現金擔保認沽，收取權利金並在股價回升時持有低成本部位。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">DCF 模型顯示合理價值 $55.48，較現價 $28.05 有近 50% 安全邊際；透過 Wheel 策略賣出現金擔保認沽，可在股價持平或上漲時收取權利金，同時保有未來以折價取得股票的機會。</p>
         </a>
         
-        <a href="/stock/vrt.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#4</span>
-              <h2 class="text-xl font-bold text-white">VRT</h2>
-              <span class="text-sm text-slate-400">$185.60</span>
-            </div>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-xs my-3">
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">DCF 合理價</div>
-              <div class="text-sm font-semibold text-emerald-400">$131.28</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">$170.00</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">含 SGOV 年化</div>
-              <div class="text-sm font-semibold text-emerald-300">45.5%</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 line-clamp-2">雖然 DCF 給出的合理價 131.28 明顯低於現價 185.6，顯示缺乏安全邊際，但透過 Cash‑Secured Put 可收取年化 40.96% 權利金，若被行使可以 170 收購，實質成本低於現價，兼具收租與潛在折價持有的雙重優勢。</p>
-        </a>
-        
-        <a href="/stock/tpr.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+        <a href="/stock/intc.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
               <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#5</span>
-              <h2 class="text-xl font-bold text-white">TPR</h2>
-              <span class="text-sm text-slate-400">$123.91</span>
+              <h2 class="text-xl font-bold text-white">INTC</h2>
+              <span class="text-sm text-slate-400">$55.63</span>
             </div>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
           <div class="grid grid-cols-3 gap-2 text-xs my-3">
             <div class="bg-slate-950/60 p-2 rounded">
               <div class="text-slate-400">DCF 合理價</div>
-              <div class="text-sm font-semibold text-emerald-400">$121.87</div>
+              <div class="text-sm font-semibold text-emerald-400">$3.30</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
               <div class="text-slate-400">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">$115.00</div>
+              <div class="text-sm font-semibold text-sky-400">$50.00</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400">含 SGOV 年化</div>
-              <div class="text-sm font-semibold text-emerald-300">23.3%</div>
+              <div class="text-slate-400">純權利金 / 含 SGOV</div>
+              <div class="text-sm font-semibold text-emerald-300">46.4% / 50.9%</div>
             </div>
           </div>
-          <p class="text-xs text-slate-300 line-clamp-2">雖然現價123.91美元略高於DCF合理價121.87美元，安全邊際僅為-1.67%，但股價已接近內在價值，屬於相對合理區間。結合Cash‑Secured Put至2027年1月29日履約價115美元，可獲得年化權利金18.79%（含SGOV綜合23.29%），提供穩定租金收益。若股價持平或回落至履約價以下，投資者可以低於市場的成本取得股票，進一步降低持有風險。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">雖然DCF模型顯示現價遠高於合理價，安全邊際為負，但透過 Wheel 策略以 50 美元履約價的現金保證賣權，可取得約 46% 年化權利金，提升現金回報；若股價跌破損益兩平點 47.59 美元，仍可保有高額權利金作為緩衝；因此在高波動且估值偏高的環境下，收租策略可部分抵銷估值風險。</p>
         </a>
         
     </div>
