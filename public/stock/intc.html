@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INTC DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="INTC 最新現價 $55.63，DCF 合理價 $3.30，推薦 Put 履約價 $50.00。" />
+  <meta name="description" content="INTC 最新現價 $56.02，DCF 合理價 $3.30，推薦 Put 履約價 $50.00。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:08:21Z", "mainEntity": [{"@type": "Question", "name": "INTC 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據DCF模型，合理價僅約 3.3 美元，遠低於目前 55.63 美元，顯示股價嚴重高估，並非低估。"}}, {"@type": "Question", "name": "操作 INTC Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意履約價 50 美元的折價與損益兩平點 47.59 美元，同時考慮近期訴訟與PC需求下降的負面新聞，避免股價大幅跌破損益兩平點而造成實質損失。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:24:52Z", "mainEntity": [{"@type": "Question", "name": "Intel 的 DCF 內在價值為何如此低？", "acceptedAnswer": {"@type": "Answer", "text": "根據自由現金流折現模型（DCF），未來現金流折現後僅得出約 $3.3 的內在價值，反映出營運現金流與成長前景被嚴重低估。"}}, {"@type": "Question", "name": "什麼是 Wheel 策略，如何應用於 INTC？", "acceptedAnswer": {"@type": "Answer", "text": "Wheel 策略先賣出現金擔保 Put 收取權利金，若股價跌破履約價則被指派買入股票，之後再賣出 Covered Call 獲取額外收入；對 INTC 可賣出 2027-01-29、履約價 $50 的 Put，年化純權利金約 47.64%。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">INTC</h1>
-            <span class="text-lg text-slate-300">$55.63</span>
+            <span class="text-lg text-slate-300">$56.02</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:08:21Z｜估值方式：DCF (info_fcf)｜WACC：13.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:24:52Z｜估值方式：DCF (info_fcf)｜WACC：13.5%</p>
         </div>
 
         <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日非當月第三個星期五（非標準月結算日），請留意週合約可能存在較大的買賣價差與流動性折價風險。</div>
@@ -37,46 +37,46 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">DCF 合理價</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$3.30</div>
-            <div class="text-xs text-slate-500 mt-1">安全邊際：-1586.0%</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：-1597.7%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$50.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜折價：14.5%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜折價：15.2%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">純權利金 / 含 SGOV</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">46.4% / 50.9%</div>
+            <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">47.6% / 52.1%</div>
             <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">50% 止盈買回目標</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$1.21</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$1.24</div>
             <div class="text-xs text-slate-500 mt-1">Tastytrade 原則 / DTE 21 轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">雖然DCF模型顯示現價遠高於合理價，安全邊際為負，但透過 Wheel 策略以 50 美元履約價的現金保證賣權，可取得約 46% 年化權利金，提升現金回報；若股價跌破損益兩平點 47.59 美元，仍可保有高額權利金作為緩衝；因此在高波動且估值偏高的環境下，收租策略可部分抵銷估值風險。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">DCF 內在價值僅 $3.3，遠低於現價 $56.02，安全邊際 -1597.72%，顯示股價嚴重高估。建議採用 Wheel 策略，賣出 2027-01-29 到期、履約價 $50 的 Put，年化純權利金 47.64%（含 SGOV 52.14%），以收取高額權利金並在股價跌破 $50 時取得低成本持股。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期有投資人提起訴訟、分析師降級及PC需求疲弱等負面消息，構成重大利空風險</p>
+          <p class="text-sm text-slate-300 leading-relaxed">面臨重大訴訟與營收指引低於預期，短期風險升高</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">INTC 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據DCF模型，合理價僅約 3.3 美元，遠低於目前 55.63 美元，顯示股價嚴重高估，並非低估。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">Intel 的 DCF 內在價值為何如此低？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據自由現金流折現模型（DCF），未來現金流折現後僅得出約 $3.3 的內在價值，反映出營運現金流與成長前景被嚴重低估。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">操作 INTC Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需留意履約價 50 美元的折價與損益兩平點 47.59 美元，同時考慮近期訴訟與PC需求下降的負面新聞，避免股價大幅跌破損益兩平點而造成實質損失。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是 Wheel 策略，如何應用於 INTC？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Wheel 策略先賣出現金擔保 Put 收取權利金，若股價跌破履約價則被指派買入股票，之後再賣出 Covered Call 獲取額外收入；對 INTC 可賣出 2027-01-29、履約價 $50 的 Put，年化純權利金約 47.64%。</p>
             </div>
             
         </section>

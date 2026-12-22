@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOFI DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="SOFI 最新現價 $12.93，參考估值 (EPS) $14.36，推薦 Put 履約價 $12.00。" />
+  <meta name="description" content="SOFI 最新現價 $13.00，參考估值 (EPS) $14.36，推薦 Put 履約價 $12.00。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:08:21Z", "mainEntity": [{"@type": "Question", "name": "SOFI 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據模型，DCF 合理價 14.36 美元較現價 12.93 美元高出約 9.96%，顯示目前股價相對低估，具備一定的安全邊際。"}}, {"@type": "Question", "name": "操作 SOFI Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "選擇 12.0 美元履約價的 Cash‑Secured Put 可獲得年化 40.02% 權利金（含 SGOV 組合 44.52%），但需留意近期因指引下修與成長支出引發的股價波動風險，若股價跌破 11.5 美元盈虧平衡點，可能出現虧損。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:24:52Z", "mainEntity": [{"@type": "Question", "name": "SOFI 的合理估值是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據 16 倍 Forward EPS 估算，合理價為 $14.36，較現價有約 9.5% 的安全邊際。"}}, {"@type": "Question", "name": "如何在 SOFI 上使用 Wheel 策略？", "acceptedAnswer": {"@type": "Answer", "text": "先賣出履約價 $12、到期 2027-01-29 的現金保證 Put，收取約 40% 年化權利金；若被指派持股，則持有至適當時機再賣出 Covered Call 以持續收租。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">SOFI</h1>
-            <span class="text-lg text-slate-300">$12.93</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
+            <span class="text-lg text-slate-300">$13.00</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:08:21Z｜估值方式：EPS 備援 (16x)｜WACC：13.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:24:52Z｜估值方式：EPS 備援 (16x)｜WACC：13.5%</p>
         </div>
 
         <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日非當月第三個星期五（非標準月結算日），請留意週合約可能存在較大的買賣價差與流動性折價風險。</div>
@@ -37,15 +37,15 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考估值 (EPS)</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$14.36</div>
-            <div class="text-xs text-slate-500 mt-1">安全邊際：10.0%</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：9.5%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$12.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜折價：11.1%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜折價：11.5%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">純權利金 / 含 SGOV</div>
+            <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
             <div class="text-lg font-bold text-emerald-300 mt-1">40.0% / 44.5%</div>
             <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
           </div>
@@ -58,25 +58,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">SOFI 目前的市場價格 12.93 美元低於 DCF 計算的合理價值 14.36 美元，提供約 10% 的安全邊際；同時，透過 2027-01-29 到期、履約價 12.0 美元的 Cash‑Secured Put，可取得年化 40% 以上的權利金，符合 Wheel 收租策略的高收益特性。若股價持平或略跌，仍可在 11.5 美元盈虧平衡點以上保有正向現金流。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">以 16 倍 Forward EPS 估算的參考價為 $14.36，較現價 $13.0 有約 9.5% 安全邊際，屬於低估。建議賣出 2027-01-29 履約價 $12 的現金保證 Put，年化純權利金 40.02%（含 SGOV 44.52%），若被執行則持有股票並可進一步以 Covered Call 收租。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期財報雖然超預期，但因指引下修與成長支出擔憂，導致股價承壓。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">指引下修與分析師目標價下降，造成短期股價波動</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">SOFI 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據模型，DCF 合理價 14.36 美元較現價 12.93 美元高出約 9.96%，顯示目前股價相對低估，具備一定的安全邊際。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">SOFI 的合理估值是多少？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據 16 倍 Forward EPS 估算，合理價為 $14.36，較現價有約 9.5% 的安全邊際。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">操作 SOFI Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">選擇 12.0 美元履約價的 Cash‑Secured Put 可獲得年化 40.02% 權利金（含 SGOV 組合 44.52%），但需留意近期因指引下修與成長支出引發的股價波動風險，若股價跌破 11.5 美元盈虧平衡點，可能出現虧損。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">如何在 SOFI 上使用 Wheel 策略？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">先賣出履約價 $12、到期 2027-01-29 的現金保證 Put，收取約 40% 年化權利金；若被指派持股，則持有至適當時機再賣出 Covered Call 以持續收租。</p>
             </div>
             
         </section>

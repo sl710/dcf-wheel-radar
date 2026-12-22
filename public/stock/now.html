@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOW DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="NOW 最新現價 $77.95，DCF 合理價 $174.46，推薦 Put 履約價 $70.00。" />
+  <meta name="description" content="NOW 最新現價 $78.39，DCF 合理價 $174.15，推薦 Put 履約價 $70.00。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:08:21Z", "mainEntity": [{"@type": "Question", "name": "NOW 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，合理價 174.46 元，較現價 77.95 元高出約 124%，安全邊際 55.32%，顯示目前股價明顯低估。"}}, {"@type": "Question", "name": "操作 NOW Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "選擇 70 元履約價的 Cash‑Secured Put，權利金年化 40.48%（含 SGOV 44.98%），但需留意近期因財報不佳、AI 前景及證券集體訴訟帶來的負面情緒，若股價持續下跌至 breakeven 67.05 元以下，可能出現虧損。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T15:24:52Z", "mainEntity": [{"@type": "Question", "name": "ServiceNow 的 DCF 內在價值為何？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF (info_fcf) 模型，ServiceNow 的內在價值約為 $174.15。"}}, {"@type": "Question", "name": "如何運用 Wheel 策略在 NOW 上獲利？", "acceptedAnswer": {"@type": "Answer", "text": "先賣出到期日 2027-01-29、履約價 $70 的現金擔保認沽，收取年化約 40.48% 的權利金；若被指派持股後，可再賣出覆蓋性認購期權持續收租。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,10 +25,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">NOW</h1>
-            <span class="text-lg text-slate-300">$77.95</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
+            <span class="text-lg text-slate-300">$78.39</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:08:21Z｜估值方式：DCF (info_fcf)｜WACC：8.6%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T15:24:52Z｜估值方式：DCF (info_fcf)｜WACC：8.6%</p>
         </div>
 
         <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日非當月第三個星期五（非標準月結算日），請留意週合約可能存在較大的買賣價差與流動性折價風險。</div>
@@ -36,16 +36,16 @@
         <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">DCF 合理價</div>
-            <div class="text-2xl font-bold text-emerald-400 mt-1">$174.46</div>
-            <div class="text-xs text-slate-500 mt-1">安全邊際：55.3%</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$174.15</div>
+            <div class="text-xs text-slate-500 mt-1">安全邊際：55.0%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">推薦 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$70.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜折價：14.0%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜折價：14.5%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">純權利金 / 含 SGOV</div>
+            <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
             <div class="text-lg font-bold text-emerald-300 mt-1">40.5% / 45.0%</div>
             <div class="text-xs text-slate-500 mt-1">假設 100% SGOV (4.5%) 擔保</div>
           </div>
@@ -58,25 +58,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">ServiceNow 的 DCF 合理價 174.46 元，較現價 77.95 元有超過 55% 的安全邊際，顯示基本面被嚴重低估。結合 Cash‑Secured Put 以 70 元履約價、年化權利金 40.48%（含 SGOV 44.98%）的 Wheel 收租策略，可在持有期間持續收取高額權利金，同時若被行使仍遠低於 DCF 價值，整體風險可控。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">ServiceNow 目前股價 $78.39 明顯低於 DCF 內在價值 $174.15，安全邊際高達 54.99%，顯示長期估值具吸引力。建議利用 2027-01-29 到期、履約價 $70 的認沽合約，以年化 40.48%（含 SGOV 44.98%）的純權利金收租，若被指派則持有股票並可進一步賣出覆蓋性認購期權。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期因財報未達預期、AI 前景疑慮及證券集體訴訟，股價承受雙位數跌幅壓力。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期有訴訟與財報不及預期的負面消息</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">NOW 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，合理價 174.46 元，較現價 77.95 元高出約 124%，安全邊際 55.32%，顯示目前股價明顯低估。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">ServiceNow 的 DCF 內在價值為何？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF (info_fcf) 模型，ServiceNow 的內在價值約為 $174.15。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">操作 NOW Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">選擇 70 元履約價的 Cash‑Secured Put，權利金年化 40.48%（含 SGOV 44.98%），但需留意近期因財報不佳、AI 前景及證券集體訴訟帶來的負面情緒，若股價持續下跌至 breakeven 67.05 元以下，可能出現虧損。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">如何運用 Wheel 策略在 NOW 上獲利？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">先賣出到期日 2027-01-29、履約價 $70 的現金擔保認沽，收取年化約 40.48% 的權利金；若被指派持股後，可再賣出覆蓋性認購期權持續收租。</p>
             </div>
             
         </section>
