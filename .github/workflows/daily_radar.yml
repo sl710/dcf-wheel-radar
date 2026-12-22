@@ -47,3 +47,10 @@ jobs:
           git add data/ public/
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: daily radar update $(date -u +%Y-%m-%d)" && git push)
 
+      - name: 4. Health Check & Email Alert
+        env:
+          ALERT_EMAIL_USER: ${{ secrets.ALERT_EMAIL_USER }}
+          ALERT_EMAIL_PASS: ${{ secrets.ALERT_EMAIL_PASS }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SITE_URL: "https://dcf-wheel-radar.vercel.app"
+        run: python check_health.py
