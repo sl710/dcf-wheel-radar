@@ -1,7 +1,8 @@
-import os
 import json
+import os
 from datetime import datetime, timezone
 from typing import Dict, List
+
 import requests
 from openai import OpenAI
 
@@ -15,7 +16,7 @@ TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 
 
 def fetch_recent_news(ticker: str) -> str:
-    """使用 Tavily 搜尋過去 24-48 小時的重大新聞與財報風險"""
+    """使用 Tavily 搜尋過去 24-72 小時的重大新聞與財報風險"""
     if not TAVILY_API_KEY:
         return "（未設定 TAVILY_API_KEY，略過即時新聞搜尋）"
 
@@ -25,7 +26,7 @@ def fetch_recent_news(ticker: str) -> str:
         "query": f"{ticker} stock news earnings lawsuit downgrade guidance",
         "search_depth": "basic",
         "max_results": 3,
-        "days": 3
+        "days": 3,
     }
     try:
         res = requests.post(url, json=payload, timeout=10)
@@ -40,47 +41,47 @@ def fetch_recent_news(ticker: str) -> str:
 
 
 def enrich_signal_with_llm(client: OpenAI, signal: Dict, news_text: str) -> Dict:
-    """呼叫 LLM 產出白話交易劇本、風險標籤與 SEO FAQ"""
+    """呼叫 LLM 產出白話交易劇本、風險標籤與 SEO FAQ（嚴格與定量數據對齊）"""
     ticker = signal["ticker"]
-    spot = signal["spot_price"]
-    dcf = signal.get("dcf", {})
-    csp = signal.get("best_csp") or {}
+    spot = signal.get("spot_price")
+    dcf = signal.get("dcf") or {}
+    csp = signal.get("best_csp")
 
-    dcf = item.get("dcf") or {}
-csp = item.get("best_csp")
-val_method = dcf.get("valuation_method") or "DCF"
-is_eps_fallback = "EPS" in val_method
-val_term = "Forward EPS 估算參考價" if is_eps_fallback else "DCF 內在價值"
+    val_method = dcf.get("valuation_method") or "DCF"
+    is_eps_fallback = "EPS" in val_method
+    val_term = "Forward EPS 估算參考價" if is_eps_fallback else "DCF 內在價值"
 
-if csp:
-    csp_instruction = (
-        f"推薦 Put 合約：到期日 {csp.get('expiration')}、履約價 ${csp.get('strike')}、"
-        f"純權利金年化 {csp.get('premium_yield_ann_pct')}%、含 SGOV 年化 {csp.get('combined_yield_ann_pct')}%。"
-        f"請依據此數據撰寫 Wheel 收租與接股邏輯。"
-    )
-else:
-    csp_instruction = (
-        "【重要限制】今日無符合流動性/條件的 Cash-Secured Put 合約 (best_csp 為空)。"
-        "請絕對不要建議或編造任何賣出 Put 的履約價、到期日或年化報酬率，"
-        "在 trade_thesis 中明確說明「今日無符合條件之選擇權合約，建議僅觀察現股估值或等待波動率放大」。"
-    )
+    if csp:
+        csp_instruction = (
+            f"推薦 Put 合約：到期日 {csp.get('expiration')}、履約價 ${csp.get('strike')}、"
+            f"純權利金年化 {csp.get('premium_yield_ann_pct')}%、含 SGOV 年化 {csp.get('combined_yield_ann_pct')}%。"
+            f"請依據此數據撰寫 Wheel 收租與接股邏輯。"
+        )
+    else:
+        csp_instruction = (
+            "【重要限制】今日無符合流動性/條件的 Cash-Secured Put 合約 (best_csp 為空)。"
+            "請絕對不要建議或編造任何賣出 Put 的履約價、到期日或年化報酬率，"
+            "在 trade_thesis 中明確說明「今日無符合條件之選擇權合約，建議僅觀察現股估值或等待波動率放大」。"
+        )
 
-prompt = f"""
-你是一位專業、嚴謹的美股量化與選擇權分析師。請使用繁體中文，針對 {item['ticker']} 產出結構化 JSON 分析。
+    prompt = f"""你是一位專業、嚴謹的美股量化與選擇權分析師。請使用繁體中文，針對 {ticker} 產出結構化 JSON 分析。
 
 已知定量數據：
-- 現價：${item.get('spot_price')}
+- 現價：${spot}
 - 估值方式：{val_method}（請務必稱此數字為「{val_term}」，若為 EPS 備援則絕對不可寫成「DCF」！）
 - 估算合理價：${dcf.get('intrinsic_value')}
 - 安全邊際：{dcf.get('margin_of_safety_pct')}%
 - {csp_instruction}
+
+近期新聞摘要：
+{news_text}
 
 風險分級（risk_flag）嚴格定義（請勿過度警示）：
 - "HIGH"：僅限「未來 7 天內有財報公布、重大訴訟、SEC/監管調查、下市或破產危機」。
 - "MEDIUM"：一般分析師目標價/評等調整、短期股價波動、產業雜音、客戶集中度討論。
 - "LOW"：近期無重大負面事件與財報干擾。
 
-請嚴格回傳合法 JSON，包含以下欄位：
+請嚴格回傳合法 JSON，不要包含 Markdown 程式碼區塊，欄位如下：
 {{
   "risk_flag": "HIGH" | "MEDIUM" | "LOW",
   "risk_note": "簡短一句話說明風險或近期焦點",
@@ -89,62 +90,84 @@ prompt = f"""
     {{"q": "問題1", "a": "回答1"}},
     {{"q": "問題2", "a": "回答2"}}
   ]
-}}
-"""
+}}"""
 
     try:
-        resp = client.chat.completions.create(
+        response = client.chat.completions.create(
             model=LLM_MODEL,
-            messages=[{"role": "user", "content": prompt}],
+            messages=[
+                {"role": "system", "content": "你只輸出合法的 JSON 物件，不包含任何多餘文字或 Markdown 標記。"},
+                {"role": "user", "content": prompt},
+            ],
             temperature=0.2,
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
         )
-        content = resp.choices[0].message.content.strip()
-        return json.loads(content)
-    except Exception as e:
+        content = response.choices[0].message.content or "{}"
+        parsed = json.loads(content)
         return {
-            "risk_flag": "UNKNOWN",
-            "risk_note": f"LLM 解析失敗: {e}",
-            "trade_thesis": "",
-            "seo_faqs": []
+            "risk_flag": str(parsed.get("risk_flag", "MEDIUM")).upper(),
+            "risk_note": str(parsed.get("risk_note", "近期無重大異常摘要。")),
+            "trade_thesis": str(parsed.get("trade_thesis", "暫無分析。")),
+            "seo_faqs": parsed.get("seo_faqs", []) if isinstance(parsed.get("seo_faqs"), list) else [],
+        }
+    except Exception as e:
+        print(f"   ⚠️ LLM 解析失敗 ({ticker}): {e}")
+        return {
+            "risk_flag": "MEDIUM",
+            "risk_note": "AI 新聞風險解析暫時無法使用，請自行留意近期財報與新聞。",
+            "trade_thesis": f"LLM 解析失敗：{str(e)[:120]}",
+            "seo_faqs": [],
         }
 
 
 def main():
     if not os.path.exists(INPUT_PATH):
-        print(f"❌ 找不到 {INPUT_PATH}，請先執行 fetch_and_calc.py")
-        return
-    if not LLM_API_KEY:
-        print("❌ 請先設定環境變數 LLM_API_KEY（例如 export LLM_API_KEY='...'）")
-        return
+        raise FileNotFoundError(f"找不到 {INPUT_PATH}，請先執行 fetch_and_calc.py")
 
     with open(INPUT_PATH, "r", encoding="utf-8") as f:
-        signals_data = json.load(f)
+        data = json.load(f)
 
-    client = OpenAI(api_key=LLM_API_KEY, base_url=LLM_BASE_URL)
-    top_5 = signals_data.get("top_5_signals", [])
-    enriched_list: List[Dict] = []
+    top_5: List[Dict] = data.get("top_5_signals", [])
+    print(f"[{datetime.now(timezone.utc).isoformat()}] 開始對 Top {len(top_5)} 標的進行 AI 新聞與劇本增強...")
 
-    print(f"開始為 Top {len(top_5)} 標的進行新聞排雷與 AI 轉譯...")
-    for item in top_5:
-        ticker = item["ticker"]
-        print(f" -> 分析 {ticker} ...", end=" ")
-        news = fetch_recent_news(ticker)
-        enrichment = enrich_signal_with_llm(client, item, news)
-        item["ai_analysis"] = enrichment
-        enriched_list.append(item)
-        print("完成")
+    client = None
+    if LLM_API_KEY:
+        client = OpenAI(api_key=LLM_API_KEY, base_url=LLM_BASE_URL)
+    else:
+        print("⚠️ 未設定 LLM_API_KEY，將略過 LLM 增強。")
 
-    output_payload = {
-        "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "model_assumptions": signals_data.get("model_assumptions", {}),
-        "top_5_enriched": enriched_list
+    enriched: List[Dict] = []
+    for sig in top_5:
+        t = sig["ticker"]
+        print(f" -> 增強 {t} ...")
+        news_text = fetch_recent_news(t)
+        if client:
+            ai_analysis = enrich_signal_with_llm(client, sig, news_text)
+        else:
+            ai_analysis = {
+                "risk_flag": "MEDIUM",
+                "risk_note": "未設定 LLM_API_KEY。",
+                "trade_thesis": "請設定 LLM_API_KEY 以啟用 AI 交易劇本生成。",
+                "seo_faqs": [],
+            }
+        item = dict(sig)
+        item["recent_news"] = news_text
+        item["ai_analysis"] = ai_analysis
+        enriched.append(item)
+
+    report = {
+        "generated_at_utc": data.get("generated_at_utc", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")),
+        "market_regime": data.get("market_regime"),
+        "model_assumptions": data.get("model_assumptions", {}),
+        "top_5_enriched": enriched,
+        "all_watchlist": data.get("all_watchlist", []),
     }
 
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output_payload, f, ensure_ascii=False, indent=2)
+        json.dump(report, f, ensure_ascii=False, indent=2)
 
-    print(f"\n✅ 成功產出 {OUTPUT_PATH}！準備進入階段 3（靜態網站與 GitHub Actions 排程）。")
+    print(f"✅ 成功產出 {OUTPUT_PATH}（共 {len(enriched)} 檔）。")
 
 
 if __name__ == "__main__":
