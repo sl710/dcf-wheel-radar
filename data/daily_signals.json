@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T06:38:33Z",
+  "generated_at_utc": "2026-12-23T06:46:37Z",
   "market_regime": {
     "vix": 17.0,
     "regime": "NORMAL",
@@ -211,7 +211,7 @@
       "spot_price": NaN,
       "composite_score": 55.0,
       "dcf": {
-        "intrinsic_value": 53.26,
+        "intrinsic_value": 43.88,
         "margin_of_safety_pct": NaN,
         "assumed_growth_pct": null,
         "wacc_pct": 9.5,

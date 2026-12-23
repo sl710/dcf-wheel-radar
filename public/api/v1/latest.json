@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T06:38:33Z",
+  "generated_at_utc": "2026-12-23T06:46:37Z",
   "market_regime": {
     "vix": 17.0,
     "regime": "NORMAL",
@@ -40,16 +40,24 @@
       "recent_news": "- Nvidia Stock (NVDA) Falls over 6% on a New Investor Lawsuit Focused on Huang’s Return - TipRanks.com: Nvidia (NVDA) stock was down on Monday after the semiconductor company was hit with a new lawsuit from one of its invest\n- NVDA Stock On Track To Hit Lowest Level In Over A Year: Dan Ives Values Nvidia At $225 Without Jensen Huang: # NVDA Stock On Track To Hit Lowest Level In Over A Year: Dan Ives Values Nvidia At $225 Without Jensen Huang\n- William \n- NVIDIA (NVDA) Stock Dropped, So What Is Driving Attention Now?: # NVIDIA (NVDA) Stock Dropped, So What Is Driving Attention Now?\n## Fresh legal action adds another layer to NVIDIA's st",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "近期有訴訟消息，讓股價出現波動。",
-        "trade_thesis": "依照現金流折現（DCF）估算，NVDA 的合理價約在 56.19 美元。因目前股價資訊缺乏且今天沒有符合條件的賣出 Put 合約，建議先觀察股價走勢，等波動加大或有合適的選擇權再考慮操作。",
+        "risk_note": "近期有訴訟消息，可能讓股價出現短期波動",
+        "trade_thesis": "根據現金流折現（DCF）估算，NVDA 的合理價約為 56.19 美元。由於目前市場上找不到符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動加大再考慮操作。",
         "seo_faqs": [
           {
-            "q": "NVDA 的合理價是怎麼算的？",
-            "a": "使用未來自由現金流折現（DCF）方法，將預期的現金流折回現在，得到約 56.19 美元的合理價。"
+            "q": "什麼是現金流折現（DCF）估算的合理價？",
+            "a": "它是根據公司未來預期自由現金流折算回現在的價值，提供一個相對客觀的目標價格。"
           },
           {
-            "q": "目前有什麼投資風險需要注意？",
-            "a": "最近有一起投資人訴訟，可能會讓股價短期內波動，建議先觀察再決策。"
+            "q": "NVDA 為何目前沒有可交易的賣出 Put 合約？",
+            "a": "因為目前市場流動性不足或履約價、到期日不符合投資人需求，導致找不到合適的合約。"
+          },
+          {
+            "q": "訴訟會對 NVDA 股價產生多大影響？",
+            "a": "訴訟屬於短期負面消息，可能造成股價短暫下跌，但長期基本面仍以公司營收與技術領先為主。"
+          },
+          {
+            "q": "如果股價跌破 DCF 合理價，投資人應該怎麼做？",
+            "a": "可視為潛在的買進機會，但仍需注意整體市場情緒與公司基本面變化。"
           }
         ]
       }
@@ -71,16 +79,16 @@
       "recent_news": "- Why Is KLA Corporation (KLAC) Stock Down -5.32% Today?: Even as KLAC delivered record revenue of $4.14 billion in its latest quarter — up roughly 29% year over year — managemen\n- How News Moves the Stock Price of KLA Corporation ($KLAC) #KLAC: # How News Moves the Stock Price of KLA Corporation ($KLAC) #KLAC\n## Channel: Charts & Beats\n### Transcript\n[4:28] tied \n- 为什么KLA（KLAC）股价今天下跌: # Why KLA (KLAC) Stock Is Down Today\n## $KLAC Price Targets\nHere are some recent targets:\n- Mehdi Hosseini from Susqueha",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "營收創新高但股價下跌，短期波動較大",
-        "trade_thesis": "KLA 依據現金流折現（DCF）估算的合理價為 44.47 美元，若股價跌回此水平具吸引力。但今日市場上沒有符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。",
+        "risk_note": "近期營收創新高但股價下跌，短期波動較大。",
+        "trade_thesis": "依據現金流折現（DCF）估算的合理價 $44.47，若股價跌回此水平具吸引力。今日無符合條件的賣 Put 合約，建議先觀察股價走勢或等待波動放大再考慮進場。",
         "seo_faqs": [
           {
             "q": "KLA 的合理價是多少？",
-            "a": "根據 DCF 估算，合理價約為 44.47 美元。"
+            "a": "根據現金流折現（DCF）模型，合理價約為 $44.47。"
           },
           {
-            "q": "為什麼 KLAC 股價最近下跌？",
-            "a": "即使營收創新高，市場對未來成長與宏觀環境仍有疑慮，導致股價短期回檔。"
+            "q": "目前有適合的賣 Put 機會嗎？",
+            "a": "目前市場上沒有符合流動性或條件的賣 Put 合約，建議先觀察股價或等待波動增加。"
           }
         ]
       }
@@ -102,16 +110,16 @@
       "recent_news": "- Broadcom Target Cut to $398 From $595 — Redburn Asks Who Pays for the AI Buildout, 7 Facts (AVGO, HBM, XPU): # Broadcom Target Cut to $398 From $595 — Redburn Asks Who Pays for the AI Buildout, 7 Facts (AVGO, HBM, XPU)\n## 30-Seco\n- Broadcom (NASDAQ:AVGO) Shares Gap Down Following Analyst Downgrade - The Cerbat Gem: # Broadcom (NASDAQ:AVGO) Shares Gap Down Following Analyst Downgrade\n## Key Stories Impacting Broadcom\nHere are the key \n- Our Take: Broadcom Stock Falls After Redburn Downgrade on AI Funding Risk: # Our Take: Broadcom Stock Falls After Redburn Downgrade on AI Funding Risk\nBroadcom (AVGO) was trading near $339.91 at ",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "分析師降級與 AI 投資成本擔憂，使股價短期波動較大",
-        "trade_thesis": "根據現金流折現（DCF）估算的合理價 $139.78，AVGO 目前約在 $340 左右，顯示股價遠高於內在價值。今日無符合條件之選擇權合約，建議僅觀察股價變化或等待波動放大再作決策。",
+        "risk_note": "分析師降級與目標價大幅下修，短期股價可能出現波動。",
+        "trade_thesis": "根據現金流折現（DCF）估算的合理價 $139.78，AVGO 目前的市場價格遠高於此價，顯示股價已被高估，建議先觀望，等待股價回落或波動放大。今日無符合條件的賣 Put 合約，請僅觀察股價變化或等待波動放大再考慮進場。",
         "seo_faqs": [
           {
-            "q": "什麼是現金流折現（DCF）估算的合理價？",
-            "a": "它是根據公司未來自由現金流折算回現在的價值，提供一個理論上的公平價格。"
+            "q": "AVGO 是哪家公司？",
+            "a": "AVGO 是美國半導體公司博通（Broadcom），主要提供晶片與基礎設施軟體解決方案。"
           },
           {
-            "q": "為什麼現在沒有適合的賣出 Put 合約？",
-            "a": "因為市場上目前找不到流動性足夠、履約價與到期日符合需求的 Put 合約，故無法提供具體的賣出建議。"
+            "q": "為什麼分析師把目標價從 $595 下修到 $398？",
+            "a": "分析師認為 AI 相關投資成本高，可能影響公司獲利，因而下調目標價。"
           }
         ]
       }
@@ -133,16 +141,16 @@
       "recent_news": "- MSFT Stock Rises Despite Shareholder Lawsuit Over AI Spending, Cloud Slowdown: # MSFT Stock Rises Despite Shareholder Lawsuit Over AI Spending, Cloud Slowdown\n- The lawsuit follows a January 2026 ear\n- Microsoft Faces Azure Lawsuit — TradingView News: # Microsoft Faces Azure Lawsuit\nMSFT\n\nMicrosoft (MSFT, Financials) is facing a shareholder lawsuit tied to concerns over\n- Microsoft Slips After Stifel Downgrade on AI and Azure Concerns — TradingView News: # Microsoft Slips After Stifel Downgrade on AI and Azure Concerns\nMSFT\n\nMicrosoft Corporation (MSFT, Financials) shares ",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "近期因 AI 投資與 Azure 訴訟及分析師降級，股價可能出現短期波動。",
-        "trade_thesis": "根據現金流折現（DCF）估算的合理價 2.3 美元，若股價低於此價且今日無符合條件的賣出 Put 合約，建議先觀察股價走勢，等待波動放大再考慮進場。市場目前因 AI 與 Azure 訴訟消息出現波動，短期內股價可能上下起伏。",
+        "risk_note": "近期因 AI 投資與 Azure 訴訟引發爭議，可能造成股價短期波動。",
+        "trade_thesis": "根據現金流折現（DCF）估算，MSFT 的合理價約為 2.3 美元。由於目前沒有符合流動性或條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。",
         "seo_faqs": [
           {
-            "q": "MSFT 的合理估值是多少？",
-            "a": "根據現金流折現（DCF）模型，合理價約為 2.3 美元。"
+            "q": "MSFT 的合理價是多少？",
+            "a": "依據現金流折現（DCF）模型，合理價約為 2.3 美元。"
           },
           {
-            "q": "現在可以賣出 Put 取得權利金嗎？",
-            "a": "今天沒有符合流動性或條件的賣出 Put 合約，建議先觀察或等待波動增加再考慮。"
+            "q": "現在有適合的賣出 Put 合約嗎？",
+            "a": "今日無符合條件的賣出 Put 合約，建議先觀察股價或等待波動放大再做決策。"
           }
         ]
       }
@@ -164,16 +172,16 @@
       "recent_news": "- This Analyst Just Downgraded Apple Stock. Here's Why.: # This Analyst Just Downgraded Apple Stock. Here's Why.\nApple (AAPL) stock closed significantly lower on July 31 after m\n- Apple Stock Just Got a Shocking Downgrade Over iPhone Demand — TradingView News: # Apple Stock Just Got a Shocking Downgrade Over iPhone Demand\nAAPL\n\nApple received a lower rating from Loop Capital on \n- Apple Stock and the OpenAI Lawsuit: What OpenAI Calling Apple's Case Careless and Aggressive Actually Means for AAPL: # Apple Stock and the OpenAI Lawsuit: What OpenAI Calling Apple's Case Careless and Aggressive Actually Means for AAPL\nW",
       "ai_analysis": {
         "risk_flag": "MEDIUM",
-        "risk_note": "分析師近期下調評等，iPhone 需求與訴訟成為短期焦點。",
-        "trade_thesis": "依照現金流折現（DCF）估算，Apple 的合理價約在 155.01 美元。因目前股價資訊缺乏且市場缺乏符合條件的賣出 Put 合約，建議先觀察股價走勢或等波動加大再考慮操作。",
+        "risk_note": "近期分析師降級與 iPhone 需求疑慮讓股價波動加大。",
+        "trade_thesis": "根據現金流折現（DCF）估算，Apple 的合理價約在 155.01 美元。由於目前沒有符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。",
         "seo_faqs": [
           {
-            "q": "Apple 的合理價是多少？",
-            "a": "根據 DCF（現金流折現）模型，合理價約為 155.01 美元。"
+            "q": "Apple 的合理股價是多少？",
+            "a": "依據 DCF 估算，合理價約為 155.01 美元。"
           },
           {
-            "q": "目前可以怎麼投資 Apple？",
-            "a": "因缺乏合適的賣出 Put 合約，建議先觀察股價變化，等待市場波動增加後再決定是否進場。"
+            "q": "目前可以做什麼選擇權交易？",
+            "a": "今日無符合流動性或條件的賣出 Put 合約，建議先觀察或等待合適時機。"
           }
         ]
       }
@@ -290,7 +298,7 @@
       "spot_price": NaN,
       "composite_score": 55.0,
       "dcf": {
-        "intrinsic_value": 53.26,
+        "intrinsic_value": 43.88,
         "margin_of_safety_pct": NaN,
         "assumed_growth_pct": null,
         "wacc_pct": 9.5,

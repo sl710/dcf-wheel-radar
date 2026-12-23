@@ -13,11 +13,15 @@
     <meta property="og:title" content="KLAC 合理價估值與賣 Put 策略分析" />
     <meta property="og:description" content="KLAC 最新現價 資料待補，DCF 合理價 $44.47，參考 Put 履約價 無符合條件。" />
     <meta property="og:locale" content="zh_TW" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta name="twitter:title" content="KLAC 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="KLAC 最新現價 資料待補，DCF 合理價 $44.47，參考 Put 履約價 無符合條件。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-23T06:38:33Z", "mainEntity": [{"@type": "Question", "name": "KLA 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 估算，合理價約為 44.47 美元。"}}, {"@type": "Question", "name": "為什麼 KLAC 股價最近下跌？", "acceptedAnswer": {"@type": "Answer", "text": "即使營收創新高，市場對未來成長與宏觀環境仍有疑慮，導致股價短期回檔。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-23T06:46:37Z", "mainEntity": [{"@type": "Question", "name": "KLA 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據現金流折現（DCF）模型，合理價約為 $44.47。"}}, {"@type": "Question", "name": "目前有適合的賣 Put 機會嗎？", "acceptedAnswer": {"@type": "Answer", "text": "目前市場上沒有符合流動性或條件的賣 Put 合約，建議先觀察股價或等待波動增加。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -39,7 +43,7 @@
             <span class="text-lg text-slate-300">資料待補</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-23T06:38:33Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：11.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-23T06:46:37Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：11.5%</p>
         </div>
 
         
@@ -69,12 +73,12 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">KLA 依據現金流折現（DCF）估算的合理價為 44.47 美元，若股價跌回此水平具吸引力。但今日市場上沒有符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">依據現金流折現（DCF）估算的合理價 $44.47，若股價跌回此水平具吸引力。今日無符合條件的賣 Put 合約，建議先觀察股價走勢或等待波動放大再考慮進場。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">營收創新高但股價下跌，短期波動較大</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期營收創新高但股價下跌，短期波動較大。</p>
         </section>
 
         <section class="space-y-3">
@@ -82,12 +86,12 @@
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
               <h3 class="text-sm font-semibold text-white mb-1">KLA 的合理價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 估算，合理價約為 44.47 美元。</p>
+              <p class="text-xs text-slate-300 leading-relaxed">根據現金流折現（DCF）模型，合理價約為 $44.47。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">為什麼 KLAC 股價最近下跌？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">即使營收創新高，市場對未來成長與宏觀環境仍有疑慮，導致股價短期回檔。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">目前有適合的賣 Put 機會嗎？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">目前市場上沒有符合流動性或條件的賣 Put 合約，建議先觀察股價或等待波動增加。</p>
             </div>
             
         </section>
