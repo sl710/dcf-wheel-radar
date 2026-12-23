@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-23T03:15:30Z",
+  "generated_at_utc": "2026-12-23T06:38:33Z",
   "market_regime": {
-    "vix": 17.35,
+    "vix": 17.0,
     "regime": "NORMAL",
     "label": "市場常態 (VIX 15–20)：波動適中，適合穩健執行"
   },

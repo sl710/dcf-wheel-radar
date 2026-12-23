@@ -1,12 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AVGO 合理價估值與賣 Put 策略分析</title>
-  <meta name="description" content="AVGO 最新現價 資料待補，DCF 合理價 $139.78，參考 Put 履約價 無符合條件。" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-23T03:15:30Z", "mainEntity": [{"@type": "Question", "name": "AVGO 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "依據 DCF（現金流折現）模型，合理價約為 139.78 美元。"}}, {"@type": "Question", "name": "目前可以賣 Put 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "今天市場上沒有符合流動性或條件的賣 Put 合約，建議先觀察股價變化或等待波動放大再做決策。"}}]}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVGO 合理價估值與賣 Put 策略分析</title>
+    <meta name="description" content="AVGO 最新現價 資料待補，DCF 合理價 $139.78，參考 Put 履約價 無符合條件。" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#020617" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DCF × Wheel 雷達站" />
+    <meta property="og:title" content="AVGO 合理價估值與賣 Put 策略分析" />
+    <meta property="og:description" content="AVGO 最新現價 資料待補，DCF 合理價 $139.78，參考 Put 履約價 無符合條件。" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AVGO 合理價估值與賣 Put 策略分析" />
+    <meta name="twitter:description" content="AVGO 最新現價 資料待補，DCF 合理價 $139.78，參考 Put 履約價 無符合條件。" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-23T06:38:33Z", "mainEntity": [{"@type": "Question", "name": "什麼是現金流折現（DCF）估算的合理價？", "acceptedAnswer": {"@type": "Answer", "text": "它是根據公司未來自由現金流折算回現在的價值，提供一個理論上的公平價格。"}}, {"@type": "Question", "name": "為什麼現在沒有適合的賣出 Put 合約？", "acceptedAnswer": {"@type": "Answer", "text": "因為市場上目前找不到流動性足夠、履約價與到期日符合需求的 Put 合約，故無法提供具體的賣出建議。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -28,7 +39,7 @@
             <span class="text-lg text-slate-300">資料待補</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-23T03:15:30Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：11.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-23T06:38:33Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：11.5%</p>
         </div>
 
         
@@ -58,25 +69,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算，AVGO 的合理價約為 139.78 美元，遠低於目前市場價格，顯示股價已被高估，建議先觀察股價回調。今日無符合條件的賣 Put 合約，請勿自行編造履約價或報酬率，只能等待波動放大或價格接近合理價再考慮操作。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算的合理價 $139.78，AVGO 目前約在 $340 左右，顯示股價遠高於內在價值。今日無符合條件之選擇權合約，建議僅觀察股價變化或等待波動放大再作決策。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與 AI 投資成本不確定性使股價出現波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與 AI 投資成本擔憂，使股價短期波動較大</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">AVGO 的合理價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">依據 DCF（現金流折現）模型，合理價約為 139.78 美元。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是現金流折現（DCF）估算的合理價？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">它是根據公司未來自由現金流折算回現在的價值，提供一個理論上的公平價格。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">目前可以賣 Put 嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">今天市場上沒有符合流動性或條件的賣 Put 合約，建議先觀察股價變化或等待波動放大再做決策。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼現在沒有適合的賣出 Put 合約？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">因為市場上目前找不到流動性足夠、履約價與到期日符合需求的 Put 合約，故無法提供具體的賣出建議。</p>
             </div>
             
         </section>

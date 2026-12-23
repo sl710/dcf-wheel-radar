@@ -1,12 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NVDA 合理價估值與賣 Put 策略分析</title>
-  <meta name="description" content="NVDA 最新現價 資料待補，DCF 合理價 $56.19，參考 Put 履約價 無符合條件。" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-23T03:15:30Z", "mainEntity": [{"@type": "Question", "name": "NVDA 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "依據 DCF（現金流折現）模型，合理價約為 56.19 美元。"}}, {"@type": "Question", "name": "目前可以怎麼操作 NVDA？", "acceptedAnswer": {"@type": "Answer", "text": "因目前市場上沒有符合條件的賣出 Put 合約，建議先觀察股價變化，待波動放大或股價接近合理價時再考慮買進或其他策略。"}}]}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NVDA 合理價估值與賣 Put 策略分析</title>
+    <meta name="description" content="NVDA 最新現價 資料待補，DCF 合理價 $56.19，參考 Put 履約價 無符合條件。" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#020617" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DCF × Wheel 雷達站" />
+    <meta property="og:title" content="NVDA 合理價估值與賣 Put 策略分析" />
+    <meta property="og:description" content="NVDA 最新現價 資料待補，DCF 合理價 $56.19，參考 Put 履約價 無符合條件。" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="NVDA 合理價估值與賣 Put 策略分析" />
+    <meta name="twitter:description" content="NVDA 最新現價 資料待補，DCF 合理價 $56.19，參考 Put 履約價 無符合條件。" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-23T06:38:33Z", "mainEntity": [{"@type": "Question", "name": "NVDA 的合理價是怎麼算的？", "acceptedAnswer": {"@type": "Answer", "text": "使用未來自由現金流折現（DCF）方法，將預期的現金流折回現在，得到約 56.19 美元的合理價。"}}, {"@type": "Question", "name": "目前有什麼投資風險需要注意？", "acceptedAnswer": {"@type": "Answer", "text": "最近有一起投資人訴訟，可能會讓股價短期內波動，建議先觀察再決策。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -28,7 +39,7 @@
             <span class="text-lg text-slate-300">資料待補</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-23T03:15:30Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：13.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-23T06:38:33Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：13.5%</p>
         </div>
 
         
@@ -58,25 +69,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算，NVDA 的合理價約為 56.19 美元。若股價回落至此附近，投資價值較佳。但今日無符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動加大再考慮操作。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">依照現金流折現（DCF）估算，NVDA 的合理價約在 56.19 美元。因目前股價資訊缺乏且今天沒有符合條件的賣出 Put 合約，建議先觀察股價走勢，等波動加大或有合適的選擇權再考慮操作。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期有訴訟消息，股價出現下跌</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期有訴訟消息，讓股價出現波動。</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">NVDA 的合理價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">依據 DCF（現金流折現）模型，合理價約為 56.19 美元。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">NVDA 的合理價是怎麼算的？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">使用未來自由現金流折現（DCF）方法，將預期的現金流折回現在，得到約 56.19 美元的合理價。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">目前可以怎麼操作 NVDA？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">因目前市場上沒有符合條件的賣出 Put 合約，建議先觀察股價變化，待波動放大或股價接近合理價時再考慮買進或其他策略。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">目前有什麼投資風險需要注意？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">最近有一起投資人訴訟，可能會讓股價短期內波動，建議先觀察再決策。</p>
             </div>
             
         </section>
