@@ -1,12 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VRT DCF 合理價與 Wheel 選擇權策略分析</title>
-  <meta name="description" content="VRT 最新現價 $185.60，DCF 合理價 $131.28，推薦 Put 履約價 $170.00。" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-22T14:45:42Z", "mainEntity": [{"@type": "Question", "name": "VRT 目前股價被低估嗎？", "acceptedAnswer": {"@type": "Answer", "text": "根據 DCF 模型，合理價為 131.28 美元，遠低於目前 185.6 美元，表示目前股價並未低估，反而偏高。"}}, {"@type": "Question", "name": "操作 VRT Wheel 策略要注意什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需留意近期降級與下行趨勢，選擇 170 履約價的 Cash‑Secured Put，可獲得約 40.96% 年化權利金；若被行使，實際成本為 162.75 美元，仍低於現價，但要承受股價進一步下跌的風險。"}}]}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VRT 合理價估值與賣 Put 策略分析</title>
+    <meta name="description" content="VRT 最新現價 資料待補，DCF 合理價 $131.28，參考 Put 履約價 無符合條件。" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#020617" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DCF × Wheel 雷達站" />
+    <meta property="og:title" content="VRT 合理價估值與賣 Put 策略分析" />
+    <meta property="og:description" content="VRT 最新現價 資料待補，DCF 合理價 $131.28，參考 Put 履約價 無符合條件。" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
+    <meta name="twitter:title" content="VRT 合理價估值與賣 Put 策略分析" />
+    <meta name="twitter:description" content="VRT 最新現價 資料待補，DCF 合理價 $131.28，參考 Put 履約價 無符合條件。" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-24T03:07:58Z", "mainEntity": [{"@type": "Question", "name": "VRT 是哪家公司？", "acceptedAnswer": {"@type": "Answer", "text": "VRT 是 Vertiv 公司，主要提供資料中心與關鍵基礎設施的電力與散熱解決方案。"}}, {"@type": "Question", "name": "為什麼 VRT 股價最近下跌？", "acceptedAnswer": {"@type": "Answer", "text": "近期分析師降級、營收未達預期以及市場對未來營收成長的擔憂，使得股價出現下跌。"}}, {"@type": "Question", "name": "如何判斷 VRT 的合理投資價位？", "acceptedAnswer": {"@type": "Answer", "text": "可使用現金流折現（DCF）方法，以未來自由現金流折算，得到約 131.28 美元的合理價作為參考。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -25,50 +40,63 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">VRT</h1>
-            <span class="text-lg text-slate-300">$185.60</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">高風險警示</span>
+            <span class="text-lg text-slate-300">資料待補</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-22T14:45:42Z｜估值方式：DCF (info_fcf)｜WACC：13.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-24T03:07:58Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：13.5%</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-4 mb-6">
+        
+
+        <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">DCF 合理價</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$131.28</div>
-            <div class="text-xs text-slate-500 mt-1">安全邊際：-41.4%</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：不適用</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">推薦 Put 履約價</div>
-            <div class="text-2xl font-bold text-sky-400 mt-1">$170.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期日：2027-01-29</div>
+            <div class="text-xs text-slate-400">參考 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">無符合條件</div>
+            <div class="text-xs text-slate-500 mt-1">到期：—｜安全距離：—</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <div class="text-xs text-slate-400">含 SGOV 年化報酬</div>
-            <div class="text-2xl font-bold text-emerald-300 mt-1">45.5%</div>
+            <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">不適用 / 不適用</div>
+            <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">—</div>
+            <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
-          <h2 class="text-base font-bold text-white mb-2">交易劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">雖然 DCF 給出的合理價 131.28 明顯低於現價 185.6，顯示缺乏安全邊際，但透過 Cash‑Secured Put 可收取年化 40.96% 權利金，若被行使可以 170 收購，實質成本低於現價，兼具收租與潛在折價持有的雙重優勢。</p>
+          <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算，VRT 的合理價約為 131.28 美元，若股價低於此水平可視為有安全邊際。今日無符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期有降級與股價下行壓力，儘管財報 beat 但市場情緒偏負面</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與營收不及預期，導致股價近期波動。</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">VRT 目前股價被低估嗎？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 DCF 模型，合理價為 131.28 美元，遠低於目前 185.6 美元，表示目前股價並未低估，反而偏高。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">VRT 是哪家公司？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">VRT 是 Vertiv 公司，主要提供資料中心與關鍵基礎設施的電力與散熱解決方案。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">操作 VRT Wheel 策略要注意什麼？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">需留意近期降級與下行趨勢，選擇 170 履約價的 Cash‑Secured Put，可獲得約 40.96% 年化權利金；若被行使，實際成本為 162.75 美元，仍低於現價，但要承受股價進一步下跌的風險。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼 VRT 股價最近下跌？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">近期分析師降級、營收未達預期以及市場對未來營收成長的擔憂，使得股價出現下跌。</p>
+            </div>
+            
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">如何判斷 VRT 的合理投資價位？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">可使用現金流折現（DCF）方法，以未來自由現金流折算，得到約 131.28 美元的合理價作為參考。</p>
             </div>
             
         </section>

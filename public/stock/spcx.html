@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPCX 合理價估值與賣 Put 策略分析</title>
+    <meta name="description" content="SPCX 最新現價 資料待補，參考估值 (EPS) $53.26，參考 Put 履約價 無符合條件。" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#020617" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DCF × Wheel 雷達站" />
+    <meta property="og:title" content="SPCX 合理價估值與賣 Put 策略分析" />
+    <meta property="og:description" content="SPCX 最新現價 資料待補，參考估值 (EPS) $53.26，參考 Put 履約價 無符合條件。" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
+    <meta name="twitter:title" content="SPCX 合理價估值與賣 Put 策略分析" />
+    <meta name="twitter:description" content="SPCX 最新現價 資料待補，參考估值 (EPS) $53.26，參考 Put 履約價 無符合條件。" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-24T03:07:58Z", "mainEntity": [{"@type": "Question", "name": "SPCX 的估值依據是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "使用每股盈餘乘以 16 倍的本益比，得到約 53.26 美元的參考價。"}}, {"@type": "Question", "name": "現在有適合的賣出 Put 合約嗎？", "acceptedAnswer": {"@type": "Answer", "text": "今天沒有符合條件的賣出 Put 合約，建議先觀察股價或等待波動增加再做決策。"}}]}</script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition">DCF × Wheel 雷達站</a>
+      <nav class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="/llms.txt" class="hover:text-emerald-400 transition">llms.txt</a>
+        <a href="/api/v1/latest.json" class="hover:text-emerald-400 transition">JSON API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
+    
+        <div class="mb-6">
+          <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
+          <div class="flex items-center gap-3 mt-3">
+            <h1 class="text-3xl font-bold text-white">SPCX</h1>
+            <span class="text-lg text-slate-300">資料待補</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-24T03:07:58Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.5%</p>
+        </div>
+
+        
+
+        <div class="grid md:grid-cols-4 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">參考估值 (EPS)</div>
+            <div class="text-2xl font-bold text-emerald-400 mt-1">$53.26</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：不適用</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">參考 Put 履約價</div>
+            <div class="text-2xl font-bold text-sky-400 mt-1">無符合條件</div>
+            <div class="text-xs text-slate-500 mt-1">到期：—｜安全距離：—</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">不適用 / 不適用</div>
+            <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">—</div>
+            <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
+          </div>
+        </div>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">依 EPS 乘 16 倍的本益比估算，參考價約為 53.26 美元；目前股價資訊不足且今日無符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大後再考慮操作。</p>
+        </section>
+
+        <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
+          <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">面臨訴訟與估值爭議，股價波動可能加大</p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
+          
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">SPCX 的估值依據是什麼？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">使用每股盈餘乘以 16 倍的本益比，得到約 53.26 美元的參考價。</p>
+            </div>
+            
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+              <h3 class="text-sm font-semibold text-white mb-1">現在有適合的賣出 Put 合約嗎？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">今天沒有符合條件的賣出 Put 合約，建議先觀察股價或等待波動增加再做決策。</p>
+            </div>
+            
+        </section>
+        
+  </main>
+
+  <footer class="mt-12 py-6 px-4 border-t border-slate-800 text-xs text-slate-500 text-center leading-relaxed">
+    <p>
+      <strong class="text-slate-400">免責聲明：</strong>本站所有數據、DCF 估值模型與 AI 生成之分析內容，均由自動化程式依據公開資訊產出，
+      <strong class="text-slate-400">僅供量化研究、系統架構與 AI 應用技術展示之用，不構成任何投資建議或買賣邀約</strong>。
+    </p>
+    <p class="mt-1">資料來源僅供個人學習與技術展示；投資前請自行獨立評估風險。</p>
+  </footer>
+</body>
+</html>
