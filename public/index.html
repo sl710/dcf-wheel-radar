@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="今日 Top 5 美股安全邊際 × Wheel 收租雷達" />
     <meta name="twitter:description" content="每天自動從 15 檔觀察美股中，挑出價格相對划算且適合用現金收權利金的前 5 名。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DCF × Wheel Strategy Daily Radar", "url": "https://dcf-wheel-radar.vercel.app", "dateModified": "2026-12-24T03:07:58Z"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DCF × Wheel Strategy Daily Radar", "url": "https://dcf-wheel-radar.vercel.app", "dateModified": "2026-12-25T02:58:39Z"}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -38,11 +38,11 @@
     
     <div class="mb-6">
       <h1 class="text-3xl font-bold text-white">今日 Top 5 美股安全邊際 × Wheel 收租雷達</h1>
-      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：2026-12-24T03:07:58Z｜每天自動從 15 檔觀察美股中，挑出「價格相對划算」且「適合用現金收權利金」的前 5 名。</p>
+      <p class="text-sm text-slate-400 mt-2">更新時間 (UTC)：2026-12-25T02:58:39Z｜每天自動從 15 檔觀察美股中，挑出「價格相對划算」且「適合用現金收權利金」的前 5 名。</p>
     </div>
     
-    <div class="mb-5 px-4 py-2.5 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 bg-sky-500/15 border-sky-500/30 text-sky-300">
-      <span><strong>市場波動指標 (^VIX)：15.68</strong> — 市場常態 (VIX 15–20)：波動適中，適合穩健執行</span>
+    <div class="mb-5 px-4 py-2.5 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 bg-amber-500/15 border-amber-500/30 text-amber-300">
+      <span><strong>市場波動指標 (^VIX)：14.82</strong> — 市場平靜 (VIX < 15)：權利金偏薄，建議多看少做</span>
       <span class="opacity-80">建議配置：80% 穩健月合約（1–2 個月到期）｜20% 保留現金等大跌</span>
     </div>
     
@@ -69,12 +69,38 @@
     
     <div class="grid md:grid-cols-2 gap-4">
       
-        <a href="/stock/orcl.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+        <a href="/stock/now.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
               <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#1</span>
+              <h2 class="text-xl font-bold text-white">NOW</h2>
+              <span class="text-sm text-slate-400">$80.26</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400 whitespace-nowrap">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$173.84</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400 whitespace-nowrap">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$73.00</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
+              <div class="text-sm font-semibold text-emerald-300">44.6% / 49.1%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2">ServiceNow 目前股價 80.26 美元，遠低於現金流折現（DCF）估算的合理價 173.84 美元，折讓超過 53%。若投資人願意以 73 美元的履約價買進，賣出 Put 並以現金作為擔保，可每年收取約 49% 的權利金，若股價跌破 73 則以低價取得股票，否則保留權利金作為額外收益。</p>
+        </a>
+        
+        <a href="/stock/orcl.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#2</span>
               <h2 class="text-xl font-bold text-white">ORCL</h2>
-              <span class="text-sm text-slate-400">$117.82</span>
+              <span class="text-sm text-slate-400">$120.04</span>
             </div>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
@@ -89,18 +115,18 @@
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
               <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
-              <div class="text-sm font-semibold text-emerald-300">37.8% / 42.3%</div>
+              <div class="text-sm font-semibold text-emerald-300">31.8% / 36.3%</div>
             </div>
           </div>
-          <p class="text-xs text-slate-300 line-clamp-2">以 EPS 16 倍估算，合理價約 174 元，現價 117.82 元，折價超過 30% 提供安全邊際。若用現金擔保賣出 110 元履約價的 Put，年化可收約 42% 權利金，即使股價跌破 110 元，也能以較低價格買進，仍有利潤空間。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">以 EPS 備援（16 倍本益比）算出的參考價約 173.9 元，較目前 120.0 元有近 31% 的安全邊際。若以 110 元履約價、年化約 36% 的權利金賣出 Put，先收取權利金；若股價跌破 110 元，你就以較低價格買進，等於用現金擔保賣出 Put 收權利金，降低持股成本。</p>
         </a>
         
         <a href="/stock/sofi.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#2</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#3</span>
               <h2 class="text-xl font-bold text-white">SOFI</h2>
-              <span class="text-sm text-slate-400">資料待補</span>
+              <span class="text-sm text-slate-400">$13.36</span>
             </div>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
@@ -111,74 +137,22 @@
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
               <div class="text-slate-400 whitespace-nowrap">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">無符合條件</div>
+              <div class="text-sm font-semibold text-sky-400">$12.00</div>
             </div>
             <div class="bg-slate-950/60 p-2 rounded">
               <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
-              <div class="text-sm font-semibold text-emerald-300">不適用 / 不適用</div>
+              <div class="text-sm font-semibold text-emerald-300">30.4% / 34.9%</div>
             </div>
           </div>
-          <p class="text-xs text-slate-300 line-clamp-2">以 EPS 備援 16 倍本益比估算，參考價約為 14.36 美元；目前股價資訊不足，無法判斷折價幅度。今日市場上沒有符合條件的賣 Put 合約，建議先觀察股價走勢或等待波動加大再考慮策略。</p>
-        </a>
-        
-        <a href="/stock/spcx.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#3</span>
-              <h2 class="text-xl font-bold text-white">SPCX</h2>
-              <span class="text-sm text-slate-400">資料待補</span>
-            </div>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-xs my-3">
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400 whitespace-nowrap">參考估值 (EPS)</div>
-              <div class="text-sm font-semibold text-emerald-400">$53.26</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400 whitespace-nowrap">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">無符合條件</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
-              <div class="text-sm font-semibold text-emerald-300">不適用 / 不適用</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 line-clamp-2">依 EPS 乘 16 倍的本益比估算，參考價約為 53.26 美元；目前股價資訊不足且今日無符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大後再考慮操作。</p>
-        </a>
-        
-        <a href="/stock/vrt.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#4</span>
-              <h2 class="text-xl font-bold text-white">VRT</h2>
-              <span class="text-sm text-slate-400">資料待補</span>
-            </div>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-xs my-3">
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400 whitespace-nowrap">DCF 合理價</div>
-              <div class="text-sm font-semibold text-emerald-400">$131.28</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400 whitespace-nowrap">推薦 Put 履約價</div>
-              <div class="text-sm font-semibold text-sky-400">無符合條件</div>
-            </div>
-            <div class="bg-slate-950/60 p-2 rounded">
-              <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
-              <div class="text-sm font-semibold text-emerald-300">不適用 / 不適用</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 line-clamp-2">根據現金流折現（DCF）估算，VRT 的合理價約為 131.28 美元，若股價低於此水平可視為有安全邊際。今日無符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">SOFI 現價 13.36 美元，比以 EPS 16 倍估算的參考價 14.36 美元低約 7%，具備安全邊際。若以 12 美元履約價賣出 Put，收取年化約 35% 的權利金，既能在股價跌破 12 美元時以低價買進，又能在股價持平或上漲時保留現金收益。這樣的策略兼顧了保本與額外報酬，適合看好長期基本面的投資人。</p>
         </a>
         
         <a href="/stock/ichr.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#5</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#4</span>
               <h2 class="text-xl font-bold text-white">ICHR</h2>
-              <span class="text-sm text-slate-400">資料待補</span>
+              <span class="text-sm text-slate-400">$28.33</span>
             </div>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
@@ -196,7 +170,33 @@
               <div class="text-sm font-semibold text-emerald-300">不適用 / 不適用</div>
             </div>
           </div>
-          <p class="text-xs text-slate-300 line-clamp-2">ICHR 以 EPS 備援（16 倍本益比）估算的參考價約為 55.48 美元，因目前股價資訊缺乏且今日無符合條件的賣出 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。</p>
+          <p class="text-xs text-slate-300 line-clamp-2">ICHR 現價 28.33 元，遠低於預估獲利（16 倍本益比）估算的參考價 55.48 元，折價幅度近 49%，提供相當安全的價值空間。今日無符合條件的賣 Put 合約，建議先觀察股價走勢或等待波動放大再考慮操作。</p>
+        </a>
+        
+        <a href="/stock/intc.html" class="block p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">#5</span>
+              <h2 class="text-xl font-bold text-white">INTC</h2>
+              <span class="text-sm text-slate-400">$57.07</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs my-3">
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400 whitespace-nowrap">DCF 合理價</div>
+              <div class="text-sm font-semibold text-emerald-400">$3.30</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400 whitespace-nowrap">推薦 Put 履約價</div>
+              <div class="text-sm font-semibold text-sky-400">$52.00</div>
+            </div>
+            <div class="bg-slate-950/60 p-2 rounded">
+              <div class="text-slate-400 whitespace-nowrap">權利金 / +美債</div>
+              <div class="text-sm font-semibold text-emerald-300">49.8% / 54.3%</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2">根據現金流折現（DCF）估算，Intel 的合理股價只有約 3.3 美元，遠低於目前 57.07 美元的市場價格，顯示股價被高估。若投資人以 52 美元的履約價賣出 Put，收取約 54% 年化的權利金，股價若跌破 52 則以較低價格買進；若股價持平或上漲，則只保留權利金收益。考量訴訟與目標價下修的風險，建議謹慎操作。</p>
         </a>
         
     </div>

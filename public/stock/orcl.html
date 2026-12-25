@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ORCL 合理價估值與賣 Put 策略分析</title>
-    <meta name="description" content="ORCL 最新現價 $117.82，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
+    <meta name="description" content="ORCL 最新現價 $120.04，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#020617" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DCF × Wheel 雷達站" />
     <meta property="og:title" content="ORCL 合理價估值與賣 Put 策略分析" />
-    <meta property="og:description" content="ORCL 最新現價 $117.82，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
+    <meta property="og:description" content="ORCL 最新現價 $120.04，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -19,9 +19,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta name="twitter:title" content="ORCL 合理價估值與賣 Put 策略分析" />
-    <meta name="twitter:description" content="ORCL 最新現價 $117.82，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
+    <meta name="twitter:description" content="ORCL 最新現價 $120.04，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-24T03:07:58Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "投資人把現金作為保證金，賣出一張給予買方在未來以特定價格賣出股票的權利，若股價不跌破履約價，賣方就保留收到的權利金。"}}, {"@type": "Question", "name": "為什麼 Oracle 現在被認為低估？", "acceptedAnswer": {"@type": "Answer", "text": "根據 EPS 16 倍的備援估值，合理價約 174 元，遠高於目前 118 元的市場價，折價約 32%，再加上可透過賣 Put 取得高額權利金，使投資風險更低。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-25T02:58:39Z", "mainEntity": [{"@type": "Question", "name": "什麼是 EPS 備援（16 倍本益比）估值？", "acceptedAnswer": {"@type": "Answer", "text": "把公司的每股盈餘（EPS）乘以 16，得到一個參考股價，這個方法不考慮未來現金流，只是用盈餘的倍數來估算合理價。"}}, {"@type": "Question", "name": "賣出 Put 收權利金有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "先拿到權利金作為收入；如果股價跌到履約價以下，你會被要求以那個較低價格買進股票，等於以折扣價取得持股；如果股價不跌破，你只保留權利金，降低整體投資成本。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -40,10 +40,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">ORCL</h1>
-            <span class="text-lg text-slate-300">$117.82</span>
+            <span class="text-lg text-slate-300">$120.04</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-24T03:07:58Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-25T02:58:39Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.6%</p>
         </div>
 
         <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日不是當月第三個星期五（屬於週合約），週合約的買賣價差通常較大，成交時請留意滑價。</div>
@@ -52,46 +52,46 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考估值 (EPS)</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$173.89</div>
-            <div class="text-xs text-slate-500 mt-1">折價空間：32.2%</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：31.0%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$110.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜安全距離：10.1%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜安全距離：11.2%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">37.8% / 42.3%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">31.8% / 36.3%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$2.05</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$1.68</div>
             <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">以 EPS 16 倍估算，合理價約 174 元，現價 117.82 元，折價超過 30% 提供安全邊際。若用現金擔保賣出 110 元履約價的 Put，年化可收約 42% 權利金，即使股價跌破 110 元，也能以較低價格買進，仍有利潤空間。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">以 EPS 備援（16 倍本益比）算出的參考價約 173.9 元，較目前 120.0 元有近 31% 的安全邊際。若以 110 元履約價、年化約 36% 的權利金賣出 Put，先收取權利金；若股價跌破 110 元，你就以較低價格買進，等於用現金擔保賣出 Put 收權利金，降低持股成本。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與客戶集中風險讓股價短期波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期有分析師降級與客戶集中度的討論，股價波動較大</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">投資人把現金作為保證金，賣出一張給予買方在未來以特定價格賣出股票的權利，若股價不跌破履約價，賣方就保留收到的權利金。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是 EPS 備援（16 倍本益比）估值？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">把公司的每股盈餘（EPS）乘以 16，得到一個參考股價，這個方法不考慮未來現金流，只是用盈餘的倍數來估算合理價。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">為什麼 Oracle 現在被認為低估？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 EPS 16 倍的備援估值，合理價約 174 元，遠高於目前 118 元的市場價，折價約 32%，再加上可透過賣 Put 取得高額權利金，使投資風險更低。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 收權利金有什麼好處？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">先拿到權利金作為收入；如果股價跌到履約價以下，你會被要求以那個較低價格買進股票，等於以折扣價取得持股；如果股價不跌破，你只保留權利金，降低整體投資成本。</p>
             </div>
             
         </section>
