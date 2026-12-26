@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="SOFI 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="SOFI 最新現價 $13.36，參考估值 (EPS) $14.36，參考 Put 履約價 $12.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-25T02:58:39Z", "mainEntity": [{"@type": "Question", "name": "SOFI 的目標價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據 EPS 16 倍的估算方法，參考價約為 14.36 美元。"}}, {"@type": "Question", "name": "賣出 Put 有什麼風險？", "acceptedAnswer": {"@type": "Answer", "text": "如果股價跌破履約價，你必須以該價格買進股票，可能會持有跌幅較大的部位；但已收取的權利金可作為部分緩衝。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-26T02:52:43Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "就是把現金當作保證金，承諾在股價跌到約定價格時買進股票，換取對方支付的權利金，股價不跌時權利金直接變成你的收入。"}}, {"@type": "Question", "name": "SOFI 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據每股盈餘乘 16 倍的估值方式，參考價約為 14.36 美元，較目前 13.36 美元有約 7% 的折價。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,10 +43,10 @@
             <span class="text-lg text-slate-300">$13.36</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-25T02:58:39Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：13.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-26T02:52:43Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：13.5%</p>
         </div>
 
-        <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日不是當月第三個星期五（屬於週合約），週合約的買賣價差通常較大，成交時請留意滑價。</div>
+        
 
         <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -57,41 +57,41 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$12.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜安全距離：12.8%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-02-19｜安全距離：14.3%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">30.4% / 34.9%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">30.7% / 35.2%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$0.17</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$0.28</div>
             <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">SOFI 現價 13.36 美元，比以 EPS 16 倍估算的參考價 14.36 美元低約 7%，具備安全邊際。若以 12 美元履約價賣出 Put，收取年化約 35% 的權利金，既能在股價跌破 12 美元時以低價買進，又能在股價持平或上漲時保留現金收益。這樣的策略兼顧了保本與額外報酬，適合看好長期基本面的投資人。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">SOFI 目前股價 13.36 美元，比以每股盈餘乘 16 倍算出的參考價 14.36 美元低約 7%，具備安全邊際。若以 12 美元履約價賣出 Put，收取約 35% 年化權利金，等於用現金作保證金，股價若跌破 12 美元，你就可以用較低成本買進；若股價持平或上漲，權利金直接成為收益。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期面臨法律訴訟與分析師降級的壓力</p>
+          <p class="text-sm text-slate-300 leading-relaxed">財報已公布，股價短期波動明顯</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">SOFI 的目標價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 EPS 16 倍的估算方法，參考價約為 14.36 美元。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">就是把現金當作保證金，承諾在股價跌到約定價格時買進股票，換取對方支付的權利金，股價不跌時權利金直接變成你的收入。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 有什麼風險？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">如果股價跌破履約價，你必須以該價格買進股票，可能會持有跌幅較大的部位；但已收取的權利金可作為部分緩衝。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">SOFI 的合理價是多少？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據每股盈餘乘 16 倍的估值方式，參考價約為 14.36 美元，較目前 13.36 美元有約 7% 的折價。</p>
             </div>
             
         </section>

@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="ORCL 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="ORCL 最新現價 $120.04，參考估值 (EPS) $173.89，參考 Put 履約價 $110.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-25T02:58:39Z", "mainEntity": [{"@type": "Question", "name": "什麼是 EPS 備援（16 倍本益比）估值？", "acceptedAnswer": {"@type": "Answer", "text": "把公司的每股盈餘（EPS）乘以 16，得到一個參考股價，這個方法不考慮未來現金流，只是用盈餘的倍數來估算合理價。"}}, {"@type": "Question", "name": "賣出 Put 收權利金有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "先拿到權利金作為收入；如果股價跌到履約價以下，你會被要求以那個較低價格買進股票，等於以折扣價取得持股；如果股價不跌破，你只保留權利金，降低整體投資成本。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-26T02:52:43Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出Put收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "投資人把現金當作保證金，賣出一張給予他人以約定價格賣出股票的權利，買方付給你權利金，若股價跌破履約價，你就必須以該價格買進，否則保留權利金。"}}, {"@type": "Question", "name": "為什麼認為ORCL被低估？", "acceptedAnswer": {"@type": "Answer", "text": "根據EPS乘以16倍的估值方式，計算出的合理價是173.89元，而目前股價只有120.04元，折讓近31%，再加上可透過賣Put取得高額權利金，使投資風險更低，故認為被低估。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,10 +43,10 @@
             <span class="text-lg text-slate-300">$120.04</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-25T02:58:39Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.6%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-26T02:52:43Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.6%</p>
         </div>
 
-        <div class="mb-5 p-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200">⚠️ 注意：此合約到期日不是當月第三個星期五（屬於週合約），週合約的買賣價差通常較大，成交時請留意滑價。</div>
+        
 
         <div class="grid md:grid-cols-4 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -57,41 +57,41 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$110.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-01-29｜安全距離：11.2%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-02-19｜安全距離：12.7%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">31.8% / 36.3%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">31.1% / 35.6%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$1.68</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$2.58</div>
             <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">以 EPS 備援（16 倍本益比）算出的參考價約 173.9 元，較目前 120.0 元有近 31% 的安全邊際。若以 110 元履約價、年化約 36% 的權利金賣出 Put，先收取權利金；若股價跌破 110 元，你就以較低價格買進，等於用現金擔保賣出 Put 收權利金，降低持股成本。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">目前股價120.04元遠低於以EPS 16倍算出的參考價173.89元，折讓約31%，顯示有相當安全邊際。若以現金擔保賣出110元履約價的Put，可一次收取約35%年化權利金，股價若跌破則以低價接手股票，仍保有安全緩衝。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期有分析師降級與客戶集中度的討論，股價波動較大</p>
+          <p class="text-sm text-slate-300 leading-relaxed">近期有訴訟與分析師降級，股價短期波動較大</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是 EPS 備援（16 倍本益比）估值？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">把公司的每股盈餘（EPS）乘以 16，得到一個參考股價，這個方法不考慮未來現金流，只是用盈餘的倍數來估算合理價。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出Put收權利金？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">投資人把現金當作保證金，賣出一張給予他人以約定價格賣出股票的權利，買方付給你權利金，若股價跌破履約價，你就必須以該價格買進，否則保留權利金。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 收權利金有什麼好處？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">先拿到權利金作為收入；如果股價跌到履約價以下，你會被要求以那個較低價格買進股票，等於以折扣價取得持股；如果股價不跌破，你只保留權利金，降低整體投資成本。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼認為ORCL被低估？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據EPS乘以16倍的估值方式，計算出的合理價是173.89元，而目前股價只有120.04元，折讓近31%，再加上可透過賣Put取得高額權利金，使投資風險更低，故認為被低估。</p>
             </div>
             
         </section>
