@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="ICHR 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="ICHR 最新現價 $28.33，參考估值 (EPS) $55.48，參考 Put 履約價 $25.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-26T02:52:43Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "投資人把現金當作保證金，賣出一張給予他人以特定價格賣出股票的權利，換取權利金；若股價跌破履約價，投資人必須以該價格買進股票，否則保留權利金。"}}, {"@type": "Question", "name": "為什麼 ICHR 現價比估算合理價低這麼多？", "acceptedAnswer": {"@type": "Answer", "text": "因為分析師以每股盈餘乘 16 倍估算出 55.48 美元的參考價，而公司目前的每股盈餘仍在成長階段，市場尚未充分反映，導致股價只有 28.33 美元，形成近 49% 的安全邊際。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-27T02:25:10Z", "mainEntity": [{"@type": "Question", "name": "ICHR 的目標價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據 EPS 備援 16 倍本益比，參考價約為 55.48 美元。"}}, {"@type": "Question", "name": "賣出 Put 有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "可以先收取權利金，若股價不跌破履約價，就保留全部收入；若跌破，則以事先設定的較低價格買進股票，降低持股成本。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,7 +43,7 @@
             <span class="text-lg text-slate-300">$28.33</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-26T02:52:43Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：12.8%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-27T02:25:10Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：12.8%</p>
         </div>
 
         
@@ -61,7 +61,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">55.8% / 60.2%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">56.8% / 61.3%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -73,25 +73,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">ICHR 目前股價 28.33 美元，遠低於以每股盈餘乘 16 倍得到的參考價 55.48 美元，折價近 49%，顯示有相當安全邊際。若投資人願意以 25 美元的履約價賣出 Put，能收到約 60% 年化的權利金，股價若跌破 25 則以低價買進，否則保留權利金作為額外收益。此策略在股價持平或小幅上漲時可獲得雙重保護與收益。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">ICHR 目前股價 28.33 美元，遠低於以 EPS 備援 16 倍本益比算出的參考價 55.48 美元，折價近 49% 提供相當的安全邊際。若以 25 美元履約價賣出 Put，年化可收取約 61% 的權利金，現金作為擔保；若股價跌破 25 美元，你將以低於市場的價格取得股票，否則保留全部權利金。結合低估值與高收益的 Put 策略，適合願意持有長期股權的投資人。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師調降目標價，股價短期受壓</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師調降評等與近期報導可能造成股價波動</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">投資人把現金當作保證金，賣出一張給予他人以特定價格賣出股票的權利，換取權利金；若股價跌破履約價，投資人必須以該價格買進股票，否則保留權利金。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">ICHR 的目標價是多少？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據 EPS 備援 16 倍本益比，參考價約為 55.48 美元。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">為什麼 ICHR 現價比估算合理價低這麼多？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">因為分析師以每股盈餘乘 16 倍估算出 55.48 美元的參考價，而公司目前的每股盈餘仍在成長階段，市場尚未充分反映，導致股價只有 28.33 美元，形成近 49% 的安全邊際。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 有什麼好處？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">可以先收取權利金，若股價不跌破履約價，就保留全部收入；若跌破，則以事先設定的較低價格買進股票，降低持股成本。</p>
             </div>
             
         </section>

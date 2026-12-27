@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="TPR 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="TPR 最新現價 $129.87，DCF 合理價 $120.69，參考 Put 履約價 $120.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-26T02:52:43Z", "mainEntity": [{"@type": "Question", "name": "什麼是現金擔保賣出 Put？", "acceptedAnswer": {"@type": "Answer", "text": "就是把現金留在帳戶作為保證金，賣出 Put 取得權利金，若股價跌破履約價，你必須以該價買進股票，否則保留權利金。"}}, {"@type": "Question", "name": "為什麼選擇 $120 履約價的 Put 合約？", "acceptedAnswer": {"@type": "Answer", "text": "$120 接近 DCF 估算的合理價，若股價跌到這個水平，你就能以合理價格取得股票，同時還能拿到約 29% 的年化權利金作為額外報酬。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-27T02:25:10Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "就是把現金當作保證金，向別人賣出在未來以特定價格買入股票的權利，對方付給你權利金，若股價跌破履約價，你就必須以該價格買進股票。"}}, {"@type": "Question", "name": "為什麼現在考慮賣出 TPR 的 Put？", "acceptedAnswer": {"@type": "Answer", "text": "因為 TPR 現價高於 DCF 合理價，股價若回落到 120 元左右，就能以較低成本取得；同時賣出 Put 能先拿到約 30% 年化的權利金，提升整體報酬。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,7 +43,7 @@
             <span class="text-lg text-slate-300">$129.87</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-26T02:52:43Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：9.9%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-27T02:25:10Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：9.9%</p>
         </div>
 
         
@@ -61,7 +61,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">24.9% / 29.4%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">25.4% / 29.9%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -73,25 +73,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">目前股價 $129.87 高於 DCF 估算的合理價 $120.69，顯示有溢價。若以 $120 履約價賣出現金擔保 Put，可一次收取約 29.4% 年化權利金，股價若跌破 $120 時，你就以低於現價的成本接手股票，兼具安全邊際與額外收益。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">目前股價 129.87 元高於現金流折現（DCF）估算的合理價 120.69 元，折價幅度約 -7.6%。若以 120 元履約價賣出 Put，收取約 29.85% 年化權利金，等於用現金保證金賣出 Put 收權利金，若股價跌破 120 元，你會以較低成本取得股票；若股價持平或上漲，則保留權利金作為額外收益。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師下調目標價與營收預測，短期股價可能波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">獲利預測被下修，短期可能出現股價波動</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是現金擔保賣出 Put？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">就是把現金留在帳戶作為保證金，賣出 Put 取得權利金，若股價跌破履約價，你必須以該價買進股票，否則保留權利金。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">就是把現金當作保證金，向別人賣出在未來以特定價格買入股票的權利，對方付給你權利金，若股價跌破履約價，你就必須以該價格買進股票。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">為什麼選擇 $120 履約價的 Put 合約？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">$120 接近 DCF 估算的合理價，若股價跌到這個水平，你就能以合理價格取得股票，同時還能拿到約 29% 的年化權利金作為額外報酬。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼現在考慮賣出 TPR 的 Put？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">因為 TPR 現價高於 DCF 合理價，股價若回落到 120 元左右，就能以較低成本取得；同時賣出 Put 能先拿到約 30% 年化的權利金，提升整體報酬。</p>
             </div>
             
         </section>
