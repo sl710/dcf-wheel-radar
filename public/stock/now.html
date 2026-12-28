@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="NOW 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="NOW 最新現價 $80.26，DCF 合理價 $173.84，參考 Put 履約價 $70.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-27T02:25:10Z", "mainEntity": [{"@type": "Question", "name": "ServiceNow 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "依據現金流折現（DCF）模型，合理價約為173.84美元。"}}, {"@type": "Question", "name": "賣出 Put 收權利金有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "可以在持有現金作為擔保的情況下，每年取得約35%的收益；若股價跌破履約價，則以較低價格買進股票，否則保留權利金。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-28T02:46:06Z", "mainEntity": [{"@type": "Question", "name": "ServiceNow 的合理價值是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根據現金流折現（DCF）估算，合理價約為 $173.84。"}}, {"@type": "Question", "name": "賣出 Put 有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "先收取權利金，若股價跌破履約價可低價買進，股價未跌則權利金直接成為收益。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,7 +43,7 @@
             <span class="text-lg text-slate-300">$80.26</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-27T02:25:10Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：8.6%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-28T02:46:06Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：8.6%</p>
         </div>
 
         
@@ -61,7 +61,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">31.1% / 35.6%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">31.7% / 36.2%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -73,25 +73,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算，ServiceNow 的合理價約173.84美元，遠高於目前80.26美元，折價超過53%，提供較大安全邊際。若以現金擔保賣出2027-02-19到期、履約價70美元的 Put，可每年收取約35%權利金，股價若跌破70則以低價買進，否則保留權利金。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">現價 $80.26 與現金流折現（DCF）估算的合理價 $173.84 相差超過 50%，安全邊際高達 53.83%。若以 $70 的履約價賣出 Put 收取約 31.73% 年化權利金，並以現金作為擔保，股價若跌破 $70 可低價接手，否則保留權利金作為額外收益。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">近期有訴訟案，可能造成股價波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">公司正面臨證券集體訴訟，短期可能出現股價波動</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">ServiceNow 的合理價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">依據現金流折現（DCF）模型，合理價約為173.84美元。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">ServiceNow 的合理價值是多少？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">根據現金流折現（DCF）估算，合理價約為 $173.84。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 收權利金有什麼好處？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">可以在持有現金作為擔保的情況下，每年取得約35%的收益；若股價跌破履約價，則以較低價格買進股票，否則保留權利金。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 有什麼好處？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">先收取權利金，若股價跌破履約價可低價買進，股價未跌則權利金直接成為收益。</p>
             </div>
             
         </section>
