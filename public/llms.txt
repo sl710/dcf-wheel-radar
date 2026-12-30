@@ -1,7 +1,7 @@
 # DCF × Wheel Strategy Daily Radar
 
 > Automated daily US stock valuation (2-stage DCF with dynamic WACC & 3-tier FCF fallback) and Cash-Secured Put (Wheel strategy) radar.
-> Last updated (UTC): 2026-12-29T04:37:07Z
+> Last updated (UTC): 2026-12-30T03:25:38Z
 
 ## Endpoints
 - [Latest JSON API](https://dcf-wheel-radar.vercel.app/api/v1/latest.json)
@@ -12,7 +12,7 @@
 - [NOW](https://dcf-wheel-radar.vercel.app/stock/now.html)
 - [ORCL](https://dcf-wheel-radar.vercel.app/stock/orcl.html)
 - [SOFI](https://dcf-wheel-radar.vercel.app/stock/sofi.html)
-- [TPR](https://dcf-wheel-radar.vercel.app/stock/tpr.html)
+- [VRT](https://dcf-wheel-radar.vercel.app/stock/vrt.html)
 
 ## Disclaimer
 All data, DCF valuation models, and AI-generated summaries are automatically produced for technical demonstration and quantitative research only. Nothing on this site constitutes financial or investment advice.

@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ORCL 合理價估值與賣 Put 策略分析</title>
-    <meta name="description" content="ORCL 最新現價 $117.71，參考估值 (EPS) $173.89，參考 Put 履約價 $105.00。" />
+    <meta name="description" content="ORCL 最新現價 $115.26，參考估值 (EPS) $173.89，參考 Put 履約價 $105.00。" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#020617" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DCF × Wheel 雷達站" />
     <meta property="og:title" content="ORCL 合理價估值與賣 Put 策略分析" />
-    <meta property="og:description" content="ORCL 最新現價 $117.71，參考估值 (EPS) $173.89，參考 Put 履約價 $105.00。" />
+    <meta property="og:description" content="ORCL 最新現價 $115.26，參考估值 (EPS) $173.89，參考 Put 履約價 $105.00。" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -19,9 +19,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta name="twitter:title" content="ORCL 合理價估值與賣 Put 策略分析" />
-    <meta name="twitter:description" content="ORCL 最新現價 $117.71，參考估值 (EPS) $173.89，參考 Put 履約價 $105.00。" />
+    <meta name="twitter:description" content="ORCL 最新現價 $115.26，參考估值 (EPS) $173.89，參考 Put 履約價 $105.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-29T04:37:07Z", "mainEntity": [{"@type": "Question", "name": "什麼是現金擔保賣出 Put？", "acceptedAnswer": {"@type": "Answer", "text": "投資人把現金存入帳戶，賣出給予他人在未來以特定價格賣出股票的權利，收取權利金，若股價跌破履約價則必須買進股票，否則保留權利金。"}}, {"@type": "Question", "name": "為什麼認為 ORCL 現在被低估？", "acceptedAnswer": {"@type": "Answer", "text": "因為以每股盈餘乘 16 倍的估值方式算出的合理價 173.89 美元，遠高於目前 117.71 美元，折讓 32% 提供了相當的安全邊際，加上公司基本面穩健，使其相對低估。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-30T03:25:38Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "就是把股票的買權賣給別人，對方付給你權利金，你只要在約定價格（履約價）買進股票，若股價沒跌到那個價，你就保留權利金。"}}, {"@type": "Question", "name": "為什麼現在買 Oracle 看起來便宜？", "acceptedAnswer": {"@type": "Answer", "text": "因為依照 16 倍本益比的 EPS 估算，合理價約 174 元，遠高於目前 115 元，折價約 34%，再加上可以透過賣 Put 收取高額權利金，提升整體報酬。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -40,10 +40,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">ORCL</h1>
-            <span class="text-lg text-slate-300">$117.71</span>
+            <span class="text-lg text-slate-300">$115.26</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-29T04:37:07Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.5%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-30T03:25:38Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.5%</p>
         </div>
 
         
@@ -52,46 +52,46 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考估值 (EPS)</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$173.89</div>
-            <div class="text-xs text-slate-500 mt-1">折價空間：32.3%</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：33.7%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$105.00</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-02-19｜安全距離：14.1%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-02-19｜安全距離：12.8%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">25.9% / 30.4%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">31.0% / 35.5%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$1.94</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$2.27</div>
             <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Oracle 目前股價 117.71 美元，遠低於以每股盈餘乘 16 倍得到的參考價 173.89 美元，折讓約 32%，提供相當安全的進場緩衝。若以 105 美元履約價賣出現金擔保 Put，可一次收取約 30% 年化權利金，股價若跌破 105 則以低價取得股票，否則保留權利金作為額外收益。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">以 EPS 16 倍估算的參考價約 173.9 元，較現價 115.3 元有超過 30% 的安全邊際，顯示股價被低估。若願意以 105 元的價格買進，可考慮賣出 Put 收取約 35% 年化的權利金，股價若跌破 105 元則以低價接手，否則保留權利金作為額外收益。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與訴訟裁決造成股價短期波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與訴訟裁決短期拖累股價</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是現金擔保賣出 Put？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">投資人把現金存入帳戶，賣出給予他人在未來以特定價格賣出股票的權利，收取權利金，若股價跌破履約價則必須買進股票，否則保留權利金。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">就是把股票的買權賣給別人，對方付給你權利金，你只要在約定價格（履約價）買進股票，若股價沒跌到那個價，你就保留權利金。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">為什麼認為 ORCL 現在被低估？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">因為以每股盈餘乘 16 倍的估值方式算出的合理價 173.89 美元，遠高於目前 117.71 美元，折讓 32% 提供了相當的安全邊際，加上公司基本面穩健，使其相對低估。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼現在買 Oracle 看起來便宜？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">因為依照 16 倍本益比的 EPS 估算，合理價約 174 元，遠高於目前 115 元，折價約 34%，再加上可以透過賣 Put 收取高額權利金，提升整體報酬。</p>
             </div>
             
         </section>
