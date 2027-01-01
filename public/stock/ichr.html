@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICHR 合理價估值與賣 Put 策略分析</title>
-    <meta name="description" content="ICHR 最新現價 $26.71，參考估值 (EPS) $55.48，參考 Put 履約價 $22.50。" />
+    <meta name="description" content="ICHR 最新現價 $26.41，參考估值 (EPS) $55.48，參考 Put 履約價 $22.50。" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#020617" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2310b981' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Cpath d='M16 40 L26 30 L34 36 L48 20' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DCF × Wheel 雷達站" />
     <meta property="og:title" content="ICHR 合理價估值與賣 Put 策略分析" />
-    <meta property="og:description" content="ICHR 最新現價 $26.71，參考估值 (EPS) $55.48，參考 Put 履約價 $22.50。" />
+    <meta property="og:description" content="ICHR 最新現價 $26.41，參考估值 (EPS) $55.48，參考 Put 履約價 $22.50。" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -19,9 +19,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://dcf-wheel-radar.vercel.app/og-image.jpg" />
     <meta name="twitter:title" content="ICHR 合理價估值與賣 Put 策略分析" />
-    <meta name="twitter:description" content="ICHR 最新現價 $26.71，參考估值 (EPS) $55.48，參考 Put 履約價 $22.50。" />
+    <meta name="twitter:description" content="ICHR 最新現價 $26.41，參考估值 (EPS) $55.48，參考 Put 履約價 $22.50。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-31T03:35:00Z", "mainEntity": [{"@type": "Question", "name": "ICHR 為何現在股價這麼低？", "acceptedAnswer": {"@type": "Answer", "text": "因為市場對其未來獲利預期較保守，加上分析師降級，使股價跌至遠低於 16 倍本益比估算的參考價，形成大幅折價。"}}, {"@type": "Question", "name": "怎麼利用賣出 Put 來降低持股成本？", "acceptedAnswer": {"@type": "Answer", "text": "先把足夠現金存入帳戶作為擔保，賣出履約價 22.5 美元的 Put，收取高額權利金；若股價跌破 22.5 美元，你會被迫以該價買進，實質持股成本減去已收的權利金；若股價未跌破，你則保留全部權利金作為收益。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2027-01-01T03:43:07Z", "mainEntity": [{"@type": "Question", "name": "ICHR 的估算合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "依 EPS 16 倍本益比計算，合理價約為 55.48 美元，較現價有 52.4% 的折價。"}}, {"@type": "Question", "name": "如何透過賣出 Put 參與 ICHR 投資？", "acceptedAnswer": {"@type": "Answer", "text": "把現金作為擔保，賣出履約價 22.5 美元的 Put，收取約 77% 年化權利金；若股價不跌破 22.5，保留權利金；若跌破，則以 22.5 美元買進股票，成本仍低於市場。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -40,10 +40,10 @@
           <a href="/" class="text-xs text-emerald-400 hover:underline">← 返回今日 Top 5 雷達</a>
           <div class="flex items-center gap-3 mt-3">
             <h1 class="text-3xl font-bold text-white">ICHR</h1>
-            <span class="text-lg text-slate-300">$26.71</span>
+            <span class="text-lg text-slate-300">$26.41</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2026-12-31T03:35:00Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：12.7%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2027-01-01T03:43:07Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：12.7%</p>
         </div>
 
         
@@ -52,46 +52,46 @@
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考估值 (EPS)</div>
             <div class="text-2xl font-bold text-emerald-400 mt-1">$55.48</div>
-            <div class="text-xs text-slate-500 mt-1">折價空間：51.9%</div>
+            <div class="text-xs text-slate-500 mt-1">折價空間：52.4%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">參考 Put 履約價</div>
             <div class="text-2xl font-bold text-sky-400 mt-1">$22.50</div>
-            <div class="text-xs text-slate-500 mt-1">到期：2027-02-19｜安全距離：24.2%</div>
+            <div class="text-xs text-slate-500 mt-1">到期：2027-02-19｜安全距離：23.1%</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">73.0% / 77.5%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">72.8% / 77.3%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400">獲利一半先平倉（參考價）</div>
-            <div class="text-2xl font-bold text-amber-300 mt-1">$1.12</div>
+            <div class="text-2xl font-bold text-amber-300 mt-1">$1.10</div>
             <div class="text-xs text-slate-500 mt-1">常見紀律：賺 50% 或剩 21 天轉倉</div>
           </div>
         </div>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">依照 EPS 備援的 16 倍本益比，ICHR 的參考價約 55.48 美元，遠高於目前 26.71 美元，折價超過 50%，顯示有相當安全邊際。若投資人願意以 22.5 美元的履約價賣出 Put，年化可收取約 73%（加上短期美債利率約 77.5%）的權利金，若股價跌破 22.5 美元則以低價取得股票，否則保留全部權利金。這樣的策略在目前高折價與較低風險的情況下，適合想要以較低成本持有 ICHR 的投資人。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">ICHR 目前股價 26.41 美元，依 EPS 16 倍本益比估算的參考價約 55.48 美元，折價超過 50%，顯示有相當安全邊際。若投資人願意以 22.5 美元的履約價賣出 Put，收取年化約 77% 的權利金，股價若不跌破 22.5，直接保留權利金；若跌破，則以低於市場的價格取得股票，仍具吸引力。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師降級導致股價短期波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與股價波動為近期焦點</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">ICHR 為何現在股價這麼低？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">因為市場對其未來獲利預期較保守，加上分析師降級，使股價跌至遠低於 16 倍本益比估算的參考價，形成大幅折價。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">ICHR 的估算合理價是多少？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">依 EPS 16 倍本益比計算，合理價約為 55.48 美元，較現價有 52.4% 的折價。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">怎麼利用賣出 Put 來降低持股成本？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">先把足夠現金存入帳戶作為擔保，賣出履約價 22.5 美元的 Put，收取高額權利金；若股價跌破 22.5 美元，你會被迫以該價買進，實質持股成本減去已收的權利金；若股價未跌破，你則保留全部權利金作為收益。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">如何透過賣出 Put 參與 ICHR 投資？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">把現金作為擔保，賣出履約價 22.5 美元的 Put，收取約 77% 年化權利金；若股價不跌破 22.5，保留權利金；若跌破，則以 22.5 美元買進股票，成本仍低於市場。</p>
             </div>
             
         </section>
