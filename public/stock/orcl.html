@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="ORCL 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="ORCL 最新現價 $111.04，參考估值 (EPS) $173.89，參考 Put 履約價 $100.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2027-01-01T03:43:07Z", "mainEntity": [{"@type": "Question", "name": "什麼是現金擔保賣出 Put？", "acceptedAnswer": {"@type": "Answer", "text": "投資人把現金存入帳戶作為保證金，賣出一張 Put 期權，收取權利金；若股價跌破履約價，必須以該價格買進股票，否則保留權利金。"}}, {"@type": "Question", "name": "為什麼說 ORCL 目前被低估？", "acceptedAnswer": {"@type": "Answer", "text": "根據 EPS 以 16 倍本益比推算的參考價 173.89 元，較現價 111.04 元低約 36%，顯示有相當的安全邊際，且公司基本面仍具成長潛力。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2027-01-02T03:17:34Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "就是把自己當作買方的保險賣家，收取對方付出的保費（權利金），若股價跌到約定價，你就必須以該價買進股票，否則保費全收。"}}, {"@type": "Question", "name": "為什麼說 ORCL 現在被低估？", "acceptedAnswer": {"@type": "Answer", "text": "因為依照每股盈餘乘以 16 倍的估值模型，得到的參考價是 173.89 美元，遠高於目前的 111.04 美元，折價約 36%，提供了相當的安全邊際。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,7 +43,7 @@
             <span class="text-lg text-slate-300">$111.04</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2027-01-01T03:43:07Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.4%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2027-01-02T03:17:34Z｜估值方式：EPS 備援 (16x)｜折現率 (WACC)：9.4%</p>
         </div>
 
         
@@ -61,7 +61,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">32.0% / 36.5%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">32.7% / 37.2%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -73,25 +73,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">以 EPS 備援 16 倍本益比估算，ORCL 的參考合理價約 173.89 元，較現價 111.04 元有約 36% 的安全邊際。若投資人願意以 100 元履約價賣出現金擔保 Put，年化可收取約 32%（加上短期美債利率約 36%）的權利金，若股價跌破 100 元則以較低成本取得股票，否則保留權利金作為額外收益。此策略讓投資人在保護下行風險的同時，仍可參與未來股價回升的潛在獲利。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Oracle 目前股價 111.04 美元，依照 EPS 備援 16 倍本益比算出的「預估獲利（16 倍本益比）估算的參考價」為 173.89 美元，折算安全邊際約 36.15%，顯示股價被大幅低估。若以 100 美元履約價的 Put 合約賣出，收取年化約 37% 的權利金，現金作為擔保；若股價跌破 100 美元，你將以低價買進，否則保留全部權利金。此策略兼具收取高額權利金與在跌破時以低價取得股票的雙重好處。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與債券持有人訴訟裁決讓股價近期波動較大</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與客戶集中度議題造成短期波動</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">什麼是現金擔保賣出 Put？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">投資人把現金存入帳戶作為保證金，賣出一張 Put 期權，收取權利金；若股價跌破履約價，必須以該價格買進股票，否則保留權利金。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">就是把自己當作買方的保險賣家，收取對方付出的保費（權利金），若股價跌到約定價，你就必須以該價買進股票，否則保費全收。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">為什麼說 ORCL 目前被低估？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">根據 EPS 以 16 倍本益比推算的參考價 173.89 元，較現價 111.04 元低約 36%，顯示有相當的安全邊際，且公司基本面仍具成長潛力。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼說 ORCL 現在被低估？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">因為依照每股盈餘乘以 16 倍的估值模型，得到的參考價是 173.89 美元，遠高於目前的 111.04 美元，折價約 36%，提供了相當的安全邊際。</p>
             </div>
             
         </section>

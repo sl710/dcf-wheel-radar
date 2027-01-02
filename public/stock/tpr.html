@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="TPR 合理價估值與賣 Put 策略分析" />
     <meta name="twitter:description" content="TPR 最新現價 $132.15，DCF 合理價 $120.30，參考 Put 履約價 $120.00。" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2027-01-01T03:43:07Z", "mainEntity": [{"@type": "Question", "name": "TPR 的合理價是多少？", "acceptedAnswer": {"@type": "Answer", "text": "依據 DCF（現金流折現）模型，合理價約為 $120.3。"}}, {"@type": "Question", "name": "賣出 Put 有什麼好處？", "acceptedAnswer": {"@type": "Answer", "text": "可以先收取權利金，若股價跌破行使價，你以較低價格買進；若股價不跌，權利金直接變成收益。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2027-01-02T03:17:34Z", "mainEntity": [{"@type": "Question", "name": "什麼是賣出 Put 收權利金？", "acceptedAnswer": {"@type": "Answer", "text": "賣出 Put 就是承諾在股價跌破約定價格時買進股票，作為交換，你會先收到一筆權利金，股價若保持在約定價格以上，你只保留這筆收入。"}}, {"@type": "Question", "name": "為什麼 TPR 的現金流折現估值低於目前股價？", "acceptedAnswer": {"@type": "Answer", "text": "DCF 估算的是公司未來自由現金流折現後的內在價值，近期的營收與獲利預期被下修，導致內在價值約 120.3 美元，低於市場目前的 132.15 美元，形成約 10% 的安全邊際。"}}]}</script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
@@ -43,7 +43,7 @@
             <span class="text-lg text-slate-300">$132.15</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">中性關注</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2027-01-01T03:43:07Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：9.9%</p>
+          <p class="text-xs text-slate-400 mt-1">更新時間 (UTC)：2027-01-02T03:17:34Z｜估值方式：DCF (info_fcf)｜折現率 (WACC)：9.9%</p>
         </div>
 
         
@@ -61,7 +61,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div class="text-xs text-slate-400 whitespace-nowrap">權利金 / +美債年化</div>
-            <div class="text-lg font-bold text-emerald-300 mt-1">28.9% / 33.4%</div>
+            <div class="text-lg font-bold text-emerald-300 mt-1">29.5% / 34.0%</div>
             <div class="text-xs text-slate-500 mt-1">後者假設以短期美債 ETF（約 4.5%）作擔保</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
@@ -73,25 +73,25 @@
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">白話操作劇本 (Trade Thesis)</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">根據現金流折現（DCF）估算的合理價 $120.3，較目前 $132.15 有約 9.9% 的安全邊際；若以現金擔保賣出行使價 $120 的 Put，可一次收取約 33% 年化權利金，若股價跌破 $120，你就以較低成本取得股票；若股價持平或上漲，權利金直接成為收益。</p>
+          <p class="text-sm text-slate-300 leading-relaxed">TPR 目前股價 132.15 美元，高於現金流折現（DCF）估算的合理價 120.3 美元，折價幅度約 -9.85%，顯示股價偏高。若想在股價回落時降低持股成本，可考慮以 120 美元履約價賣出 Put，年化收取約 33.97% 的權利金，股價若未跌破 120 美元即可保留權利金，跌破則以較低價格取得股票。</p>
         </section>
 
         <section class="p-5 rounded-xl bg-slate-900 border border-slate-800 mb-6">
           <h2 class="text-base font-bold text-white mb-2">新聞風險提示</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與獲利預測下修，短期股價可能波動</p>
+          <p class="text-sm text-slate-300 leading-relaxed">分析師降級與目標價下修，短期股價波動較大</p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-base font-bold text-white">常見問題 (FAQ)</h2>
           
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">TPR 的合理價是多少？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">依據 DCF（現金流折現）模型，合理價約為 $120.3。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">什麼是賣出 Put 收權利金？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">賣出 Put 就是承諾在股價跌破約定價格時買進股票，作為交換，你會先收到一筆權利金，股價若保持在約定價格以上，你只保留這筆收入。</p>
             </div>
             
             <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
-              <h3 class="text-sm font-semibold text-white mb-1">賣出 Put 有什麼好處？</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">可以先收取權利金，若股價跌破行使價，你以較低價格買進；若股價不跌，權利金直接變成收益。</p>
+              <h3 class="text-sm font-semibold text-white mb-1">為什麼 TPR 的現金流折現估值低於目前股價？</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">DCF 估算的是公司未來自由現金流折現後的內在價值，近期的營收與獲利預期被下修，導致內在價值約 120.3 美元，低於市場目前的 132.15 美元，形成約 10% 的安全邊際。</p>
             </div>
             
         </section>
